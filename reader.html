@@ -87,11 +87,16 @@ async function init() {
 function updateModels(lang, preferredId) {
   const mSel = document.getElementById("mSel");
   mSel.innerHTML = "";
-  const filtered = allManuals.filter(m => m.lang === lang);
-  filtered.forEach(m => mSel.add(new Option(`${m.name} (${m.count})`, m.id)));
+  const order = ["ap70a", "ap70b", "bp70a", "cp70a"];
+  const list = order.map(code => {
+    const nat = allManuals.find(m => m.lang === lang && m.id.slice(3).toLowerCase() === code);
+    const fb = allManuals.find(m => m.lang === "en" && m.id.slice(3).toLowerCase() === code);
+    return nat ? { m: nat, suffix: "" } : (fb ? { m: fb, suffix: " [EN]" } : null);
+  }).filter(Boolean);
+  list.forEach(({ m, suffix }) => mSel.add(new Option(`${m.name}${suffix} (${m.count})`, m.id)));
   mSel.onchange = () => loadM(mSel.value);
-  if (preferredId && filtered.some(m => m.id === preferredId)) mSel.value = preferredId;
-  if (filtered.length) loadM(mSel.value);
+  if (preferredId && list.some(x => x.m.id === preferredId)) mSel.value = preferredId;
+  if (list.length) loadM(mSel.value);
 }
 async function loadM(id) {
   curM = id;

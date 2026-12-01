@@ -56,13 +56,18 @@ async function start() {
 function draw(lang) {
   const grid = document.getElementById("modelGrid");
   grid.innerHTML = "";
-  manuals.filter(m => m.lang === lang).forEach(m => {
-    const code = m.id.slice(3).toLowerCase();
+  const order = ["ap70a", "ap70b", "bp70a", "cp70a"];
+  order.forEach(code => {
+    const native = manuals.find(m => m.lang === lang && m.id.slice(3).toLowerCase() === code);
+    const fallback = manuals.find(m => m.lang === "en" && m.id.slice(3).toLowerCase() === code);
+    const m = native || fallback;
+    if (!m) return;
     const info = LABELS[code] || { title: m.name.toUpperCase(), sub: "Workshop Manual" };
+    const badge = native ? "" : " — English Edition";
     const a = document.createElement("a");
     a.className = "sz-btn";
     a.href = `reader.html?m=${m.id}`;
-    a.innerHTML = `${info.title}<small>${info.sub} &bull; ${m.count} Sections</small>`;
+    a.innerHTML = `${info.title}<small>${info.sub}${badge} &bull; ${m.count} Sections</small>`;
     grid.appendChild(a);
   });
 }
