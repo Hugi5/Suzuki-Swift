@@ -65,7 +65,7 @@
   </div>
 </div>
 <script>
-let allManuals = [], curM = "", curToc = [], curMode = "all";
+let allManuals = [], curM = "", curToc = [], curMode = "all", imgMap = {};
 function setMode(mode, btn) {
   curMode = mode;
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
@@ -73,7 +73,7 @@ function setMode(mode, btn) {
   render(document.getElementById("qBox").value);
 }
 async function init() {
-  allManuals = await (await fetch("manuals.json")).json();
+  allManuals = await (await fetch("manuals.json")).json(); try { imgMap = await (await fetch("assets/img-map.json")).json(); } catch(e) {}
   const params = new URLSearchParams(location.search);
   const startId = (params.get("m") || "").toLowerCase();
   const startManual = allManuals.find(x => x.id === startId);
@@ -167,7 +167,7 @@ function closeModal() {
   document.getElementById("modal").classList.remove("open");
   document.getElementById("modalBody").innerHTML = "";
 }
-window.expandImage = function(src, type) {
+window.expandImage = function(rawSrc, type) { const src = imgMap[rawSrc.toLowerCase()] || rawSrc;
   const mb = document.getElementById("modalBody");
   document.getElementById("modalTitle").textContent = src.split("/").pop();
   if ((type && type.toLowerCase() === "swf") || src.toLowerCase().endsWith(".swf")) {
