@@ -14,7 +14,9 @@
   header a.home { color: #93c5fd; text-decoration: none; font-size: 13px; font-weight: 600; margin-right: 6px; }
   header h1 { font-size: 15px; margin: 0; }
   select, input { padding: 6px 10px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 13px; }
-  input { flex: 1; min-width: 180px; max-width: 360px; }
+  input { flex: 1; min-width: 160px; max-width: 320px; }
+  #vinBox { max-width: 210px; }
+  #partsBtn { padding: 6px 12px; border-radius: 6px; border: 1px solid #2563eb; background: #1d4ed8; color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
   .wrap { display: flex; flex: 1; overflow: hidden; }
   aside { width: 340px; background: #f8fafc; border-right: 1px solid #cbd5e1; display: flex; flex-direction: column; }
   .tabs { display: flex; border-bottom: 1px solid #cbd5e1; background: #e2e8f0; padding: 6px 6px 0; gap: 4px; }
@@ -35,7 +37,6 @@
   #modalTop { background: #0f172a; color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
   #modalClose { background: #ef4444; color: #fff; border: none; border-radius: 5px; padding: 5px 12px; cursor: pointer; font-weight: 600; }
   #modalBody { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 12px; }
-  #modalBody ruffle-player, #modalBody object { width: 100% !important; height: 78vh !important; display: block !important; } #modalBody img { max-width: 100%; max-height: 78vh; }
   @media (max-width: 768px) { .wrap { flex-direction: column; } aside { width: 100%; max-height: 40vh; border-bottom: 1px solid #cbd5e1; } }
 </style>
 </head>
@@ -46,6 +47,8 @@
   <select id="langSel"></select>
   <select id="mSel"></select>
   <input type="search" id="qBox" placeholder="Search procedures or DTC (e.g. P0300, Brake)...">
+  <input type="text" id="vinBox" placeholder="VIN or PartSouq Car URL">
+  <button id="partsBtn" onclick="openParts()">OEM Parts (PartSouq)</button>
 </header>
 <div class="wrap">
   <aside>
@@ -73,7 +76,8 @@ function setMode(mode, btn) {
   render(document.getElementById("qBox").value);
 }
 async function init() {
-  allManuals = await (await fetch("manuals.json")).json(); try { imgMap = await (await fetch("assets/img-map.json")).json(); } catch(e) {}
+  allManuals = await (await fetch("manuals.json")).json();
+  try { imgMap = await (await fetch("assets/img-map.json")).json(); } catch(e) {}
   const params = new URLSearchParams(location.search);
   const startId = (params.get("m") || "").toLowerCase();
   const startManual = allManuals.find(x => x.id === startId);
@@ -87,8 +91,7 @@ async function init() {
 function updateModels(lang, preferredId) {
   const mSel = document.getElementById("mSel");
   mSel.innerHTML = "";
-  const order = ["ap70a", "ap70b", "bp70a", "cp70a"];
-  const list = order.map(code => {
+  const list = ["ap70a", "ap70b", "bp70a", "cp70a"].map(code => {
     const nat = allManuals.find(m => m.lang === lang && m.id.slice(3).toLowerCase() === code);
     const fb = allManuals.find(m => m.lang === "en" && m.id.slice(3).toLowerCase() === code);
     return nat ? { m: nat, suffix: "" } : (fb ? { m: fb, suffix: " [EN]" } : null);
@@ -144,6 +147,13 @@ async function loadT(tid, btn) {
   c.innerHTML = "<p>Loading...</p>";
   const res = await fetch(`manuals/${curM}/pages/${cleanId}.html`);
   c.innerHTML = res.ok ? await res.text() : `<p>Procedure ${cleanId} not found.</p>`;
+  c.querySelectorAll("img").forEach(im => {
+    let raw = im.getAttribute("src");
+    if (!raw) return;
+    raw = raw.replace(/^manuals\/[^/]+\/symbol\//i, "assets/symbol/");
+    const fixed = imgMap[raw.toLowerCase()] || raw;
+    im.src = fixed;
+  });
   linkTocTable(c);
   document.querySelector("main").scrollTop = 0;
 }
@@ -183,6 +193,20 @@ window.expandImage = function(rawSrc, type) {
     mb.innerHTML = `<img src="${src}" alt="Diagram" style="max-width:100%;max-height:78vh;">`;
   }
 };
+const vinEl = document.getElementById("vinBox");
+vinEl.value = localStorage.getItem("suzuki_vin") || "https://partsouq.com/catalogs/suzuki/vehicle/vin/tsmnzc72s00142949/c2x4e/record/exact/1319592/";
+vinEl.oninput = () => localStorage.setItem("suzuki_vin", vinEl.value.trim());
+function openParts() {
+  const raw = (document.getElementById("vinBox")?.value || "").trim();
+  if (raw.startsWith("http")) { window.open(raw, "_blank", "noopener"); return; }
+  const vin = raw.toUpperCase();
+  if (vin) {
+    if (navigator.clipboard) navigator.clipboard.writeText(vin).catch(() => {});
+    window.open("https://partsouq.com/catalogs/suzuki/vehicle/vin/" + encodeURIComponent(vin.toLowerCase()) + "/", "_blank", "noopener");
+    return;
+  }
+  window.open("https://partsouq.com/catalogs/suzuki", "_blank", "noopener");
+}
 window.loadSIE = id => loadT(id, null);
 window.jumpSIE = id => loadT(id, null);
 window.xref = id => loadT(id, null);
