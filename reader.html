@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Suzuki Swift Service Manual</title>
-<link rel="stylesheet" href="assets/config8/suzuki_all.css">
+<link rel="stylesheet" href="assets/config8/modslist.css">
 <script>window.RufflePlayer={config:{preferredRenderer:"canvas",autoplay:"on",unmuteOverlay:"hidden"}};</script>
 <script src="https://unpkg.com"></script>
 <style>
@@ -48,7 +48,7 @@
   <select id="mSel"></select>
   <input type="search" id="qBox" placeholder="Search procedures or DTC (e.g. P0300, Brake)...">
   <input type="text" id="vinBox" placeholder="VIN or PartSouq Car URL">
-  <button id="partsBtn" onclick="openParts()">OEM Parts (PartSouq)</button>
+  <button id="partsBtn" onclick="openParts()">OEM Parts <span id="partsBadge" style="background:#0f172a;padding:2px 6px;border-radius:4px;margin-left:5px;font-family:monospace;">AZG412</span></button>
 </header>
 <div class="wrap">
   <aside>
@@ -102,7 +102,7 @@ function updateModels(lang, preferredId) {
   if (list.length) loadM(mSel.value);
 }
 async function loadM(id) {
-  curM = id;
+  curM = id; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZD413" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412"; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZD413" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412";
   history.replaceState(null, "", `?m=${id}`);
   curToc = await (await fetch(`manuals/${id}/toc.json`)).json();
   render(document.getElementById("qBox").value);
