@@ -77,8 +77,8 @@ function draw(lang) {
   const grid = document.getElementById("modelGrid");
   grid.innerHTML = "";
   ["ap70a", "ap70b", "bp70a", "cp70a"].forEach(code => {
-    const nat = manuals.find(m => m.lang === lang && m.id.slice(3).toLowerCase() === code);
-    const fb = manuals.find(m => m.lang === "en" && m.id.slice(3).toLowerCase() === code);
+    const nat = manuals.find(m => m.lang === lang && m.id.slice(4).toLowerCase() === code);
+    const fb = manuals.find(m => m.lang === "en" && m.id.slice(4).toLowerCase() === code);
     const m = nat || fb;
     if (!m) return;
     const info = LABELS[code] || { title: m.name.toUpperCase(), sub: "Workshop Manual" };
