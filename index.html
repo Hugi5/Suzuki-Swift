@@ -6,26 +6,25 @@
 <title>Suzuki Swift Service Manual</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 36px 20px 40px; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #fff; color: #000; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 36px 20px 40px; }
   .wrap { max-width: 1260px; width: 100%; text-align: center; }
-  .sz-logo { width: 1200px; max-width: 95vw; height: auto !important; display: block; margin: 0 auto 14px; }
-  .model { font-size: 84px; font-weight: 900; font-style: italic; letter-spacing: 3px; line-height: 0.92; margin: 2px 0 12px; color: #000000; }
+  .model { font-size: 84px; font-weight: 900; font-style: italic; letter-spacing: 3px; line-height: 0.92; margin: 2px 0 12px; color: #000; }
   .subtitle { font-size: 24px; font-weight: 800; letter-spacing: 2.5px; margin: 0; color: #1e293b; }
   .divider { border: 0; height: 2px; background: linear-gradient(to right, transparent, #cbd5e1, transparent); margin: 30px auto 34px; width: 100%; }
   .controls-area { max-width: 500px; margin: 0 auto; }
   .lang-box { margin-bottom: 24px; font-size: 13px; font-weight: 700; color: #334155; display: flex; align-items: center; justify-content: center; gap: 10px; }
   select { padding: 7px 14px; border: 2px solid #1d4ed8; border-radius: 6px; background: #fff; color: #1e3a8a; font-weight: 700; font-size: 13.5px; cursor: pointer; }
   .btn-list { display: flex; flex-direction: column; gap: 14px; }
-  a.sz-btn { display: block; padding: 14px 20px; border-radius: 6px; text-decoration: none; color: #ffffff; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15.5px; letter-spacing: 0.6px; border: 1px solid #1e40af; box-shadow: 0 3px 6px rgba(29,78,216,0.25); background: repeating-linear-gradient(to bottom, #3b6ef6 0px, #3b6ef6 3px, #2b5ce6 3px, #2b5ce6 6px); transition: transform .12s, filter .12s; }
+  a.sz-btn { display: block; padding: 14px 20px; border-radius: 6px; text-decoration: none; color: #fff; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15.5px; letter-spacing: 0.6px; border: 1px solid #1e40af; box-shadow: 0 3px 6px rgba(29,78,216,0.25); background: repeating-linear-gradient(to bottom, #3b6ef6 0px, #3b6ef6 3px, #2b5ce6 3px, #2b5ce6 6px); transition: transform .12s, filter .12s; }
   a.sz-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
   a.sz-btn small { display: block; font-family: Arial, sans-serif; font-size: 11.5px; font-weight: 600; opacity: 0.92; margin-top: 3px; letter-spacing: 0.3px; }
-  @media (max-width: 520px) { .sz-logo { width: 1200px; max-width: 95vw; height: auto !important; display: block; margin: 0 auto 14px; } .model { font-size: 62px; } .subtitle { font-size: 19px; } }
+  @media (max-width: 520px) { .model { font-size: 62px; } .subtitle { font-size: 19px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <?xml version="1.0" encoding="UTF-8"?>
-<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 144 28" style="width:1200px;max-width:95vw;height:auto;display:block;margin:0 auto 16px;">
+<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 144 28" width="1200" style="width:1200px;max-width:95vw;height:auto;display:block;margin:0 auto 14px;">
   <!-- Generator: Adobe Illustrator 29.3.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 151)  -->
   <defs>
     <style>
@@ -77,18 +76,17 @@ async function start() {
 function draw(lang) {
   const grid = document.getElementById("modelGrid");
   grid.innerHTML = "";
-  const order = ["ap70a", "ap70b", "bp70a", "cp70a"];
-  order.forEach(code => {
-    const native = manuals.find(m => m.lang === lang && m.id.slice(3).toLowerCase() === code);
-    const fallback = manuals.find(m => m.lang === "en" && m.id.slice(3).toLowerCase() === code);
-    const m = native || fallback;
+  ["ap70a", "ap70b", "bp70a", "cp70a"].forEach(code => {
+    const nat = manuals.find(m => m.lang === lang && m.id.slice(3).toLowerCase() === code);
+    const fb = manuals.find(m => m.lang === "en" && m.id.slice(3).toLowerCase() === code);
+    const m = nat || fb;
     if (!m) return;
     const info = LABELS[code] || { title: m.name.toUpperCase(), sub: "Workshop Manual" };
-    const badge = native ? "" : " — English Edition";
+    const badge = nat ? "" : " — English Edition";
     const a = document.createElement("a");
     a.className = "sz-btn";
-    a.href = `reader.html?m=${m.id}`;
-    a.innerHTML = `${info.title}<small>${info.sub}${badge} &bull; ${m.count} Sections</small>`;
+    a.href = "reader.html?m=" + m.id;
+    a.innerHTML = info.title + "<small>" + info.sub + badge + " &bull; " + m.count + " Sections</small>";
     grid.appendChild(a);
   });
 }
