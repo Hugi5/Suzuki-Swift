@@ -89,8 +89,8 @@ function updateModels(lang, preferredId) {
   mSel.innerHTML = "";
   const order = ["ap70a", "ap70b", "bp70a", "cp70a"];
   const list = order.map(code => {
-    const nat = allManuals.find(m => m.lang === lang && m.id.slice(4).toLowerCase() === code);
-    const fb = allManuals.find(m => m.lang === "en" && m.id.slice(4).toLowerCase() === code);
+    const nat = allManuals.find(m => m.lang === lang && m.id.slice(3).toLowerCase() === code);
+    const fb = allManuals.find(m => m.lang === "en" && m.id.slice(3).toLowerCase() === code);
     return nat ? { m: nat, suffix: "" } : (fb ? { m: fb, suffix: " [EN]" } : null);
   }).filter(Boolean);
   list.forEach(({ m, suffix }) => mSel.add(new Option(`${m.name}${suffix} (${m.count})`, m.id)));
