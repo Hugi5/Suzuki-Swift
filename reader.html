@@ -35,7 +35,7 @@
   #modalTop { background: #0f172a; color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
   #modalClose { background: #ef4444; color: #fff; border: none; border-radius: 5px; padding: 5px 12px; cursor: pointer; font-weight: 600; }
   #modalBody { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 12px; }
-  #modalBody ruffle-player, #modalBody object, #modalBody img { width: 100%; height: 100%; object-fit: contain; }
+  #modalBody ruffle-player, #modalBody object { width: 100% !important; height: 78vh !important; display: block !important; } #modalBody img { max-width: 100%; max-height: 78vh; }
   @media (max-width: 768px) { .wrap { flex-direction: column; } aside { width: 100%; max-height: 40vh; border-bottom: 1px solid #cbd5e1; } }
 </style>
 </head>
@@ -167,17 +167,25 @@ function closeModal() {
   document.getElementById("modal").classList.remove("open");
   document.getElementById("modalBody").innerHTML = "";
 }
-window.expandImage = function(rawSrc, type) { const src = imgMap[rawSrc.toLowerCase()] || rawSrc;
+window.expandImage = function(rawSrc, type) {
+  const src = imgMap[rawSrc.toLowerCase()] || rawSrc;
   const mb = document.getElementById("modalBody");
-  document.getElementById("modalTitle").textContent = src.split("/").pop();
+  document.getElementById("modalTitle").textContent = src;
+  document.getElementById("modal").classList.add("open");
+  mb.innerHTML = "";
   if ((type && type.toLowerCase() === "swf") || src.toLowerCase().endsWith(".swf")) {
-    const rp = window.RufflePlayer?.newest()?.createPlayer();
-    if (rp) { mb.innerHTML = ""; mb.appendChild(rp); rp.load(src); }
-    else { mb.innerHTML = `<object type="application/x-shockwave-flash" data="${src}" width="100%" height="100%"></object>`; }
+    const rp = window.RufflePlayer && window.RufflePlayer.newest ? window.RufflePlayer.newest().createPlayer() : null;
+    if (rp) {
+      rp.style.width = "100%";
+      rp.style.height = "78vh";
+      mb.appendChild(rp);
+      rp.load(src).catch(err => { mb.innerHTML = `<p style="color:red">Could not load ${src}: ${err}</p>`; });
+    } else {
+      mb.innerHTML = `<object type="application/x-shockwave-flash" data="${src}" width="100%" height="650"></object>`;
+    }
   } else {
     mb.innerHTML = `<img src="${src}" alt="Diagram">`;
   }
-  document.getElementById("modal").classList.add("open");
 };
 window.loadSIE = id => loadT(id, null);
 window.jumpSIE = id => loadT(id, null);
