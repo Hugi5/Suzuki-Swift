@@ -1,0 +1,125 @@
+&#13;<div class="servinfo" id="AFRAP70A1101009">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Description du système de commande de générateur 
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AFRAP70A1101009','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Le système de commande de générateur comprend un générateur (1), un capteur de courant de charge électrique (6) et l'ECM (4). 
+</div> 
+&#13;<div class="ptxt">
+L'ECM commande l'électricité générée (en modifiant la tension du régulateur IC (2)) de façon à l'adapter au moteur et aux conditions de charge électrique. Pour empêcher une chute du régime de ralenti qui résulterait d'une augmentation subite de la charge électrique et de l'augmentation consécutive de la charge du moteur, l'ECM effectue un contrôle pour que la sortie du générateur augmente progressivement. Dans le cas d'une augmentation temporaire de la demande en génération d'électricité pendant la conduite, l'ECM effectue un contrôle pour limiter le fonctionnement du générateur et limiter ainsi l'accroissement de la charge sur le moteur afin de maintenir les performances du moteur quand cela est nécessaire (pendant l'accélération par exemple). 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A1101009001"> 
+&#13;<div class="title">
+Fonctionnement 
+</div> 
+&#13;<div class="ptxt">
+L'ECM contrôle de manière optimale la tension de sortie du générateur en modifiant le taux de service du signal de la borne "C" (borne de commande de générateur), sur la base des informations suivantes. 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Etat du moteur (ECT, vitesse du véhicule, régime moteur, TP, etc.) (8) 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Tension de la batterie (tension d'alimentation de l'ECM) (9) 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Conditions de charge électrique (moteur de soufflante, désembueur de lunette arrière, phares, ventilateur de radiateur, A/C, etc.) (10) 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Tension de sortie de la borne "FR" (taux de service de commande de bobine d'induction (3)) qui indique le taux de fonctionnement de la bobine d'induction. 
+<br/> 
+ 
+</div> 
+&#13;<div class="ptxt">
+Le signal de cycle de service à la borne "C" du générateur ajuste la tension de régulation du régulateur IC, qui à son tour contrôle le taux de service de la bobine d'induction et par conséquent la tension de sortie (sortie de la borne "B") du générateur. 
+</div> 
+&#13;<div class="ptxt">
+Pour plus de détails sur la tension de sortie du générateur, se reporter au Système de Charge à la Section 1J".) 
+</div> 
+&#13;<div class="ptxt">
+De plus, la condition de génération du générateur est commandée au niveau optimal par l'utilisation du capteur de courant de charge électrique (6) qui détecte les conditions de charge électrique (consommation de courant) de manière linéaire, même lorsqu'une variation soudaine de charge électrique survient, réduisant ainsi la charge du moteur. 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="289px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60A111040.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60A111040.swf" quality="high" type="application/x-shockwave-flash" height="289px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60A111040.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="4%"/><col width="64%"/><col width="4%"/><col width="16%"/><col width="4%"/><col width="8%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+5. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Contacteur d'allumage (modèle à contacteur d'allumage) ou relais IG1 (modèle à démarrage sans clé) 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+11. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+BCM
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+13. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Pilote CAN 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+7. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Batterie 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+12. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Combiné d'instruments 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div>

@@ -1,0 +1,236 @@
+&#13;<div class="servinfo" id="AHRAP70A7211003">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Opis rada klima uređaja na ECM-u
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHRAP70A7211003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Kad ECM primi signal uključivanja prekidača klima uređaja poslan s upravljačke jedinica HVAC sustava, on upravlja relejom kompresora klima uređaja i relejom ventilatora hlađenja hladnjaka (kondenzatora) na način opisan u tablici koja slijedi.
+</div> 
+&#13;<div class="ptxt">
+Signal uključivanja prekidača klima uređaja šalje se s upravljačke jedinice HVAC sustava u BCM. Tada se putem CAN-a prenosi u ECM kao signal zahtjeva klima uređaja. Za sustav CAN komunikacije, pogledajte pod naslovom 
+<a href="javascript: xref('AHRAP70AA801001')">Opis sustava komunikacije</a>
+.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="14%"/><col width="14%"/><col width="14%"/><col width="57%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Stavka kontrole
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Ulazni senzor (ili signal)
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Opis
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" rowspan="7" class="t_cell" style="border-left-width:2px;"> 
+
+Kontrola releja kompresora klima uređaja
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Nadzor temperature isparivača
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Senzor temperature isparivača
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM upravlja kompresorom klima uređaja isključivanjem/uključivanjem releja kompresora u skladu sa signalom zahtjeva s BCM-a. BCM odašilje signale na temelju signala senzora temperature isparivača kako bi spriječio zamrzavanje isparivača.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Kontrola tijekom male brzine vrtnje motora
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell"> 
+
+CKP senzor (br. okr./min motora)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM zaustavlja kompresor klima uređaja isključivanjem releja kompresora u skladu sa signalom sa CKP senzora (br. okr./min motora) kako bi spriječio gašenje motora pri maloj brzini vrtnje motora.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Kontrola tijekom velike brzine vrtnje motora
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM zaustavlja kompresor klima uređaja isključivanjem releja kompresora u skladu sa signalom sa CKP senzora (br. okr./min motora) kako bi spriječio preveliki broj okretaja kompresora pri velikoj brzini vrtnje motora.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Kontrola pri pokretanju motora
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM privremeno zaustavlja kompresor klima uređaja isključivanjem releja kompresora u skladu sa signalima s CKP senzora (br. okr./min motora) i drugih senzora kako bi osigurao stabilnu brzinu vrtnje motora u praznom hodu, odmah nakon njegovog pokretanja.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Kontrola kod poremećaja tlaka rashladne tekućine
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Senzor tlaka rashladnog sredstva klima uređaja
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+ECM zaustavlja kompresor klima uređaja isključivanjem releja kompresora u skladu sa signalom sa senzora temperature rashladnog sredstva klima uređaja kako bi zaštitio sustav u slučaju poremećaja u tlaku rashladnog sredstva.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM zaustavlja kompresor klima uređaja isključivanjem releja kompresora kad se javi kvar na senzoru tlaka rashladnog sredstva klima uređaja.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Kontrola tijekom ubrzavanja
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Senzor položaja papučice gasa i senzor brzine kotača
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+ECM privremeno zaustavlja kompresor klima uređaja isključivanjem releja kompresora, u skladu sa signalom senzora položaja papučice gasa, kako bi zajamčio ubrzanje dok je papučica gasa potpuno pritisnuta, bez obzira na brzinu vozila.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM privremeno zaustavlja kompresor klima uređaja isključivanjem releja kompresora, u skladu sa signalom senzora položaja zaklopke gasa, kako bi zajamčio ubrzanje kad je papučica gasa pritisnuta jače no što je propisano, pri maloj brzini vrtnje motora.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Kontrola pri visokoj temperaturi rashladne tekućine motora
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+ECT senzor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+ECM zaustavlja kompresor klima uređaja isključivanjem releja kompresora u skladu sa signalom sa senzora ECT-a, kako bi spriječio pregrijavanje kad je temperatura rashladne tekućine motora viša od propisane razine.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM zaustavlja kompresor klima uređaja isključivanjem releja kompresora kad se javi kvar na ECT senzoru.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Kontrola releja ventilatora hlađenja hladnjaka (kondenzatora)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;"> 
+
+Senzor tlaka rashladnog sredstva klima uređaja i senzor brzine kotača
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+ECM pogoni ventilator hlađenja hladnjaka u načinu rada pri maloj ili velikoj brzini vrtnje motora u sljedećim uvjetima, uključujući/isključujući njegove releje br. 1, br. 2 i br. 3, u skladu sa signalima sa senzora tlaka rashladnog sredstva klima uređaja i senzora brzine kotača, kad je relej kompresora klima uređaja uključen.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Način rada pri maloj brzini vrtnje motora (relej br. 1 ventilatora za hlađenje hladnjaka UKLJ.)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Brzina vozila manja je od propisanog opsega
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Brzina vozila i tlak rashladnog sredstva veći su od propisanog opsega
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Nije detektiran kvar senzora brzine kotača
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Način rada pri velikoj brzini vrtnje motora (releji br. 1, br. 2 i br. 3 ventilatora za hlađenje hladnjaka UKLJ.)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Tlak rashladnog sredstva veći je od propisanog raspona
+<br/> 
+ 
+</div> 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div>

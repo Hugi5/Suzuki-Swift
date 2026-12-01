@@ -1,0 +1,236 @@
+&#13;<div class="servinfo" id="ADUAP70A7211003">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Beschrijving van de A/C-werking bij de ECM
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ADUAP70A7211003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+De ECM regelt het A/C-compressorrelais en het radiateur-(condensor-)koelventilatorrelais zoals beschreven in onderstaande tabel na het ontvangen van het ON-signaal van de A/C-schakelaar van de HVAC-regeleenheid.
+</div> 
+&#13;<div class="ptxt">
+Het ON-signaal van de A/C-schakelaar wordt van de HVAC-regeleenheid naar de BCM gestuurd. Vervolgens wordt het als A/C-verzoeksignaal naar de ECM gestuurd via CAN. Voor het CAN-communicatiesysteem, zie 
+<a href="javascript: xref('ADUAP70AA801001')">Beschrijving van het communicatiesysteem</a>
+.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="14%"/><col width="14%"/><col width="14%"/><col width="57%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Regelingsonderdeel
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Ingangssensor (of -signaal)
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Beschrijving
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" rowspan="7" class="t_cell" style="border-left-width:2px;"> 
+
+A/C-compressorrelaisregeling
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Temperatuurregeling van de verdamper
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Verdampertemperatuursensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+De ECM regelt de A/C-compressor door het A/C-compressorrelais op ON/OFF te zetten volgens het verzoeksignaal van de BCM. De BCM stuurt het signaal gebaseerd op dat van de verdampertemperatuursensor om te voorkomen dat de verdamper bevriest.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regeling bij laag motortoerental
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell"> 
+
+CKP-sensor (motortoerental)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+De ECM stopt de A/C-compressor, op basis van het CKP-sensorsignaal (motortoerental), door het A/C-compressorrelais op OFF te zetten om te voorkomen dat de motor stilvalt bij een laag motortoerental.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regeling bij hoog motortoerental
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+De ECM zet de A/C-compressor af, op basis van het CKP-sensorsignaal (motortoerental), door het A/C-compressorrelais uit te zetten om te voorkomen dat de A/C-compressor te veel omwentelingen bij een hoog motortoerental maakt.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regeling bij het starten van de motor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+De ECM zet de A/C-compressor tijdelijk af, op basis van de CKP-sensorsignalen (motortoerental) en andere signalen, door het A/C-compressorrelais uit te zetten om te zorgen voor een stabiel stationair motortoerental onmiddellijk na het starten van de motor
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regeling bij abnormale koelmiddeldruk
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+A/C-koelmiddeldruksensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+De ECM stopt de A/C-compressor, op basis van het A/C-koelmiddeldruksensorsignaal, door het A/C-compressorrelais op OFF te zetten om het systeem te beschermen wanneer de koelmiddeldruk abnormaal is.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+De ECM stopt de A/C-compressor door het A/C-compressorrelais op OFF te zetten wanneer de A/C-koelmiddeldruksensor een storing vertoont.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regeling tijdens versnelling
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+De gaspedaalpositiesensor en de wieltoerentalsensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+De ECM stopt de A/C-compressor tijdelijk, op basis van het signaal van de gaspedaalpositiesensor, door het A/C-compressorrelais op OFF te zetten om te zorgen voor versnelling wanneer het gaspedaal volledig is ingedrukt, ongeacht de rijsnelheid.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+De ECM stopt de A/C-compressor tijdelijk, op basis van het signaal van de gaskleppositiesensor, door het A/C-compressorrelais op OFF te zetten om te zorgen voor versnelling wanneer het gaspedaal dieper dan de voorgeschreven waarde wordt ingedrukt bij een lage rijsnelheid.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regeling bij een hoge motorkoelvloeistoftemperatuur
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+ECT-sensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+De ECM stopt de A/C-compressor, op basis van het ECT-sensorsignaal, door het A/C-compressorrelais op OFF te zetten om oververhitting te vermijden wanneer de motorkoelvloeistoftemperatuur hoger is dan de voorgeschreven waarde.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+De ECM stopt de A/C-compressor door het A/C-compressorrelais op OFF te zetten wanneer de ECT-sensor een storing vertoont.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Radiateurkoelventilatorrelaisregeling (condensor)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;"> 
+
+De A/C-koelmiddeldruksensor en de wieltoerentalsensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+De ECM drijft de radiateurkoelventilator in trage of snelle modus aan, op basis van signalen van de A/C-koelmiddeldruksensor en de wieltoerentalsensor, door radiateurkoelventilatorrelais nr. 1, nr. 2 en nr. 3 onder de volgende omstandigheden op ON/OFF te zetten wanneer het A/C-compressorrelais op ON staat.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Trage modus (radiateurkoelventilatorrelais nr. 1 staat op ON)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+De rijsnelheid is lager dan het voorgeschreven bereik
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+De rijsnelheid en de koelmiddeldruk zijn hoger dan het voorgeschreven bereik
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Er is geen defect in de wieltoerentalsensor waargenomen
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Snelle modus (radiateurkoelventilatorrelais nr. 1, nr. 2 en nr. 3 staan op ON)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+De koelmiddeldruk is hoger dan het voorgeschreven bereik
+<br/> 
+ 
+</div> 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div>

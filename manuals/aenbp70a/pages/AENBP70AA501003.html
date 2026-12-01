@@ -1,0 +1,349 @@
+&#13;<div class="servinfo" id="AENBP70AA501003">&#13;<div class="scnbr">10E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Description of Keyless Start System Door Lock Function
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AENBP70AA501003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Door lock function consists of 3 types of lock / unlock methods: using request switch, using keyless entry system, and using key cylinder operation.
+</div> 
+&#13;<div class="servinfosub" id="AENBP70AA501003001"> 
+&#13;<div class="title">
+Lock / Unlock Using Door Request Switch
+</div> 
+&#13;<div class="ptxt">
+Lock / unlock the doors using door request switch as shown below.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Push door request switch incorporated in the outside handle of driver or passenger door or the rear end door.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Keyless start control module (1) activates mid inside antenna (2), rear inside antenna (3) to transmit request signal within the vehicle compartment and luggage compartment.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+When keyless start control module determines that remote controller (5) is not in vehicle compartment and luggage compartment, it activates the outside antenna of door at which door request switch was pushed and sends request signal to remote controller.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+The remote controller that receives request signal sends ID code to keyless start control module via external antenna which acts as keyless entry receiver (6).
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Keyless start control module compares ID code sent from remote controller with ID code registered in keyless start control module. If ID codes match, keyless start control module outputs door lock / unlock request signal (depending on door lock switch state) to BCM (7) through CAN communication.
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+BCM activates door lock actuator.
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="372px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60AA50001.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50001.swf" quality="high" type="application/x-shockwave-flash" height="372px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50001.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="34%"/><col width="5%"/><col width="26%"/><col width="5%"/><col width="24%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Signal flow “1” to “6” linked with Step 1) to 6)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+9.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Passenger door request switch
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Each door lock actuator
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Rear outside antenna
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+10.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Passenger side outside antenna
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+Rear end door request switch
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+8.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Driver door request switch
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Driver side outside antenna
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AENBP70AA501003002"> 
+&#13;<div class="title">
+Operation area
+</div> 
+&#13;<div class="ptxt">
+Distance between remote controller and each door antenna should be within approximately 80 cm (31.5 in, 2.6 ft) (1), to ensure operation of door lock function. Also, locking and unlocking are possible only when remote controller is within operation area where door request switch has been pushed. (For example: When driver door request switch has been pushed, remote controller should be within operation area of driver outside antenna.)
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Door lock or unlock may not function under any of the following conditions:
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+If remote controller is placed too close to vehicle, near to the ground, or too high up.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+If the same type of vehicles equipped with keyless start system are placed next to each other, and both keyless start systems are operated at the same time.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+If the registered remote controller and the unregistered one are carried at the same time.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="246px" width="374px"><param name="movie" value="assets/image/I9P60A/I9P60AA50002.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50002.swf" quality="high" type="application/x-shockwave-flash" height="246px" width="374px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50002.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="6%"/><col width="31%"/><col width="6%"/><col width="28%"/><col width="6%"/><col width="23%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Passenger side outside antenna
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Driver side outside antenna
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Rear outside antenna
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="topic" id="AENBP70AA501003003"> 
+&#13;<div class="title">
+Safety function
+</div> 
+&#13;<div class="ptxt">
+Doors cannot be locked with door request switch when any of the following conditions is present.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ignition mode is ACC or ON.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+One of the doors is open.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Keyless start control module determines that remote controller is in vehicle compartment.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="topic" id="AENBP70AA501003004"> 
+&#13;<div class="title">
+Remote controller lock-in vehicle prevention function
+</div> 
+&#13;<div class="ptxt">
+This function prevents driver from locking doors and leaving vehicle with remote controller left behind in vehicle compartment.
+</div> 
+&#13;<div class="ptxt">
+When mid inside antenna (1) or rear inside antenna (2) detects remote controller (i.e., remote controller is in the vehicle compartment) under the following condition, keyless start control module outputs an unlock doors request to BCM through CAN communication.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Doors are locked with key cylinder (emergency key) or door lock knob with one of the doors open.
+<br/> 
+ 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Remote controller lock-in vehicle prevention function may not operate when remote controller is on instrument panel, in one of the storage boxes, around the foot area of driver side or passenger side, or in door pocket, etc.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+When keyless start system function is off, remote controller lock-in vehicle prevention function does not operate.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="202px" width="320px"><param name="movie" value="assets/image/I9P60A/I9P60AA50003.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50003.swf" quality="high" type="application/x-shockwave-flash" height="202px" width="320px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50003.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="7%"/><col width="42%"/><col width="7%"/><col width="43%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Mid inside antenna detection area
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Rear inside antenna detection area
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70AA501003005"> 
+&#13;<div class="title">
+Lock / Unlock with Keyless Entry System
+</div> 
+&#13;<div class="ptxt">
+When all of the following conditions are met and the lock or unlock signal from remote controller is inputted into keyless start control module via keyless entry receiver, keyless start control module outputs door lock / unlock request signal (depending on the door lock switch state) to BCM through CAN communication. When BCM receives signal, it activates each door lock actuator.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ignition mode is OFF.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+All doors are closed. (When locking doors)
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70AA501003006"> 
+&#13;<div class="title">
+Lock / Unlock with Key Cylinder
+</div> 
+&#13;<div class="ptxt">
+When the lock or unlock signal from key cylinder switch is inputted into keyless start control module by key cylinder operation, keyless start control module outputs door lock / unlock request signal (depending on the door lock switch state) to BCM through CAN communication. When BCM receives signal, it activates each door lock actuator.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70AA501003007"> 
+&#13;<div class="title">
+Timer Lock Function
+</div> 
+&#13;<div class="ptxt">
+This function automatically locks doors again if doors are unlocked with door request switch or keyless entry system and no door is opened within approximately 30 seconds.
+</div> 
+</div> 
+</div>

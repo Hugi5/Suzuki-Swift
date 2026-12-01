@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suzuki Swift Service Manual</title>
+<link rel="stylesheet" href="assets/config8/suzuki_all.css">
+<script>window.RufflePlayer={config:{preferredRenderer:"canvas",autoplay:"on",unmuteOverlay:"hidden"}};</script>
+<script src="https://unpkg.com"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; }
+  header { background: #0f172a; color: #fff; padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  header a.home { color: #93c5fd; text-decoration: none; font-size: 13px; font-weight: 600; margin-right: 6px; }
+  header h1 { font-size: 15px; margin: 0; }
+  select, input { padding: 6px 10px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 13px; }
+  input { flex: 1; min-width: 180px; max-width: 360px; }
+  .wrap { display: flex; flex: 1; overflow: hidden; }
+  aside { width: 340px; background: #f8fafc; border-right: 1px solid #cbd5e1; display: flex; flex-direction: column; }
+  .tabs { display: flex; border-bottom: 1px solid #cbd5e1; background: #e2e8f0; padding: 6px 6px 0; gap: 4px; }
+  .tab { flex: 1; padding: 7px 6px; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; background: transparent; font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; }
+  .tab.active { background: #f8fafc; color: #1d4ed8; border-color: #cbd5e1; }
+  #sb { flex: 1; overflow-y: auto; padding: 10px; }
+  main { flex: 1; overflow-y: auto; padding: 24px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 13px; padding: 6px; border-radius: 5px; }
+  summary:hover { background: #e2e8f0; }
+  .tbtn { display: block; width: 100%; text-align: left; background: none; border: none; padding: 5px 8px 5px 18px; font-size: 12.5px; cursor: pointer; border-radius: 4px; color: #334155; }
+  .tbtn:hover { background: #e2e8f0; }
+  .tbtn.active { background: #2563eb; color: #fff; font-weight: 600; }
+  #content { max-width: 960px; margin: 0 auto; line-height: 1.5; }
+  #content img, #content object, #content ruffle-player { max-width: 100%; }
+  #modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.85); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
+  #modal.open { display: flex; }
+  #modalBox { background: #fff; width: 92vw; height: 88vh; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+  #modalTop { background: #0f172a; color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  #modalClose { background: #ef4444; color: #fff; border: none; border-radius: 5px; padding: 5px 12px; cursor: pointer; font-weight: 600; }
+  #modalBody { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 12px; }
+  #modalBody ruffle-player, #modalBody object, #modalBody img { width: 100%; height: 100%; object-fit: contain; }
+  @media (max-width: 768px) { .wrap { flex-direction: column; } aside { width: 100%; max-height: 40vh; border-bottom: 1px solid #cbd5e1; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="home">&larr; All Manuals</a>
+  <h1>SUZUKI SWIFT SERVICE MANUAL</h1>
+  <select id="langSel"></select>
+  <select id="mSel"></select>
+  <input type="search" id="qBox" placeholder="Search procedures or DTC (e.g. P0300, Brake)...">
+</header>
+<div class="wrap">
+  <aside>
+    <div class="tabs">
+      <button class="tab active" data-mode="all" onclick="setMode('all', this)">Contents</button>
+      <button class="tab" data-mode="dtc" onclick="setMode('dtc', this)">DTC Index</button>
+      <button class="tab" data-mode="sym" onclick="setMode('sym', this)">Symptoms</button>
+    </div>
+    <div id="sb">Loading...</div>
+  </aside>
+  <main><div id="content"><h2>Select a procedure from the left menu.</h2></div></main>
+</div>
+<div id="modal" onclick="if(event.target===this)closeModal()">
+  <div id="modalBox">
+    <div id="modalTop"><span id="modalTitle">Diagram Viewer</span><button id="modalClose" onclick="closeModal()">Close (Esc)</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<script>
+let allManuals = [], curM = "", curToc = [], curMode = "all";
+function setMode(mode, btn) {
+  curMode = mode;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  render(document.getElementById("qBox").value);
+}
+async function init() {
+  allManuals = await (await fetch("manuals.json")).json();
+  const params = new URLSearchParams(location.search);
+  const startId = (params.get("m") || "").toLowerCase();
+  const startManual = allManuals.find(x => x.id === startId);
+  const lSel = document.getElementById("langSel");
+  const langs = [...new Map(allManuals.map(m => [m.lang, m.langName])).entries()];
+  langs.forEach(([code, name]) => lSel.add(new Option(name, code)));
+  lSel.value = startManual ? startManual.lang : (langs.some(([c]) => c === "en") ? "en" : langs.at(0).at(0));
+  lSel.onchange = () => updateModels(lSel.value, null);
+  updateModels(lSel.value, startManual ? startManual.id : null);
+}
+function updateModels(lang, preferredId) {
+  const mSel = document.getElementById("mSel");
+  mSel.innerHTML = "";
+  const filtered = allManuals.filter(m => m.lang === lang);
+  filtered.forEach(m => mSel.add(new Option(`${m.name} (${m.count})`, m.id)));
+  mSel.onchange = () => loadM(mSel.value);
+  if (preferredId && filtered.some(m => m.id === preferredId)) mSel.value = preferredId;
+  if (filtered.length) loadM(mSel.value);
+}
+async function loadM(id) {
+  curM = id;
+  history.replaceState(null, "", `?m=${id}`);
+  curToc = await (await fetch(`manuals/${id}/toc.json`)).json();
+  render(document.getElementById("qBox").value);
+}
+function render(q) {
+  const sb = document.getElementById("sb");
+  sb.innerHTML = "";
+  const s = q.trim().toLowerCase();
+  curToc.forEach(sec => {
+    const items = sec.topics.filter(t => {
+      if (curMode === "dtc" && !t.isDtc) return false;
+      if (curMode === "sym" && !t.isSym) return false;
+      if (!s) return true;
+      return t.title.toLowerCase().includes(s) || (t.dtc && t.dtc.toLowerCase().includes(s));
+    });
+    if (!items.length) return;
+    const d = document.createElement("details");
+    if (s) d.open = true;
+    const sum = document.createElement("summary");
+    sum.textContent = sec.title;
+    d.appendChild(sum);
+    items.forEach(t => {
+      const b = document.createElement("button");
+      b.className = "tbtn";
+      b.dataset.id = t.id;
+      b.textContent = t.title;
+      b.onclick = () => loadT(t.id, b);
+      d.appendChild(b);
+    });
+    sb.appendChild(d);
+  });
+}
+async function loadT(tid, btn) {
+  const cleanId = tid.split("#").at(0);
+  document.querySelectorAll(".tbtn.active").forEach(x => x.classList.remove("active"));
+  const targetBtn = btn || document.querySelector(`.tbtn[data-id="${cleanId}"]`);
+  if (targetBtn) {
+    targetBtn.classList.add("active");
+    if (targetBtn.parentElement) targetBtn.parentElement.open = true;
+  }
+  const c = document.getElementById("content");
+  c.innerHTML = "<p>Loading...</p>";
+  const res = await fetch(`manuals/${curM}/pages/${cleanId}.html`);
+  c.innerHTML = res.ok ? await res.text() : `<p>Procedure ${cleanId} not found.</p>`;
+  linkTocTable(c);
+  document.querySelector("main").scrollTop = 0;
+}
+function linkTocTable(c) {
+  if (!c.querySelector(".foreword table")) return;
+  const codes = new Set([...document.querySelectorAll("#sb details summary")].map(s => s.textContent.split(" - ").at(0).replace(/\s+/g, "").toUpperCase()));
+  c.querySelectorAll("td.f-border-center").forEach(codeTd => {
+    const code = codeTd.textContent.replace(/\s+/g, "").toUpperCase();
+    const titleTd = codeTd.previousElementSibling;
+    if (!code || !titleTd || !codes.has(code)) return;
+    [titleTd, codeTd, ...titleTd.querySelectorAll("span"), ...codeTd.querySelectorAll("span")].forEach(el => {
+      el.style.setProperty("color", "#1d4ed8", "important");
+      el.style.setProperty("text-decoration", "underline", "important");
+      el.style.cursor = "pointer";
+    });
+    const go = () => {
+      setMode("all", document.querySelector('.tab[data-mode="all"]'));
+      const d = [...document.querySelectorAll("#sb details")].find(x => x.querySelector("summary").textContent.split(" - ").at(0).replace(/\s+/g, "").toUpperCase() === code);
+      if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" }); d.querySelector(".tbtn")?.click(); }
+    };
+    titleTd.onclick = go;
+    codeTd.onclick = go;
+  });
+}
+function closeModal() {
+  document.getElementById("modal").classList.remove("open");
+  document.getElementById("modalBody").innerHTML = "";
+}
+window.expandImage = function(src, type) {
+  const mb = document.getElementById("modalBody");
+  document.getElementById("modalTitle").textContent = src.split("/").pop();
+  if ((type && type.toLowerCase() === "swf") || src.toLowerCase().endsWith(".swf")) {
+    const rp = window.RufflePlayer?.newest()?.createPlayer();
+    if (rp) { mb.innerHTML = ""; mb.appendChild(rp); rp.load(src); }
+    else { mb.innerHTML = `<object type="application/x-shockwave-flash" data="${src}" width="100%" height="100%"></object>`; }
+  } else {
+    mb.innerHTML = `<img src="${src}" alt="Diagram">`;
+  }
+  document.getElementById("modal").classList.add("open");
+};
+window.loadSIE = id => loadT(id, null);
+window.jumpSIE = id => loadT(id, null);
+window.xref = id => loadT(id, null);
+window.showTool = num => alert("Special Tool Number: " + num);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+document.getElementById("qBox").oninput = e => render(e.target.value);
+init();
+</script>
+</body>
+</html>

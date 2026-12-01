@@ -1,0 +1,141 @@
+&#13;<div class="servinfo" id="AHUAP70A4604034">&#13;<div class="scnbr">4F</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+DTC C1090 / C1091 / C1094
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHUAP70A4604034','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AHUAP70A4604034001"> 
+&#13;<div class="title">
+DTC észlelésének körülményei és a hiba helye
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="67%"/><col width="33%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+DTC észlelésének körülményei
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+A hiba helye
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+ 
+<span class="bold">
+C1090: Az ECM körbefordulás számlálási hibát észlel az ESP<sup class="sup">®</sup> vezérlőmodulból
+</span> 
+<br/> 
+
+Az ESP<sup class="sup">®</sup> vezérlőmodul érvénytelen CAN adatokat küld az ECM-nek.
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+CAN kommunikációs áramkör
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ESP<sup class="sup">®</sup> vezérlőmodul
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+ 
+<span class="bold">
+C1091: Érvénytelen CAN adat az ECM-től
+</span> 
+<br/> 
+
+Az ECM-re vonatkozó DTC észlelhető.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+ 
+<span class="bold">
+C1094: Nyomaték igény elutasítási állapot
+</span> 
+<br/> 
+
+Az ESP<sup class="sup">®</sup> vezérlőmodul érvénytelen CAN adatokat fogad az ECM-től. (a motor nyomaték-vezérlésével kapcsolatban).
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70A4604034002"> 
+&#13;<div class="title">
+DTC hibakeresés
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="AHUAP70A4604034003">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="AHUAP70A4604034004">1</td>&#13;<td class="testaction">&#13;<div class="question">
+Végrehajtásra került az „ESP<sup class="sup">®</sup> rendszer ellenőrzése”?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Folytassa a 2. lépéssel.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Folytassa a következővel: 
+<a href="javascript: xref('AHUAP70A4604001')">ESP® rendszer ellenőrzése</a>
+ .
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AHUAP70A4604034005">2</td>&#13;<td class="testaction">&#13;<div class="title">
+DTC ellenőrzése
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Hajtsa végre a következőket: 
+<a href="javascript: xref('AHUAP70A4604005')">DTC ellenőrzése</a>
+.
+</div>&#13;<div class="question">
+Található a C1090, C1091 vagy C1094 hibakódon kívül más kívül más DTC is?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Folytassa a vonatkozó DTC-hibaelhárítással.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Folytassa a 3. lépéssel.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AHUAP70A4604034006">3</td>&#13;<td class="testaction">&#13;<div class="title">
+Ellenőrizze az ECM DTC-it.
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Ellenőrizze a DTC-t az ECM-ben. 
+<a class="titleoff" href="javascript: xref('AHUAP70A1104003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+DTC U0073 vagy U0121 észlelhető?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Lásd: 
+<a href="javascript: xref('AHUAP70AA804004')">Hibaelhárítás „Kommunikációs busz kikapcsolva” állapot esetén</a>
+ vagy 
+<a href="javascript: xref('AHUAP70AA804003')">Hibaelhárítás Nincs kommunikáció esetén</a>
+.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Cserélje ki az ESP<sup class="sup">®</sup> hidraulikaegységet / vezérlőmodul egységet, majd újból kérdezze le a DTC-ket. 
+<a class="titleoff" href="javascript: xref('AHUAP70A4606005')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr></table> 
+</div> 
+</div>

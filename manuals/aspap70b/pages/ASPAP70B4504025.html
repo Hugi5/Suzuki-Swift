@@ -1,0 +1,141 @@
+&#13;<div class="servinfo" id="ASPAP70B4504025">&#13;<div class="scnbr">4E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+DTC C1090/C1091/C1094
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASPAP70B4504025','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="ASPAP70B4504025001"> 
+&#13;<div class="title">
+Condición de detección del DTC y área afectada
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="67%"/><col width="33%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Condición de detección del DTC
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Área afectada
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+ 
+<span class="bold">
+C1090: El ECM ha detectado un fallo en el contador de rodillo desde el módulo de control del ABS
+</span> 
+<br/> 
+
+El módulo de control del ABS envía datos CAN no válidos al ECM.
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Circuito de comunicación CAN
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Módulo de control del ABS
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+ 
+<span class="bold">
+C1091: Datos no válidos de CAN del ECM 
+</span> 
+<br/> 
+
+Se detecta un DTC relacionado con el ECM.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+ 
+<span class="bold">
+C1094: Estado de rechazo de solicitud de par
+</span> 
+<br/> 
+
+El módulo de control del ABS recibe datos no válidos de CAN procedentes del ECM (sobre el control del par motor).
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPAP70B4504025002"> 
+&#13;<div class="title">
+Localización y reparación de la avería correspondiente al DTC
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASPAP70B4504025003">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASPAP70B4504025004">1</td>&#13;<td class="testaction">&#13;<div class="question">
+¿Se realizó la "Inspección del ABS"?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vaya al paso 2.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vaya a 
+<a href="javascript: xref('ASPAP70B4504001')">Inspección del ABS</a>
+.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASPAP70B4504025005">2</td>&#13;<td class="testaction">&#13;<div class="title">
+Verificación de DTC
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Efectúe 
+<a href="javascript: xref('ASPAP70B4504005')">Comprobación del DTC</a>
+.
+</div>&#13;<div class="question">
+¿Existe algún DTC distinto de C1090, C1091 o C1094?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vaya a la localización de averías del DTC correspondiente.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vaya al paso 3.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASPAP70B4504025006">3</td>&#13;<td class="testaction">&#13;<div class="title">
+Revise el DTC para el ECM.
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Revise el DTC del ECM. 
+<a class="titleoff" href="javascript: xref('ASPAP70B1104003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+¿Se ha detectado el DTC U0073 o U0121?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vaya a 
+<a href="javascript: xref('ASPAP70BA804004')">Localización y reparación de averías para Bus de comunicación apagado</a>
+ o 
+<a href="javascript: xref('ASPAP70BA804003')">Localización y reparación de averías para Comunicación perdida</a>
+.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Sustituya el conjunto de la unidad hidráulica/módulo de control del ABS y vuelva a comprobar los DTC. 
+<a class="titleoff" href="javascript: xref('ASPAP70B4506004')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr></table> 
+</div> 
+</div>

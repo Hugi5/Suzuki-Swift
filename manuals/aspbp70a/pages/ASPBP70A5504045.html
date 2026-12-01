@@ -1,0 +1,161 @@
+&#13;<div class="servinfo" id="ASPBP70A5504045">&#13;<div class="scnbr">5E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+DTC P1825
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASPBP70A5504045','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="ASPBP70A5504045001"> 
+&#13;<div class="title">
+Condición de detección del DTC y área afectada
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="57%"/><col width="43%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Condición de detección del DTC
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Área afectada
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+ 
+<span class="bold">
+P1825: Correlación del conjunto del cuerpo de válvula-TCM 
+</span> 
+<br/> 
+
+El TCM y el valor de aprendizaje de la ROM no coinciden.
+<br/> 
+
+(Lógica de detección de 2 ciclos de conducción)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+La inicialización del valor de aprendizaje del TCM no se ha implementado.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+TCM
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPBP70A5504045008"> 
+&#13;<div class="title">
+Descripción del sistema
+</div> 
+&#13;<div class="ptxt">
+Cuando los datos y el valor de aprendizaje del TCM en la ROM no coinciden, el TCM determina que existe una anomalía.
+</div> 
+&#13;<div class="ptxt">
+Se detecta el DTC P1825 si la inicialización del valor de aprendizaje del TCM no se ha implementado: 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+El TCM no se sustituye aunque se sustituya el conjunto de CVT.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Sustitución del TCM usado
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPBP70A5504045002"> 
+&#13;<div class="title">
+Procedimiento de confirmación del DTC
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Compruebe que se cumple la siguiente condición en este procedimiento.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+11 V &lt; Tensión de la batería &lt; 15 V
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Coloque el interruptor de encendido en la posición ON durante 10 seg. en la posición P o N.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Coloque el interruptor de encendido en la posición OFF y deje el interruptor de encendido en la posición OFF durante 10 seg.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Repita el paso 1).
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPBP70A5504045003"> 
+&#13;<div class="title">
+Localización y reparación de la avería correspondiente al DTC
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASPBP70A5504045004">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASPBP70A5504045005">1</td>&#13;<td class="testaction">&#13;<div class="question">
+¿Se ha realizado la "Inspección del sistema de la CVT"?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vaya al paso 2.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vaya a 
+<a href="javascript: xref('ASPBP70A5504001')">Inspección del sistema de la CVT</a>
+.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASPBP70A5504045006">2</td>&#13;<td class="testaction">&#13;<div class="title">
+Verificación de DTC
+</div>&#13;<div class="question">
+¿Aparece otro DTC además del P1825?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vaya a la localización y reparación de averías de DTC correspondiente.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vaya al paso 3.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASPBP70A5504045007">3</td>&#13;<td class="testaction">&#13;<div class="title">
+Nueva comprobación del DTC.
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Efectúe 
+<a href="javascript: xref('ASPBP70A5506001')">Inicialización del valor de aprendizaje del TCM</a> 
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Borre el DTC. 
+<a class="titleoff" href="javascript: xref('ASPBP70A5504012')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Realice el procedimiento de confirmación del DTC y verifíquelo.
+</div>&#13;<div class="question">
+¿Se sigue detectando el DTC P1825?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Sustituya el TCM por uno en buen estado y vuelva a comprobar los DTC. 
+<a class="titleoff" href="javascript: xref('ASPBP70A5506004')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Fin de la inspección.
+</div> 
+</td></tr></table> 
+</div> 
+</div>

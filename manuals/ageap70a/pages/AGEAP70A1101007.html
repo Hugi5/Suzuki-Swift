@@ -1,0 +1,18 @@
+&#13;<div class="servinfo" id="AGEAP70A1101007">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Beschreibung der Kalibrierung des elektrischen Drosselklappensystems
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AGEAP70A1101007','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Das ECM errechnet den geregelten Öffnungswinkel der Drosselklappe auf Grundlage der vollständig geschlossenen Drosselklappenposition der elektrischen Drosselklappensteuerung. Die Daten der vollständig geschlossenen Position werden im Speicher des ECM abgelegt. Die Schließposition der Drosselklappe der elektrischen Drosselklappensteuerung (Signalspannung des Drosselklappenstellungssensors bei vollständig geschlossener Drosselklappe) unterscheidet sich stets zwischen den Systemen, da sie durch individuelle Bauteiltoleranzen der Drosselklappe und des Drosselklappen-Positionssensors beeinflusst wird. Da diese individuellen Differenzen für die Steuerung der Drosselklappe berücksichtigt werden müssen, ist es notwendig, die Daten der vollständig geschlossenen Drosselklappenposition im ECM zu registrieren. Wenn diese Daten im ECM registriert sind, werden sie im RAM (Speicher) des ECM gespeichert und als Basisdaten für die Steuerung der Drosselklappe verwendet. Diese Daten gehen verloren, wenn die in 
+<a href="javascript: xref('AGEAP70A1000001')">Vorsichtsmaßnahmen für den Motor</a>
+ unter "Vorsichtsmaßnahmen bei der Kalibrierung des elektrischen Drosselklappensystems" aufgeführten Arbeiten ausgeführt werden.
+</div> 
+&#13;<div class="ptxt">
+Nachdem das Drosselklappengehäuse und/oder die APP-Sensor-Baugruppe ausgetauscht wurden, müssen die Daten der vollständig geschlossenen Position im Speicher des ECM einmal gelöscht und neue Daten registriert werden. Andernfalls kann das ECM die vollständig geschlossene Position nicht ordnungsgemäß beurteilen.
+</div> 
+&#13;<div class="ptxt">
+Für das Verfahren zur Registrierung dieser Daten siehe 
+<a href="javascript: xref('AGEAP70A1306005')">Kalibrierung des elektrischen Drosselklappensteuersystems</a>
+. (Nach Verlust der Daten der vollständigen Schließposition öffnet und schließt das ECM die Drosselklappe beim nächsten Einschalten der Zündung für ca. 60 Sek., um die vollständige Schließposition der Drosselklappe zu registrieren. Wenn der Motor während dieser Registrierung gestartet wird, können Symptome wie z. B. "längere Anlasszeit" oder "langsamer Anstieg der Motordrehzahl direkt nach dem Starten" auftreten. Durch Ausschalten der Zündung und Neustart des Motor kann die Position korrekt im ECM registriert werden.)
+</div> 
+</div>

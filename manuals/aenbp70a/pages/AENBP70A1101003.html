@@ -1,0 +1,759 @@
+&#13;<div class="servinfo" id="AENBP70A1101003">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+OBD System Description
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AENBP70A1101003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AENBP70A1101003010"> 
+&#13;<div class="title">
+Discrimination for OBD System
+</div> 
+&#13;<div class="ptxt">
+There are three types of OBD system, type A, B and C, in accordance with the regulation of each country.
+</div> 
+&#13;<div class="ptxt">
+For discrimination of market code, refer to 
+<a href="javascript: xref('AENBP70A0101010')">Identification Plate</a>
+.
+</div> 
+&#13;<div class="spec"> 
+&#13;<div class="title">
+Vehicle equipped with the OBD system of Type A:
+</div> 
+&#13;<div class="ptxt">
+Market code E06, E24, E38 and E71
+</div> 
+</div> 
+&#13;<div class="spec"> 
+&#13;<div class="title">
+Vehicle equipped with the OBD system of Type B:
+</div> 
+&#13;<div class="ptxt">
+Market code E35
+</div> 
+</div> 
+&#13;<div class="spec"> 
+&#13;<div class="title">
+Vehicle equipped with the OBD system of Type C:
+</div> 
+&#13;<div class="ptxt">
+Market code E05, E10, E30, E43 and E96
+</div> 
+</div> 
+&#13;<div class="table"> 
+&#13;<div class="title">
+OBD system summary table
+</div> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="82%"><col width="42%"/><col width="29%"/><col width="29%"/> 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+ 
+  
+ </th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Type A and B
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Type C
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Freeze frame data
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+Available
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+Available
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+System readiness test
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+Available
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+Not available
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+SUZUKI scan tool (SUZUKI- SDT)
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+Available
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+Available
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+CAN communication OBD generic scan tool
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+Available
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Not available
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70A1101003014"> 
+&#13;<div class="title">
+General Description (Type A and B)
+</div> 
+&#13;<div class="ptxt">
+The ECM has the following functions.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+When ignition is ON with the engine at a stop, the ECM turns on the MIL (1) to check the circuit of the MIL.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+When ECM detects a malfunction which gives an adverse effect to vehicle emission while the engine is running, ECM makes the MIL in the combination meter of the instrument panel turn on or blink (blinking only when detecting a misfire which can cause damage to the catalyst) and stores the malfunction area in its memory.
+<br/> 
+
+(If ECM detects a malfunction only in the first driving cycle (refer to 
+<a href="javascript: xref('AENBP70A1101003002')">Driving Cycle</a>
+) but does not detect the same malfunction in the next 2 consecutive driving cycles, ECM does not turn on MIL although it retains the associated DTC in its memory.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+For some malfunctions, ECM adopts the 2 (type B) or 3 (type A) driving cycle detection logic (refer to 
+<a href="javascript: xref('AENBP70A1101003016')">2 Driving Cycle Detection Logic</a>
+or 
+<a href="javascript: xref('AENBP70A1101003003')">3 Driving Cycle Detection Logic</a>
+) to prevent erroneous detection. 
+<br/> 
+
+With this logic, MIL is turned on when the same malfunction is detected in 3 consecutive driving cycles.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+When a malfunction is detected, engine and driving conditions at the moment the malfunction was detected are stored in ECM memory as freeze frame data. (For the details, refer to description on 
+<a href="javascript: xref('AENBP70A1101003007')">Freeze frame data clearance:</a>
+.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Not only SUZUKI scan tool (2) but also CAN communication OBD generic scan tool can communicate with ECM via DLC (3). (Diagnostic information can be accessed using a scan tool.)
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70A1101003015"> 
+&#13;<div class="title">
+General Description (Type C)
+</div> 
+&#13;<div class="ptxt">
+ECM diagnoses troubles which may occur in the engine and emission control system when ignition is ON and the engine is running, and indicates the result by turning on MIL (1). ECM and MIL operate as follows.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+MIL lights when ignition is ON with the engine at a stop regardless of the condition of Engine and Emission control system. This is only to check MIL in the combination meter and its circuit.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+If the engine and emission control system is free from any troubles, the ECM turns off the MIL several seconds after the engine starts.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+When ECM detects a trouble which has occurred in the engine and emission control system, it makes MIL turn ON while the engine is running to warn the driver of such occurrence of trouble and at the same time it stores the trouble area in ECM memory. (The memory is kept as it is even if the trouble was only temporary and disappeared immediately. And it is not erased unless it is cleared by SUZUKI scan tool (2).)
+<br/> 
+
+For further detail of the checking / clearing procedure, refer to 
+<a href="javascript: xref('AENBP70A1104003')">DTC Check</a>
+ or 
+<a href="javascript: xref('AENBP70A1104004')">DTC Clearance</a>
+.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+SUZUKI scan tool (2) can communicate with ECM via DLC (3).
+<br/> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><img src="assets/image/IBP60B/IBP60B110001.jpg" width="328px" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IBP60B/IBP60B110001.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70A1101003001"> 
+&#13;<div class="title">
+Warm-Up Cycle
+</div> 
+&#13;<div class="ptxt">
+A “Warm-Up Cycle” means sufficient vehicle operation such that the coolant temperature has risen by at least 22 °C (40 °F) from engine starting and reaches a minimum temperature of at least 70 °C (160 °F).
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70A1101003002"> 
+&#13;<div class="title">
+Driving Cycle
+</div> 
+&#13;<div class="ptxt">
+A “Driving Cycle” is a duration from an engine startup to the following engine shutoff.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70A1101003016"> 
+&#13;<div class="title">
+2 Driving Cycle Detection Logic
+</div> 
+&#13;<div class="ptxt">
+The malfunction detected in the first driving cycle is stored in ECM memory (in the form of pending DTC) but MIL does not light at this time. ECM causes the MIL to light up when it detects second time the same malfunction in the next driving cycle.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70A1101003003"> 
+&#13;<div class="title">
+3 Driving Cycle Detection Logic
+</div> 
+&#13;<div class="ptxt">
+The malfunction detected in the first driving cycle is stored in ECM memory (in the form of pending DTC) but MIL does not light at this time. ECM causes the MIL to light up when it detects third time the same malfunction in the next two driving cycles.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70A1101003004"> 
+&#13;<div class="title">
+Pending DTC
+</div> 
+&#13;<div class="ptxt">
+“Pending DTC” is relevant to those DTCs to which the 2 (type B) or 3 (type A and C) driving cycle detection logic is applied. If such a DTC is detected and stored temporarily during the first of three consecutive driving cycles, the DTC is called pending DTC.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70A1101003005"> 
+&#13;<div class="title">
+Freeze Frame Data
+</div> 
+&#13;<div class="ptxt">
+ECM stores the engine and driving conditions at the moment of the detection of a malfunction in its memory. This data is called “Freeze Frame Data”.
+</div> 
+&#13;<div class="ptxt">
+Therefore, it is possible to know engine and driving conditions (e.g., whether the engine was warm or not, whether the vehicle was running or stopped, whether air/fuel mixture was lean or rich) when a malfunction was detected by checking the freeze frame data. Also, ECM has a function to store each freeze frame data for three different malfunctions in the order of their detection. Utilizing this function, it is possible to know the order of detection of these malfunctions. If facilitates recheck and diagnosis of a trouble.
+</div> 
+&#13;<div class="ptxt">
+For details of freeze data that can be read from ECM, refer to the table below.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="50%"><col width="100%"/> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:2px;"> 
+
+DTC
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Fuel System
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Calculated Load
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+ECT
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Short Term Fuel Trim
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Long Term Fuel Trim
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Engine Speed
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Vehicle Speed
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Ignition Advance
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Intake Air Temperature
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAF
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute TP 1*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Time Since Engine Start
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+EVAP Canist Prg Duty
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Fuel Tank Level
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Barometric Pres
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Battery Voltage
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Relative TP**
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute TP 2*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute APP 1*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute APP 2*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:2px;"> 
+
+Target Throt Pos
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Freeze frame data with asterisk (*) indicates the ratio of the output voltage to the power supply voltage of related sensor.
+<br/> 
+
+When power supply voltage is 5.0 V and output voltage is 4.0 V, freeze frame data is displayed as follows.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+For systems where the output is proportional to the input voltage, it displays 80% (= the percent of maximum input reference voltage).
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+For systems where the output is inversely proportional to the input voltage, it displays 20% (=100% minus the percent of maximum input reference voltage).
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+For relative TP with asterisks (**) in above table, it indicates value calculated by formula ((output voltage – output voltage at closed throttle position) / power supply voltage).
+<br/> 
+
+When power supply voltage is 5.0 V and output voltage at closed throttle position is 1.0 V, freeze frame data is displayed as follows.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+At closed throttle position (output voltage = 1.0 V), it displays 0%.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+At wide open throttle position (output voltage = 4.0 V), it displays 60%.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="ptxt">
+However, for systems where the output is inversely proportional to the input voltage, it displays 100% minus above mentioned formula.
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+&#13;<div class="title">
+Freeze frame data (for example)
+</div> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="321px" width="238px"><param name="movie" value="assets/image/I9R90A/I9R90A111029.swf"/><param name="quality" value="high"/><embed src="assets/image/I9R90A/I9R90A111029.swf" quality="high" type="application/x-shockwave-flash" height="321px" width="238px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9R90A/I9R90A111029.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="topic" id="AENBP70A1101003006"> 
+&#13;<div class="title">
+Priority of freeze frame data:
+</div> 
+&#13;<div class="ptxt">
+ECM has 4 frames where freeze frame data can be stored.
+</div> 
+&#13;<div class="ptxt">
+Frame 1 is a special frame where freeze frame data concerning emission-affecting malfunction has priority over data related to other (general) malfunctions. If any emission-affecting malfunction is detected while Frame 1 is holding a data related to general malfunctions (priority “2” data in the following table), then the currently stored data is replaced by the data concerning the newly detected malfunction (priority “1” data in the following table).
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="11%"/><col width="89%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Priority
+ 
+</th> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Freeze frame data in Frame 1
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+1
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Data concerning any of the following malfunctions: Misfire Detected (P0300 – P0304), System Too Lean (P0171) and System Too Rich (P0172)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+2
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Data concerning malfunctions other than the above.
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="ptxt">
+Frames 2 to 4 are assigned to general malfunctions. They individually store the freeze frame data for 3 different general malfunctions in the order of detection (i.e., Frame 2 stores the data for the first detected malfunction and Frame 4 the data for the last detected malfunction). Unlike the Frame 1 data, the data in these 3 frames are not updated, so freeze frame data for any malfunction detected subsequently are not stored anywhere.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="159px" width="600px"><param name="movie" value="assets/image/I7V10A/I7V10A111002.swf"/><param name="quality" value="high"/><embed src="assets/image/I7V10A/I7V10A111002.swf" quality="high" type="application/x-shockwave-flash" height="159px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7V10A/I7V10A111002.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="ptxt">
+—: No freeze frame data
+</div> 
+</div> 
+&#13;<div class="topic" id="AENBP70A1101003007"> 
+&#13;<div class="title">
+Freeze frame data clearance:
+</div> 
+&#13;<div class="ptxt">
+When a DTC is cleared, the freeze frame data for the malfunction represented by this DTC is also cleared.
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENBP70A1101003008"> 
+&#13;<div class="title">
+System Readiness Test (Type A and B)
+</div> 
+&#13;<div class="ptxt">
+The system readiness test is performed for the purpose of confirming that each of the exhaust-emission-related systems fulfills the conditions that allow ECM to detect a malfunction if it occurs and to set the corresponding DTC.
+</div> 
+&#13;<div class="ptxt">
+The test is carried out by monitoring the specific items (components) using a scan tool (SUZUKI scan tool or CAN communication OBD generic scan tool). When the test shows that the conditions pre-established for the tested system are met, ECM performs an on-board diagnosis of the system, changes the status of the system readiness test from “Incomplete” to “Complete”, and causes the “Complete” status to be displayed on the scan tool.
+</div> 
+&#13;<div class="ptxt">
+The “Complete” status is maintained until DTC clearance operation is performed using the scan tool.
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+The system readiness test status may change from “Complete” to “Incomplete” if any of the following service operations is performed.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Disconnection of battery negative (–) cable
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Disconnection of ECM connectors
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Removal of ECM ground cable
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+The items (components) indicated in the table below are monitored in the system readiness test to confirm the readiness for detecting the DTCs listed beside each monitoring item.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+The “Complete” or “Incomplete” status identified through the system readiness test does NOT mean the “Normal” or “Abnormal” result of the on-board diagnosis.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AENBP70A1101003009"> 
+&#13;<div class="title">
+Monitoring item of system readiness test
+</div> 
+&#13;<div class="table"> 
+&#13;<div class="title">
+Type A:
+</div> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="35%"/><col width="22%"/><col width="21%"/><col width="22%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Monitoring item
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="3" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+DTC related to monitoring item
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Catalyst
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0420
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+O2 Sensor
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+P0133
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+P2270
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+P2271
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="table"> 
+&#13;<div class="title">
+Type B:
+</div> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="98%"><col width="44%"/><col width="28%"/><col width="27%"/> 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Monitoring item
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+DTC related to monitoring item
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Catalyst
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0420
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+O2 Sensor
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+P0133
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+P2271
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div>

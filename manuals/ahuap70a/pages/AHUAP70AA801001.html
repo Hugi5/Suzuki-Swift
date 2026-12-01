@@ -1,0 +1,39 @@
+&#13;<div class="servinfo" id="AHUAP70AA801001">&#13;<div class="scnbr">10H</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Kommunikációs rendszer leírása
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHUAP70AA801001','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AHUAP70AA801001001"> 
+&#13;<div class="title">
+A rendszer leírása
+</div> 
+&#13;<div class="ptxt">
+A vezérlőmodulok és a berendezések között a kommunikáció a különböző adatokat tartalmazó, párhuzamosan kezelendő ON/OFF digitális jelek folyamatos fogadásával és küldésével történik. A fenti adatok továbbítását/fogadását soros kommunikációs interfésznek nevezzük.
+</div> 
+&#13;<div class="ptxt">
+A járművön belüli kommunikációs rendszerek soros kommunikációs interfész típusokat alkalmaznak, úgymint UART, CAN és LIN protokollok (kommunikációs szabványok).
+</div> 
+&#13;<div class="ptxt">
+Az UART a kulcsnélküli indítás vezérlőmodul és a kormányzár egység közötti kommunikációra szolgál.
+</div> 
+&#13;<div class="ptxt">
+A LIN a műszeregység és a parkolásérzékelő rendszer vezérlőmodulja, illetve a HVAC vezérlőmodul és az automatikus A/C panelje közötti kommunikációt biztosítja.
+</div> 
+&#13;<div class="ptxt">
+Ezen kívül a kulcsnélküli indítás vezérlőmodulja (nyomógombos indítórendszerrel szerelt modell), A BCM, az ECM, a műszeregység, a szervokormány-vezérlő modul, a HVAC vezérlőmodul (automatikus A/C-vel szerelt modell), az ESP<sup class="sup">®</sup> vezérlőmodul, az SDM és a kormányszög-érzékelő küld és fogad adatokat a CAN kommunikáció csavart érpárján (CAN magas jelszint és CAN alacsony jelszint) keresztül. Egy vezérlőmodul által begyűjtött adatok CAN kommunikáció útján más vezérlőmodulokkal is megoszthatók.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70AA801001002"> 
+&#13;<div class="title">
+CAN kommunikációs jel
+</div> 
+&#13;<div class="ptxt">
+A CAN kommunikációs rendszer soros kommunikációs rendszer, mely nagyszámú adatot (érzékelők, vezérlőegységek és vezérlő jelek értékeit) továbbít ON-OFF digitális jelekként a kommunikációs vezetéken. A rendszer két vezetéket használ (CAN magas és CAN alacsony) a kommunikációs áramkörben, nagy sebességű kommunikáció meleltt is kiváló megbízhatóságot szavatolva ezzel. 
+</div> 
+&#13;<div class="ptxt">
+A soros kommunikáció az alábbi ábra szerint valósul meg 2,5 V feszültségű referencia szinttel a CAN magas jel (1) és a CAN alacsony jel (2) esetén is. A CAN magas jel tartománya 2,5 V -tól kb. 3,5 V-ig, míg a CAN alacsony jel tartománya 2,5 V -tól kb. 1,5 V-ig terjed. Amikor mindkettő értéke 2,5 V, a jelet a rendszer OFF állapotként értelmezi. Ha a CAN magas jel 3,5 V és a CAN alacsony jel 1,5 V (azaz, ha a magas és az alacsony feszültség közötti különbség nagyobb mint 2 V) a jelet a rendszer ON állapotként értelmezi. Ebből az okból, a CAN kommunikációs jel sajátossága, hogy a jel hullámformája szimmetrikus a CAN magas és a CAN alacsony jelek között a 2,5 V szintre. A CAN kommunikációban hiba jelentkezik, ha a jelforma szimmetriája megszűnik.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="189px" width="541px"><param name="movie" value="assets/image/I7V10A/I7V10AA81002H.swf"/><param name="quality" value="high"/><embed src="assets/image/I7V10A/I7V10AA81002H.swf" quality="high" type="application/x-shockwave-flash" height="189px" width="541px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7V10A/I7V10AA81002H.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+</div> 
+</div>

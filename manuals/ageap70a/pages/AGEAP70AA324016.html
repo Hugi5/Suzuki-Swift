@@ -1,0 +1,121 @@
+&#13;<div class="servinfo" id="AGEAP70AA324016">&#13;<div class="scnbr">10C</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+DTC B1175
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AGEAP70AA324016','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AGEAP70AA324016001"> 
+&#13;<div class="title">
+Bedingung für DTC-Erfassung und Störungsbereich
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="63%"/><col width="37%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Bedingung für DTC-Erfassung
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Störungsbereich
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+ 
+<span class="bold">
+B1175: Nicht registrierte Wegfahrsperrendaten 
+</span> 
+<br/> 
+
+ID-Code der Wegfahrsperre ist nicht im Steuermodul für schlüsselloses Starten registriert.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Fernbedienung ist nicht registriert.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Steuermodul für schlüsselloses Starten
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70AA324016002"> 
+&#13;<div class="title">
+DTC-Fehlersuche
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Erfolgt die Registrierung der Wegfahrsperre nicht auf normalem Weg, ist zu prüfen, ob das ECM mit den Spezifikationen übereinstimmt oder nicht oder ob DTC der CAN-Kommunikation nicht angezeigt wird. Fernbedienung selbst überprüfen.
+</div> 
+</div></div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="AGEAP70AA324016003">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="AGEAP70AA324016006">1</td>&#13;<td class="testaction">&#13;<div class="title">
+DTC-Überprüfung
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+DTCs im Steuermodul für schlüsselloses Starten abrufen. 
+<a class="titleoff" href="javascript: xref('AGEAP70AA504003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Werden CAN-DTC(s) erfasst?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Weiter mit betreffender DTC-Fehlersuche.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Weiter mit Schritt 2.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AGEAP70AA324016005">2</td>&#13;<td class="testaction">&#13;<div class="title">
+DTC-Überprüfung
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+DTC bezüglich CAN-Kommunikation überprüfen.
+</div>&#13;<div class="question">
+Werden CAN-DTC(s) erfasst?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Weiter mit betreffender DTC-Fehlersuche.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Weiter mit Schritt 3.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AGEAP70AA324016004">3</td>&#13;<td class="testaction">&#13;<div class="title">
+Registrierung der Fernbedienung
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+"Wgfhrspr-Schlsslreg." durchführen. 
+<a class="titleoff" href="javascript: xref('AGEAP70AA326002')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Sicherstellen, dass die Zündung ausgeschaltet ist.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Zündung auf "ON" stellen.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Die DTCs erneut abrufen. 
+<a class="titleoff" href="javascript: xref('AGEAP70AA324003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Wird DTC B1175 weiterhin erfasst?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Steuermodul für schlüsselloses Starten ersetzen und DTC erneut überprüfen. 
+<a class="titleoff" href="javascript: xref('AGEAP70AA506003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Ende. (Fernbedienung war nicht registriert).
+</div> 
+</td></tr></table> 
+</div> 
+</div>

@@ -1,0 +1,39 @@
+&#13;<div class="servinfo" id="AFRAP70AA801001">&#13;<div class="scnbr">10H</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Description du système de communication 
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AFRAP70AA801001','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AFRAP70AA801001001"> 
+&#13;<div class="title">
+Description du système 
+</div> 
+&#13;<div class="ptxt">
+Pour chaque module et dispositif de commande, la communication est établie via l'entrée/sortie continue de signaux numériques ON/OFF, avec une gestion parallèle de plusieurs éléments de données. La transmission/émission de ces données est appelée interface de communication sérielle. 
+</div> 
+&#13;<div class="ptxt">
+Plusieurs types d'interface de communication sérielle, comme les protocoles (normes de communication) UART, CAN et LIN, ont été adoptés pour le système embarqué. 
+</div> 
+&#13;<div class="ptxt">
+L'UART est utilisé pour la communication entre module de commande de démarrage sans clé et l'unité de verrouillage de direction. 
+</div> 
+&#13;<div class="ptxt">
+La LIN est utilisée pour la communication entre le combiné d'instruments et le module de commande de système de capteur de stationnement, et pour la communication entre le module de commande HVAC et le panneau A/C automatique. 
+</div> 
+&#13;<div class="ptxt">
+De plus, le module de commande de démarrage sans clé (modèle à démarrage sans clé), le BCM, l'ECM, le combiné d'instruments, le module de commande P/S, le module de commande HVAC (modèle à A/C automatique), le module de commande ESP<sup class="sup">®</sup>, le SDM et le capteur d'angle de braquage transmettent/reçoivent des données grâce à une paire torsadée de deux lignes de communication (CAN élevé et CAN faible) connectées via la communication CAN. Les données obtenues par un module de commande peuvent être partagées avec l'autre module de commande via le CAN. 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70AA801001002"> 
+&#13;<div class="title">
+Signal de communication CAN 
+</div> 
+&#13;<div class="ptxt">
+Le système de communication CAN est un système de communication sérielle qui transmet un ensemble de données (valeurs des capteurs, données de commande et signaux de commande) sous forme de signaux numériques ON-OFF via les lignes de communication. Ce système utilise deux lignes (CAN élevé et CAN faible) pour le circuit de communication afin de maintenir un niveau de fiabilité élevé même lors de l'utilisation de la communication sérielle à haute vitesse. 
+</div> 
+&#13;<div class="ptxt">
+La communication sérielle se produit comme indiqué ci-dessous, avec un niveau de référence de 2,5 V tant pour le signal CAN élevé (1) que pour le signal CAN faible (2). La plage du signal CAN élevé se situe entre 2,5 V et environ 3,5 V, et la plage de signal CAN faible entre 2,5 V et environ 1,5 V. Lorsque les deux indiquent 2,5 V, le signal est considéré comme OFF. Lorsque le signal CAN élevé indique 3,5 V et le signal CAN faible indique 1,5 V (c'est-à-dire que la différence de tension élevée et la tension faible est supérieure à 2 V), le signal est considéré comme ON. Pour cette raison, une fonction du signal de communication CAN consiste à vérifier si la forme d'onde de signal est symétrique entre les signaux CAN élevé et CAN faible à un niveau de 2,5 V. La communication CAN échoue lorsque la forme d'onde de signal symétrique disparaît. 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="190px" width="541px"><param name="movie" value="assets/image/I7V10A/I7V10AA81002F.swf"/><param name="quality" value="high"/><embed src="assets/image/I7V10A/I7V10AA81002F.swf" quality="high" type="application/x-shockwave-flash" height="190px" width="541px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7V10A/I7V10AA81002F.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+</div> 
+</div>

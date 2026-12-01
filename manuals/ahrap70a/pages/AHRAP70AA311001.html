@@ -1,0 +1,35 @@
+&#13;<div class="servinfo" id="AHRAP70AA311001">&#13;<div class="scnbr">10C</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Uvod u sustav kontrole blokade motora
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHRAP70AA311001','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Kad je kontakt uključen, antena zavojnice blokade motora prima kod primopredajnika iz ključa za pokretanje.
+</div> 
+&#13;<div class="ptxt">
+Antena zavojnice blokade motora zatim šalje kod primopredajnika koji BCM potom prima putem serijske komunikacije.
+</div> 
+&#13;<div class="ptxt">
+BCM uspoređuje ovaj kod primopredajnika s kodom primopredajnika koji je već registriran u BCM-u.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ako se oba primopredajnika podudaraju, BCM šalje signal odobrenja pokretanja motora putem CAN komunikacije na ECM.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ako se ne podudaraju oba primopredajnika, BCM šalje signal zabrane pokretanja motora putem CAN komunikacije na ECM.
+<br/> 
+ 
+</div> 
+&#13;<div class="ptxt">
+Po primitku signala zabrane pokretanja motora, ECM trenutačno zaustavlja ubrizgavanje goriva, sprječavajući time pokretanje motora.
+</div> 
+&#13;<div class="ptxt">
+U isto vrijeme, BCM ili ECM šalju signal kombiniranom mjeraču, zahtjevajući osvjetljenje ili treperenje indikatorskog svjetla blokade motora. Vozača se tada upozorava na prisustvo nepravilnosti svjetljenjem ili treperenjem indikatorskog svjetla blokade motora.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="379px" width="600px"><param name="movie" value="assets/image/I9P60A/I9P60AA31001Q.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA31001Q.swf" quality="high" type="application/x-shockwave-flash" height="379px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA31001Q.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+</div>

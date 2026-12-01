@@ -1,0 +1,148 @@
+&#13;<div class="servinfo" id="AFRAP70A7221002">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Description de la commande HVAC 
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AFRAP70A7221002','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AFRAP70A7221002001"> 
+&#13;<div class="title">
+Commande de température 
+</div> 
+&#13;<div class="ptxt">
+Le module de commande HVAC calcule la position cible du volet de commande de température sur la base des signaux émis par le sélecteur de température, le capteur de température d'habitacle, le capteur de température d'air extérieur et le capteur d'ensoleillement puis commande l'actionneur de commande de température de façon à ce que la position actuelle du volet de commande de température corresponde à la position cible. 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A7221002002"> 
+&#13;<div class="title">
+Commande de vitesse du ventilateur 
+</div> 
+&#13;<div class="ptxt">
+Le module de commande HVAC calcule la vitesse cible de ventilateur de soufflante sur la base des signaux transmis par le sélecteur de température, le capteur de température d'air intérieur, le capteur de température d'air extérieur, le capteur ECT et le capteur d'ensoleillement; par conséquent, il compare la vitesse calculée avec la vitesse actuelle de ventilateur de soufflante, transmise par le dispositif de commande de moteur de soufflante, afin de régler la vitesse actuelle de ventilateur de soufflante sur la vitesse cible. 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A7221002003"> 
+&#13;<div class="title">
+Commande de sortie d'air 
+</div> 
+&#13;<div class="ptxt">
+Le module de commande HVAC calcule la position cible de trappe de commande de température sur la base des signaux émis par le sélecteur de température, le capteur de température d'air intérieur, le capteur de température d'air extérieur, le capteur ECT et le capteur de puissance de rayonnement solaire. Sur la base de la position cible de volet de commande de température ainsi obtenue, il calcule alors la position cible du volet de commande de débit d'air et commande l'actionneur de commande de débit d'air de façon à ce que la position actuelle du volet de commande de débit d'air corresponde à la position cible. 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A7221002004"> 
+&#13;<div class="title">
+Commande de position d'admission d'air 
+</div> 
+&#13;<div class="ptxt">
+Le module de commande HVAC détermine la position du volet de commande d'admission d'air sur la base des signaux émis par le sélecteur de température, le capteur de température d'habitacle, le capteur de température d'air extérieur et le capteur d'ensoleillement puis il sélectionne l'une des positions suivantes en commandant la position du volet de commande d'admission d'air. 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Position FRESH (FRE) 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Position RECIRCULATION (REC) 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Position MIX (MIX) 
+<br/> 
+ 
+</div> 
+</div> 
+ 
+&#13;<div class="servinfosub" id="AFRAP70A7221002005"> 
+&#13;<div class="title">
+Commande de relais de compresseur A/C 
+</div> 
+&#13;<div class="ptxt">
+Le module de commande HVAC envoie un signal ON de contacteur A/C à l'ECM via le BCM lorsque l'état du véhicule répond aux conditions décrites ci-dessous. 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Le contacteur A/C est en position ON 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+La température de l'évaporateur est supérieure à la valeur spécifiée 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Aucun dysfonctionnement au niveau du capteur de température d'évaporateur n'est détecté 
+<br/> 
+ 
+</div> 
+&#13;<div class="ptxt">
+La communication de l'ECM et du BCM est assurée par le CAN (réseau de commande local). (pour plus de détails concernant la communication CAN, se reporter au point 
+<a href="javascript: xref('AFRAP70AA801001')">Description du système de communication</a>
+). 
+</div> 
+&#13;<div class="ptxt">
+L'ECM active le relais de compresseur A/C lorsque l'état du véhicule répond aux conditions décrites ci-dessous. 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Le signal ON de contacteur A/C est émis 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+La pression de réfrigérant A/C se situe dans la plage spécifiée 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Le régime moteur se situe dans la plage spécifiée 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+La température du liquide de refroidissement du moteur est inférieure à la valeur spécifiée 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+L'ouverture du papillon est inférieure à la valeur spécifiée 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Le véhicule n'est ni en état de démarrage, ni en état d'accélération rapide 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Aucun dysfonctionnement au niveau du capteur ECT n'est détecté 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Aucun dysfonctionnement au niveau du capteur de pression de réfrigérant A/C n'est détecté 
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A7221002006"> 
+&#13;<div class="title">
+Commande de relais de ventilateur de refroidissement de radiateur 
+</div> 
+&#13;<div class="ptxt">
+L'ECM active en même temps le relais de ventilateur de refroidissement de radiateur et le relais de compresseur A/C. 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A7221002007"> 
+&#13;<div class="title">
+Composition du système HVAC 
+</div> 
+&#13;<div class="ptxt">
+Se reporter à "Composition du système HVAC" au point 
+<a href="javascript: xref('AFRAP70A7211001')">Description du système HVAC:Type manuel</a>
+. 
+</div> 
+</div> 
+</div>

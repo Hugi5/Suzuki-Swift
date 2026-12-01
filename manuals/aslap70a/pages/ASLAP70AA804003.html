@@ -1,0 +1,948 @@
+&#13;<div class="servinfo" id="ASLAP70AA804003">&#13;<div class="scnbr">10H</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Riešenie problémov v prípade straty komunikácie
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASLAP70AA804003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="ASLAP70AA804003001"> 
+&#13;<div class="title">
+Schéma obvodu
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="538px" width="600px"><param name="movie" value="assets/image/IAP70A/IAP70AA80002.swf"/><param name="quality" value="high"/><embed src="assets/image/IAP70A/IAP70AA80002.swf" quality="high" type="application/x-shockwave-flash" height="538px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70AA80002.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="409px" width="600px"><param name="movie" value="assets/image/IAP70A/IAP70AA80003.swf"/><param name="quality" value="high"/><embed src="assets/image/IAP70A/IAP70AA80003.swf" quality="high" type="application/x-shockwave-flash" height="409px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70AA80003.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="7%"/><col width="39%"/><col width="4%"/><col width="29%"/><col width="4%"/><col width="17%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Model so spínačom zapaľovania
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+SDM
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+9.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Riadiaca jednotka ESP<sup class="sup">®</sup> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[B]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Model s bezkľúčovým štartovaním
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Riadiaca jednotka posilňovača riadenia
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+10.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+ECM
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[a] k [j]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Vedenie komunikácie CAN (vedenie s diagnostickým prietokom [a] až [j] podľa “Diagnosis Flow Selection Table”)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+5.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Riadiaca jednotka bezkľúčového štartovania (model s bezkľúčovým štartovaním)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+Ovládač CAN
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[k]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Pohľad konektora
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+6.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Snímač uhla natočenia volantu
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+J/C (G308)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+1.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Združený merač
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+7.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Riadiaca jednotka ohrevu, vetrania a klimatizácie (modely s klimatizáciou)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+J/C (G309)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+DLC
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+8.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+BCM
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70AA804003002"> 
+&#13;<div class="title">
+Postup diagnostiky
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Nezabudnite vykonať 
+<a href="javascript: xref('ASLAP70AA804001')">Kontrola komunikácie CAN</a>
+ pred začatím diagnostiky.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Výskyt viacerých problémov nie je zahrnutý v rozsahu diagnostiky tohto problému.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="ptxt">
+Ak ktorákoľvek riadiaca jednotka zistí Stratu komunikácie, vykonajte kontrolu pomocou nasledovného postupu.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Skenovacie zariadenie Suzuki pripojte k DLC.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Nastavte zapaľovanie na „ON (ZAP)“.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Vyberte “Communication Bus Check” v ponuke “Bus Check” na skenovacom nástroji SUZUKI a skontrolujte, či nie je riadiaca jednotka deaktivovaná (nie je zobrazená na obrazovke).
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Na základe vyššie uvedených výsledkov kontroly vyberte príslušný kód diagnostického toku ([a] až [j]) z 
+<a href="javascript: xref('ASLAP70AA804003003')">Tabuľka výberu diagnostického prietoku</a>
+ .
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Vykonajte riešenie problémov podľa vybraného diagnostického toku.
+</div> 
+</div> 
+ 
+&#13;<div class="servinfosub" id="ASLAP70AA804003003"> 
+&#13;<div class="title">
+Tabuľka výberu diagnostického prietoku
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ak zlyhá komunikácia riadiacej jednotky alebo snímača, skontrolujte, či je obvod napájania alebo obvod uzemnenia príslušnej riadiacej jednotky alebo snímača v dobrom stave podľa obvodovej schémy systému atď., pred diagnostikovaním problému podľa tabuľky toku.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ak nie je možné vybrať vhodný kód diagnostického toku z „Tabuľky výberu diagnostického toku“ alebo je možné vybrať dva alebo viac diagnostických tokov, vykonajte 
+<a href="javascript: xref('ASLAP70AA804004')">Riešenie problémov v prípade vypnutia komunikačnej zbernice</a>
+.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Vedenie diagnostického toku [a] až [j] s vedeniami komunikácie CAN [a] až [j] v 
+<a href="javascript: xref('ASLAP70AA804003001')">Schéma obvodu</a>
+ .
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="74%"/><col width="26%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Deaktivovaná riadiaca jednotka / snímač znemožnenej komunikácie
+ 
+</th> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Diagnostický tok
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Všetky riadiace jednotky s komunikáciou CAN
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+[a] 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804003005')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Riadiaca jednotka bezkľúčového štartovania (model s bezkľúčovým štartovaním), snímač uhla natočenia volantu, riadiaca jednotka HVAC (model s automatickou klimatizáciou), riadiaca jednotka P/S, BCM, riadiaca jednotka ESP<sup class="sup">®</sup> a ECM
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+[b] 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804003009')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Riadiaca jednotka P/S, BCM, riadiaca jednotka ESP<sup class="sup">®</sup> a ECM
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+[c] 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804003012')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+BCM, riadiaca jednotka ESP<sup class="sup">®</sup> a ECM 
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+[d] 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804003015')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Riadiaca jednotka ESP<sup class="sup">®</sup> a ECM
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+[e] 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804003023')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+ECM
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+[f] 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804003031')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+SDM
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+[g] 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804003035')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Riadiaca jednotka bezkľúčového štartovania (model s bezkľúčovým štartovaním)
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+[h] 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804003039')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Snímač uhla natočenia volantu
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+[i] 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804003042')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Riadiaca jednotka ohrevu, vetrania a klimatizácie (modely s klimatizáciou)
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+[j] 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804003045')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70AA804003004"> 
+&#13;<div class="title">
+Riešenie problémov
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804003005"> 
+&#13;<div class="title">
+Diagnostický tok: [a]
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASLAP70AA804003006">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003007">1</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Na akumulátore odpojte kábel záporného (-) pólu.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte konektor združeného merača.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte správne pripojenie ku konektoru DLC a združeného merača.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Ak sú pripojenia v poriadku, skontrolujte obvod komunikácie CAN [a] medzi konektorom DLC a združeným meračom, či nie je prerušený.
+</div>&#13;<div class="question">
+Je v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Prejdite na krok 2.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Opravte alebo vymeňte poškodený káblový zväzok.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003008">2</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola ukončujúceho odporu združeného merača
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Zapojte konektor združeného merača.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte konektor ECM „E01“.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Odmerajte odpor medzi svorkami DLC “G211-11” a “G211-3”.
+</div>&#13;<div class="question">
+Je odpor 114 - 134 Ω?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Pokračujte časťou 
+<a href="javascript: xref('ASLAP70AA804004')">Riešenie problémov v prípade vypnutia komunikačnej zbernice</a>
+.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vymeňte združený merač a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A9306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr></table> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804003009"> 
+&#13;<div class="title">
+Diagnostický tok: [b]
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASLAP70AA804003010">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003011">1</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Na akumulátore odpojte kábel záporného (-) pólu.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte konektor združeného merača a riadiacej jednotky P/S “G50”.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte konektor združeného merača, či je správne pripojený.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Ak sú pripojenia v poriadku, skontrolujte obvod komunikácie CAN [b] medzi konektorom združeného merača a riadiacej jednotky P/S, či nie je prerušený.
+</div>&#13;<div class="question">
+Je v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vymeňte združený merač a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A9306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Opravte alebo vymeňte chybnú časť.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Obvod komunikácie CAN [b] je poruchový medzi združeným meračom a J/C
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Porucha J/C “G308”
+<br/> 
+ 
+</div> 
+</div> 
+</td></tr></table> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804003012"> 
+&#13;<div class="title">
+Diagnostický tok: [c]
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASLAP70AA804003013">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003014">1</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Na akumulátore odpojte kábel záporného (-) pólu.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte konektor združeného merača a riadiacej jednotky P/S “G50”.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte správnosť pripojenia prípojky riadiacej jednotky posilňovača riadenia.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Ak sú pripojenia v poriadku, skontrolujte obvod komunikácie CAN [c] medzi konektorom združeného merača a riadiacej jednotky P/S, či nie je prerušený.
+</div>&#13;<div class="question">
+Je v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vymeňte riadiacu jednotku P/S a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A6306011')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Opravte alebo vymeňte chybnú časť.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Obdo komunikácie CAN [c] je poruchový medzi združeným meračom a P/S
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Porucha J/C “G308”
+<br/> 
+ 
+</div> 
+</div> 
+</td></tr></table> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804003015"> 
+&#13;<div class="title">
+Diagnostický tok: [d]
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASLAP70AA804003016">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003017">1</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Na akumulátore odpojte kábel záporného (-) pólu.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte konektor riadiacej jednotky P/S “G50” a nasledovnými konektormi.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Model so spínačom zapaľovania: Konektor BCM “G04”
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Model s bezkľúčovým štartovaním: Konektor BCM “G0”
+<br/> 
+ 
+</div></div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte konektory riadiacej jednotky posilňovača riadenia a konektory ECM, či sú správne pripojené.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Ak sú pripojenia v poriadku, skontrolujte obvod komunikácie CAN [d] medzi konektorom riadiacej jednotky P/S a BCM, či nie je prerušený.
+</div>&#13;<div class="question">
+Je v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Prejdite na krok 2.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Opravte alebo vymeňte poškodený káblový zväzok.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003018">2</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola odporu komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Pripojte prípojku riadiacej jednotky posilňovača riadenia.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odmerajte odpor medzi nasledovnými svorkami konektora BCM.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Model so spínačom zapaľovania: Svorky “G04-2” a “G04-18”
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Model s bezkľúčovým štartovaním: Svorky “G05-2” a “G05-1”
+<br/> 
+ 
+</div></div>&#13;<div class="question">
+Je odpor 114 - 134 Ω?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vymeňte BCM a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA206003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vymeňte riadiacu jednotku P/S a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A6306011')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr></table> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804003023"> 
+&#13;<div class="title">
+Diagnostický tok: [e]
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASLAP70AA804003024">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003025">1</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Na akumulátore odpojte kábel záporného (-) pólu.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte konektor riadiacej jednotky ESP<sup class="sup">®</sup> a nasledovný konektor.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Model so spínačom zapaľovania: Konektor BCM “E04”
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Model s bezkľúčovým štartovaním: Konektor BCM “E05”
+<br/> 
+ 
+</div></div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte správne pripojenie konektora BCM a konektora riadiacej jednotky ESP<sup class="sup">®</sup>.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Ak sú pripojenia v poriadku, skontrolujte obvod komunikácie CAN [e] medzi konektorom BCM a riadiacej jednotky ESP<sup class="sup">®</sup>, či nie je prerušený.
+</div>&#13;<div class="question">
+Je v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Prejdite na krok 2.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Opravte alebo vymeňte poškodený káblový zväzok.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003026">2</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola odporu komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Pripojte prípojku BCM.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odmerajte napätie medzi svorkami “E24-1” a “E24-15” konektora riadiacej jednotky ESP<sup class="sup">®</sup>.
+</div>&#13;<div class="question">
+Je odpor 114 - 134 Ω?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vymeňte riadiacu jednotku ESP<sup class="sup">®</sup> a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A4606005')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vymeňte BCM a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA206003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr></table> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804003031"> 
+&#13;<div class="title">
+Diagnostický tok: [f]
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASLAP70AA804003032">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003033">1</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Na akumulátore odpojte kábel záporného (-) pólu.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte konektor riadiacej jednotky ESP<sup class="sup">®</sup> a konektor ECM “E01”.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte správne pripojenie ku konektoru riadiacej jednotky ESP<sup class="sup">®</sup> a konektoru ECM “E01”.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Ak sú pripojenia v poriadku, skontrolujte obvod komunikácie CAN [f] medzi konektorom riadiacej jednotky ESP<sup class="sup">®</sup> a konektorom ECM, či nie je prerušený.
+</div>&#13;<div class="question">
+Je v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Prejdite na krok 2.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Opravte alebo vymeňte poškodený káblový zväzok.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003034">2</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola ukončovacieho odporu ECM
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Pripojte konektor riadiacej jednotky motora.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odmerajte napätie medzi svorkami “E24-2” a “E24-16” konektora riadiacej jednotky ESP<sup class="sup">®</sup>.
+</div>&#13;<div class="question">
+Je odpor 114 - 134 Ω?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Pokračujte časťou 
+<a href="javascript: xref('ASLAP70AA804004')">Riešenie problémov v prípade vypnutia komunikačnej zbernice</a>
+.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vymeňte ECM a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A1306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr></table> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804003035"> 
+&#13;<div class="title">
+Diagnostický tok: [g]
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASLAP70AA804003036">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003037">1</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Na akumulátore odpojte kábel záporného (-) pólu.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte konektor združeného merača a konektor SDM “G11”.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte konektor združeného merača a konektor SDM, či je správne pripojený.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Ak sú pripojenia v poriadku, skontrolujte obvod komunikácie CAN [g] medzi konektorom združeného merača a konektorom SDM, či nie je prerušený.
+</div>&#13;<div class="question">
+Je v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Prejdite na krok 2.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Opravte alebo vymeňte chybnú časť.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Obvod komunikácie CAN [g] je poruchový medzi združeným meračom a SDM.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Slabé pripojenie konektorov “G369” a “G370”
+<br/> 
+ 
+</div> 
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003038">2</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola odporu komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Zapojte konektor združeného merača.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte konektor ECM „E01“.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Odmerajte odpor medzi svorkami konektora SDM “G11-13” a “G11-14”.
+</div>&#13;<div class="question">
+Je odpor 114 - 134 Ω?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vymeňte SDM a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A8206003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vymeňte združený merač a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A9306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr></table> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804003039"> 
+&#13;<div class="title">
+Diagnostický tok: [h]
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASLAP70AA804003040">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003041">1</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Na akumulátore odpojte kábel záporného (-) pólu.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte prípojku združeného merača a prípojku riadiacej jednotky bezkľúčového štartovania „G28“.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte správnosť pripojenia na koncovku združeného merača a riadiacej jednotky systému bezkľúčového štartovania.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Ak sú pripojenia v poriadku, skontrolujte obvod komunikácie CAN [h] medzi konektorom riadiacej jednotky bezkľúčového štartovania a združeným meračom, či nie je prerušený.
+</div>&#13;<div class="question">
+Je v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vymeňte riadiacu jednotku bezkľúčového štartovania a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA506003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Opravte alebo vymeňte chybnú časť.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Obdo komunikácie CAN [h] je poruchový medzi riadiacou jednotkou bezkľúčového štartovania a J/C.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Porucha J/C „G309“
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Slabé pripojenie konektorov “G308” a “G309”
+<br/> 
+ 
+</div> 
+</div> 
+</td></tr></table> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804003042"> 
+&#13;<div class="title">
+Diagnostický tok: [i]
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASLAP70AA804003043">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003044">1</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Na akumulátore odpojte kábel záporného (-) pólu.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Medzi konektorom združeného merača a konektorom snímača uhla natočenia volantu. 
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte správne pripojenie ku konektoru snímača uhla natočenia volantu a konektoru združeného merača.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Ak sú pripojenia v poriadku, skontrolujte obvod komunikácie CAN [i] medzi konektorom snímača uhla natočenia volantu a združeným meračom, či nie je prerušený.
+</div>&#13;<div class="question">
+Je v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vymeňte snímač uhla natočenia volantu a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A4606016')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Opravte alebo vymeňte chybnú časť.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Obdo komunikácie CAN [i] je poruchový medzi snímačom uhla natočenia volantu a J/C.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Porucha J/C „G309“
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Slabé pripojenie konektorov “G308” a “G309”
+<br/> 
+ 
+</div> 
+</div> 
+</td></tr></table> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804003045"> 
+&#13;<div class="title">
+Diagnostický tok: [j]
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASLAP70AA804003046">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804003047">1</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Na akumulátore odpojte kábel záporného (-) pólu.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte konektor riadiacej jednotky HVAC a konektor združeného merača.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte správne pripojenie ku konektoru riadiacej jednotky HVAC a konektoru združeného merača.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Ak sú pripojenia v poriadku, skontrolujte obvod komunikácie CAN [j] medzi konektorom združeného merača a riadiacej jednotky HVAC, či nie je prerušený.
+</div>&#13;<div class="question">
+Je v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vymeňte riadiacu jednotku HVAC a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A7226010')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Opravte alebo vymeňte chybnú časť.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Obdo komunikácie CAN [j] je poruchový medzi riadiacou jednotkou HVAC a J/C.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Porucha J/C „G309“
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Slabé pripojenie konektorov “G308” a “G309”
+<br/> 
+ 
+</div> 
+</div> 
+</td></tr></table> 
+</div> 
+</div> 
+</div>

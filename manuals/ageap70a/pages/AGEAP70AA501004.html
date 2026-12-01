@@ -1,0 +1,189 @@
+&#13;<div class="servinfo" id="AGEAP70AA501004">&#13;<div class="scnbr">10E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Beschreibung der schlüssellosen Motorstartfunktion
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AGEAP70AA501004','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AGEAP70AA501004001"> 
+&#13;<div class="title">
+Zündungsmodus Umschaltfunktion
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+	Wenn der Motorschalter bei im Fahrzeuginnenraum befindlicher Fernbedienung und gelöstem Kupplungspedal gedrückt wird, vergleicht das Steuermodul für schlüsselloses Starten den von der Fernbedienung übertragenen ID-Code mit dem im Steuermodul für schlüsselloses Starten registrierten ID-Code. Stimmen diese ID-Codes überein, steuert das Steuermodul für schlüsselloses Starten die Stellungen EIN/AUS der ACC-, IG1- und IG2-Relais entsprechend der Betätigung des Motorschalters zum Wechsel des Zündungsmodus von "AUS" → "ACC" → "EIN" (Motor läuft nicht) → "AUS". Im Zündungsmodus "ACC" leuchtet die ACC-Kontrollleuchte im Kombiinstrument auf. Im Modus "ON" (Motor abgestellt) leuchtet die ON-Kontrollleuchte im Kombiinstrument auf.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+	Nachfolgende Tabelle zeigt den Wechsel des Zündungsmodus entsprechend der Betätigung des Motorschalters. Ein Pfeil zeigt die Änderung an, die durch einmaliges Drücken auf den Motorschalter durchgeführt wird.
+<br/> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Motor niemals während der Fahrt ausschalten (ausgenommen Notfallsituationen).
+</div> 
+</div></div> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="320px" width="599px"><param name="movie" value="assets/image/IAP70A/IAP70AA50001G.swf"/><param name="quality" value="high"/><embed src="assets/image/IAP70A/IAP70AA50001G.swf" quality="high" type="application/x-shockwave-flash" height="320px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70AA50001G.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="4%"/><col width="47%"/><col width="4%"/><col width="44%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Immer schalten
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+[C]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Nur schalten, wenn das Fahrzeug steht.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[B]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Nur schalten, wenn der von der Fernbedienung gesendete ID-Code übereinstimmt.
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+[D]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Während der Fahrt (schalten, wenn der Motorschalter länger gedrückt wird).
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70AA501004002"> 
+&#13;<div class="title">
+Motorstartfunktion
+</div> 
+&#13;<div class="ptxt">
+Der Motor lässt sich wie folgt starten: 
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Wenn das Kupplungspedal betätigt wird, sendet das Steuermodul für schlüsselloses Starten (1) über die CAN-Kommunikation ein Anforderungssignal an das Kombiinstrument (2), damit die PUSH-Kontrollleuchte in dem Kombiinstrument aufleuchtet.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Durch Drücken des Motorschalters (3) bei mitgeführter Fernbedienung (4) wird das Motorschalter-Signal an das Steuermodul für Türschloss-Fernbedienung gesendet.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Das Steuermodul für schlüsselloses Starten aktiviert die mittlere Innenantenne (5), um ein Anforderungssignal an die Fernbedienung zu senden.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Die Fernbedienung empfängt das Anforderungssignal und sendet dann den ID-Code über den Empfänger für Türschloss-Fernbedienung (6) an das Steuermodul für schlüsselloses Starten.
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Das Steuermodul für schlüsselloses Starten vergleicht den von der Fernbedienung gesendeten ID-Code mit dem im Steuermodul für schlüsselloses Starten registrierten ID-Code. Stimmen die ID-Codes überein, gibt das Steuermodul für schlüsselloses Starten ein Anforderungssignal zum Ausrücken des Lenkschlosses an die Lenkschlosseinheit (7) aus. Gleichzeitig gibt es ein Signal zum Starten des Motors an das ECM (8) aus, schaltet das Anlassermotor-Steuerrelais auf EIN und aktiviert den Anlassermotor (9). Dadurch erfolgt Ausrücken des Lenkschlosses und Starten des Motors.
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="304px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60AA50004.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50004.swf" quality="high" type="application/x-shockwave-flash" height="304px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50004.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="83%" align="center"><col width="9%"/><col width="91%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[A]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Signalfluss "1" bis "5" in Verbindung mit Schritt 1) bis 5)
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AGEAP70AA501004003"> 
+&#13;<div class="title">
+Betriebsbereich
+</div> 
+&#13;<div class="ptxt">
+Motor kann gestartet werden, wenn sich die Fernbedienung im Erfassungsbereich der mittleren Innenantenne (1) befindet.
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Die schlüssellose Motorstartfunktion funktioniert evtl. nicht, wenn sich die Fernbedienung auf dem Armaturenbrett, in einem der Staufächer, im Fußbereich der Fahrer- oder Beifahrerseite, in einem Türfach oder im Gepäckraum usw. befindet.
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="230px" width="368px"><param name="movie" value="assets/image/I9P60A/I9P60AA50005.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50005.swf" quality="high" type="application/x-shockwave-flash" height="230px" width="368px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50005.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="46%" align="center"><col width="16%"/><col width="84%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Mittlere Innenantenne
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70AA501004004"> 
+&#13;<div class="title">
+Motor kann nicht angelassen werden
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Wenn sich keine Fernbedienung bzw. nur eine nicht registrierte Fernbedienung im Fahrzeuginnenraum befindet, sendet das Steuermodul für schlüsselloses Starten über CAN-Kommunikation ein Anforderungssignal für die Wegfahrsperrenleuchte, die PUSH-Kontrollleuchte und den Warnsummer an das Kombiinstrument, um den Fahrer zu warnen. Gleichzeitig schaltet das Modul die Relais für ACC, IG1, IG2 sowie das Anlassermotor-Steuerrelais auf "AUS", um eine Änderung des Zündungsmodus und ein Aktivieren des Anlassermotors zu verhindern.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Im Fall einer leeren Fernbedienungsbatterie oder Systemstörung kann der Motor notfalls durch Kontakt der Fernbedienung mit dem Motorschalter gestartet werden. 
+<a class="titleoff" href="javascript: xref('AGEAP70AA321003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+<br/> 
+ 
+</div> 
+</div> 
+</div>

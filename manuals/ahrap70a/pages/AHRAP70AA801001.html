@@ -1,0 +1,39 @@
+&#13;<div class="servinfo" id="AHRAP70AA801001">&#13;<div class="scnbr">10H</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Opis sustava komunikacije
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHRAP70AA801001','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AHRAP70AA801001001"> 
+&#13;<div class="title">
+Opis sustava
+</div> 
+&#13;<div class="ptxt">
+Komunikacija za svaki upravljački modul i uređaj odvija se kroz stalni ulaz / izlaz digitalnih signala uključivanja / isključivanja uz istovremeno upravljanje raznim podacima. Slanje / primanje ovih podataka naziva se sučelje serijske komunikacije.
+</div> 
+&#13;<div class="ptxt">
+Vrste sučelja serijske komunikacije kao UART, CAN i LIN protokoli (komunikacijski standardi) prilagođeni su za komunikacijske sustave u vozilu.
+</div> 
+&#13;<div class="ptxt">
+UART se koristi u komunikaciji s upravljačkog modula sustava pokretanja bez ključa na jedinicu brave upravljača.
+</div> 
+&#13;<div class="ptxt">
+LIN se koristi u komunikaciji s kombiniranog mjerača prema upravljačkom modulu sustava senzora parkiranja, te za komunikaciju upravljačkog modula HVAC jedinice s pločom A/C-a.
+</div> 
+&#13;<div class="ptxt">
+Uz to, upravljački modul sustava pokretanja bez ključa (model sa sustavom pokretanja pritiskom bez ključa), BCM, ECM, kombinirani mjerač, upravljački modul P/S-a, upravljački modul HVAC jedinice (model s automatskim klima uređajem), upravljački modul ESP<sup class="sup">®</sup>-a, SDM i senzor kuta zakreta svi šalju / primaju podatke kroz upredeni par dva komunikacijska voda (CAN visoki i CAN niski) koji su povezani putem CAN komunikacije. Podaci dobiveni od jednog upravljačkog modula mogu se podijeliti s drugim upravljačkim modulom komunicirajući putem CAN-a.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70AA801001002"> 
+&#13;<div class="title">
+Signal CAN komunikacije
+</div> 
+&#13;<div class="ptxt">
+Sustav CAN komunikacije je sustav serijske komunikacije za prijenos većeg broja podataka (vrijednosti sa senzora, upravljačkih podataka i upravljačkih signala) u vidu digitalnih signala UKLJ. - ISKLJ. putem komunikacijskih vodova. Ovaj sustav koristi dva voda (CAN visoki i CAN niski) za krug komunikacije kako bi zadržao visoku pouzdanost čak i kada se koristi za vrlo brzu serijsku komunikaciju. 
+</div> 
+&#13;<div class="ptxt">
+Serijska komunikacija odvija se na dolje prikazani način, s 2,5 V kao referentnom razinom i za signal CAN High (1) i za signal CAN Low (2). Signal CAN High ima raspon od 2,5 V do 3,5 V, a signal CAN Low od 2,5 V do približno 1,5 V. Kad obje vrijednosti iznose 2,5 V, procjenjuje se da je signal ISKLJ. Kad je signal CAN High 3,5 V, a signal CAN Low 1,5 V (odnosno kad je razlika između napona High i Low veća od oko 2 V), procjenjuje se da je signal UKLJ. Iz tog je razloga značajka signala CAN komunikacije da je valni oblik signala simetričan između signala CAN visokih i CAN niskih s obzirom na razinu od 2,5 V. CAN komunikacija je poremećena ako se takav simetričan signal uruši.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="189px" width="541px"><param name="movie" value="assets/image/I7V10A/I7V10AA81002Q.swf"/><param name="quality" value="high"/><embed src="assets/image/I7V10A/I7V10AA81002Q.swf" quality="high" type="application/x-shockwave-flash" height="189px" width="541px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7V10A/I7V10AA81002Q.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+</div> 
+</div>

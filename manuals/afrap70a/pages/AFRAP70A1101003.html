@@ -1,0 +1,538 @@
+&#13;<div class="servinfo" id="AFRAP70A1101003">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Description du système OBD 
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AFRAP70A1101003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+L'ECM de ce véhicule possède les fonctions suivantes. 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Lorsque l'allumage est sur "ON", moteur coupé, le MIL (1) s'allume pour vérifier le circuit du MIL (1). 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Lorsque l'ECM détecte un dysfonctionnement susceptible d'entraîner des conséquences négatives sur les émissions du véhicule quand le moteur tourne, l'ECM provoque l'allumage ou le clignotement (uniquement en cas de raté d'allumage risquant d'endommager le catalyseur) du MIL (1) dans le combiné d'instruments du tableau de bord, puis enregistre le dysfonctionnement en question dans sa mémoire. 
+<br/> 
+
+(Si l'ECM détecte un dysfonctionnement uniquement lors du premier cycle de conduite (se reporter au point 
+<a href="javascript: xref('AFRAP70A1101003002')">Cycle de conduite</a>
+.) mais ne détecte pas le même dysfonctionnement au cours des 2 cycles de conduite consécutifs suivants, l'ECM n'allume pas le MIL (1) bien qu'il conserve le DTC associé dans sa mémoire.) 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Pour certains dysfonctionnements, l'ECM adopte la logique de détection à 3 cycle(s) de conduite (se reporter au point 
+<a href="javascript: xref('AFRAP70A1101003003')">Logique de détection à 3 cycle(s) de conduite</a>
+) afin d'éviter tout risque de détection erronée. 
+<br/> 
+
+Selon cette logique, le témoin MIL s'allume lorsque le même dysfonctionnement est détecté au cours de 3 cycles de conduite consécutifs. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Lorsqu'un dysfonctionnement est détecté, l'état du moteur et les conditions de conduite au moment de la détection du dysfonctionnement sont enregistrés dans la mémoire de l'ECM sous forme de données d'arrêt sur image. (Pour plus de détails, se reporter à la description au point 
+<a href="javascript: xref('AFRAP70A1101003007')">Suppression des données d'arrêt sur image:</a>
+.) 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Il est possible de communiquer via le DLC (3) à l'aide de l'outil de balayage SUZUKI (2) mais également en utilisant l'outil de balayage générique OBD de communication CAN. (Les informations de diagnostic sont accessibles à l'aide d'un outil de balayage.) 
+<br/> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><img src="assets/image/IAP70A/IAP70A110001.jpg" width="328px" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70A110001.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A1101003001"> 
+&#13;<div class="title">
+Cycle de montée en température 
+</div> 
+&#13;<div class="ptxt">
+Un "cycle de montée en température" signifie que le moteur est maintenu en fonctionnement après le démarrage jusqu'à ce que la température du liquide de refroidissement augmente de 22 °C (40 °F) minimum ou qu'elle atteigne une température minimum de 71 °C (160 °F). 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A1101003002"> 
+&#13;<div class="title">
+Cycle de conduite 
+</div> 
+&#13;<div class="ptxt">
+Le "cycle de conduite" représente le temps qui s'écoule entre le démarrage du moteur et la coupure du moteur suivante. 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A1101003003"> 
+&#13;<div class="title">
+Logique de détection à 3 cycle(s) de conduite 
+</div> 
+&#13;<div class="ptxt">
+Le dysfonctionnement détecté lors du premier cycle de conduite est enregistré dans la mémoire de l'ECM (sous forme de DTC en attente) mais le MIL ne s'allume pas à ce stade. L'ECM provoque l'allumage du MIL lorsqu'il détecte pour la troisième fois le même dysfonctionnement lors des deux cycles de conduite suivants. 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A1101003004"> 
+&#13;<div class="title">
+DTC en attente 
+</div> 
+&#13;<div class="ptxt">
+"DTC en attente" correspond aux DTC auxquels la "logique de détection à 3 cycle(s) de conduite" est appliquée. Si un de ces DTC est détecté et temporairement stocké pendant le premier de trois cycles de conduite consécutifs, le DTC est appelé "DTC en attente". 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A1101003005"> 
+&#13;<div class="title">
+Données d'arrêt sur image 
+</div> 
+&#13;<div class="ptxt">
+L'ECM enregistre en mémoire l'état du moteur et les conditions de conduite au moment de la détection du dysfonctionnement. Ces données sont appelées "Données d'arrêt sur image". 
+</div> 
+&#13;<div class="ptxt">
+Dans ces conditions, il est possible de connaître l'état du moteur et les conditions de circulation (par ex. si le moteur était chaud ou non, si le véhicule roulait ou non, si le mélange air/carburant était pauvre ou riche) lorsqu'un dysfonctionnement est détecté en vérifiant les données d'arrêt sur image. L'ECM enregistre également chaque donnée d'arrêt sur image pour trois dysfonctionnements différents, dans l'ordre de détection de chaque dysfonctionnement. Cette fonction permet de connaître l'ordre dans lequel les dysfonctionnements ont été détectés. Cette fonction peut s'avérer très utile dans le cadre de la contre-vérification ou du diagnostic d'un problème. 
+</div> 
+&#13;<div class="ptxt">
+Pour plus de détails concernant les données d'arrêt sur image qui peuvent être lues sur l'ECM, se reporter au tableau suivant. 
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="50%"><col width="100%"/> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:2px;"> 
+
+DTC
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Système de carburant 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Charge calculée 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+ECT
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Régulation lambda à court terme 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Régulation lambda à long terme 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAP 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Régime moteur 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Vitesse du véhicule 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Avance à l'allumage 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Température d'air d'admission 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAF
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+TP absolue 1* 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Cycle opér purg cuve EVAP 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Temps après déma moteur 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Niveau résrvoir carb
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Press barométrique 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Tension de batterie 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+TP relative** 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+TP absolue 2* 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+APP absolue 1* 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+APP absolue 2* 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:2px;"> 
+
+Posit Papil Cible 
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Les données d'arrêt sur image avec astérisque (*) indiquent le rapport entre la tension de sortie et la tension d'alimentation électrique du capteur associé. 
+<br/> 
+
+Lorsque la tension d'alimentation électrique est de 5,0 V et la tension de sortie de 4,0 V, les données d'arrêt sur image affichent ce qui suit. 
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Pour les systèmes où la tension de sortie est proportionnelle à la tension d'entrée, 80% s'affiche (= pourcentage de la tension d'entrée de référence maximum). 
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Pour les systèmes où la tension de sortie est inversement proportionnelle à la tension d'entrée, 20% s'affiche (= 100% moins le pourcentage de la tension d'entrée de référence maximum). 
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Pour la TP relative avec astérisques (**) dans le tableau ci-dessus, elle indique la valeur calculée à l'aide de la formule suivante ((tension de sortie - tension de sortie en position de papillon fermé) / tension d'alimentation électrique). 
+<br/> 
+
+Lorsque la tension d'alimentation électrique est de 5,0 V et la tension de sortie en position de papillon fermé de 1,0 V, les données d'arrêt sur image affichent ce qui suit. 
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+En position de papillon fermé (tension de sortie = 1,0 V), 0% s'affiche. 
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+En position de papillon grand ouvert (tension de sortie = 4,0 V), 60% s'affiche. 
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="ptxt">
+Toutefois, pour les systèmes où la tension de sortie est inversement proportionnelle à la tension d'entrée, 100% s'affiche, moins la formule susmentionnée. 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+&#13;<div class="title">
+Données d'arrêt sur image (exemple) 
+</div> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="321px" width="238px"><param name="movie" value="assets/image/I9R90A/I9R90A111029.swf"/><param name="quality" value="high"/><embed src="assets/image/I9R90A/I9R90A111029.swf" quality="high" type="application/x-shockwave-flash" height="321px" width="238px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9R90A/I9R90A111029.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="topic" id="AFRAP70A1101003006"> 
+&#13;<div class="title">
+Priorité des données d'arrêt sur image: 
+</div> 
+&#13;<div class="ptxt">
+L'ECM possède 4 trames permettant d'enregistrer les données d'arrêt sur image. 
+</div> 
+&#13;<div class="ptxt">
+La trame 1 est une trame spéciale où les données d'arrêt sur image concernant les dysfonctionnements affectant l'émission ont la priorité sur les données liées à d'autres dysfonctionnements (généraux). Si un quelconque dysfonctionnement affectant l'émission est détecté pendant que la Trame 1 maintient une donnée concernant des dysfonctionnements généraux (données de priorité "2" dans le tableau suivant), alors les données actuellement enregistrées sont remplacées par les données concernant le nouveau dysfonctionnement détecté (données de priorité "1" dans le tableau suivant). 
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="11%"/><col width="89%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Priorité 
+ 
+</th> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Données d'arrêt sur image de la trame 1 
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+1 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Données concernant l'un des dysfonctionnements suivants: Ratés d'allumage détectés (P0300 – P0304), système trop pauvre (P0171) et système trop riche (P0172) 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+2 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Données concernant des dysfonctionnements autres que ceux cités ci-dessus. 
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="ptxt">
+Les trames 2 à 4 sont assignées aux dysfonctionnements généraux. Elles enregistrent individuellement les données d'arrêt sur image pour 3 dysfonctionnements généraux différents dans l'ordre de détection (c.-à-d. que la Trame 2 enregistre les données pour le premier dysfonctionnement détecté et la Trame 4 les données pour le dernier dysfonctionnement détecté). A la différence des données de la Trame 1, les données de ces 3 trames ne sont pas mises à jour, les données d'arrêt sur image de tout dysfonctionnement détecté par la suite ne sont enregistrées nulle part. 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="159px" width="600px"><param name="movie" value="assets/image/I7Y50A/I7Y50A110039F.swf"/><param name="quality" value="high"/><embed src="assets/image/I7Y50A/I7Y50A110039F.swf" quality="high" type="application/x-shockwave-flash" height="159px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7Y50A/I7Y50A110039F.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="ptxt">
+—: Pas de données d'arrêt sur image 
+</div> 
+</div> 
+&#13;<div class="topic" id="AFRAP70A1101003007"> 
+&#13;<div class="title">
+Suppression des données d'arrêt sur image: 
+</div> 
+&#13;<div class="ptxt">
+Lorsqu'un DTC est supprimé, les données d'arrêt sur image du dysfonctionnement représenté par ce DTC sont également effacées. 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70A1101003008"> 
+&#13;<div class="title">
+Essai d'état de préparation du système 
+</div> 
+&#13;<div class="ptxt">
+L'essai d'état de préparation du système est réalisé dans le but de confirmer que chaque système associé aux émissions d'échappement remplit les conditions qui permettent à l'ECM de détecter un dysfonctionnement s'il se produit et d'émettre le DTC correspondant. 
+</div> 
+&#13;<div class="ptxt">
+Le test est réalisé en contrôlant les éléments spécifiques (composants) en utilisant un outil de balayage (outil de balayage SUZUKI ou outil de balayage générique OBD de communication CAN). Quand le test montre que les conditions pré-établies pour le système testé sont réunies, l'ECM effectue un diagnostic embarqué du système, modifie l'état de l'essai de préparation du système en le faisant passer de "Incomplet" à "Complet" et affiche le statut "Complet" sur l'outil de balayage. 
+</div> 
+&#13;<div class="ptxt">
+L'état "Complet" est conservé jusqu'à ce que l'opération d'effacement des DTC soit effectuée via l'outil de balayage. 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+L'état de l'essai de préparation du système peut passer de "Complet" à "Incomplet" si l'une des opérations d'entretien suivantes est effectuée. 
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Débranchement du câble négatif (–) de la batterie 
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Débranchement des connecteurs de l'ECM 
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Dépose du câble de masse de l'ECM 
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Les éléments (composants) indiqués dans le tableau ci-dessous sont contrôlés dans l'essai d'état de préparation du système afin de confirmer l'état de préparation pour la détection des DTC mentionnés dans la liste à côté de chaque élément de contrôle. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Le statut "Complet" ou "Incomplet" identifié via l'essai d'état de préparation du système ne signifie pas un résultat "Normal" ou "Anormal" du diagnostique embarqué. 
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AFRAP70A1101003009"> 
+&#13;<div class="title">
+Elément de contrôle du tableau d'essai d'état de préparation du système 
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="35%"/><col width="22%"/><col width="21%"/><col width="22%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Elément de contrôle
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="3" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+DTC associé à l'élément de contrôle
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Catalyseur
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0420
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Capteur O2
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0133
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P2270
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+P2271
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Réchauffeur de capteur O2
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+P0135
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div>

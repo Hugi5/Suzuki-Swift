@@ -1,0 +1,125 @@
+&#13;<div class="servinfo" id="AHRAP70A1101009">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Opis upravljačkog sustava generatora
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHRAP70A1101009','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Upravljački sustav generatora sastoji se od generatora (1), senzora struje električnog opterećenja (6) i ECM-a (4).
+</div> 
+&#13;<div class="ptxt">
+ECM nadzire nastali elektricitet (namješta napon IC regulatora (2)) da bude prikladan za motor i uvjete električnog opterećenja. Kako bi se spriječio pad brzine vrtnje motora u praznom hodu do kojeg dolazi uslijed brzog povećanja električnog opterećenja i posljedičnog povećanja opterećenja motora, ECM upravlja na način da izlazni napon generatora postupno raste. U slučaju privremeno povećane potrebe za proizvodnjom električne energije tijekom vožnje, ECM ograničava rad generatora i time ograničava povećanje opterećenja motora kako bi očuvao performanse motora uvijek kada je to neophodno (primjerice, tijekom ubrzavanja).
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A1101009001"> 
+&#13;<div class="title">
+Rad
+</div> 
+&#13;<div class="ptxt">
+ECM optimalno kontrolira izlazni napon generatora mijenjajući radni omjer signala na terminal "C" (upravljački terminal generatora) na osnovi sljedećih informacija:
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Stanje motora (ECT, brzina vozila, brzina vrtnje motora, TP itd.) (8)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Napon akumulatora (napon za pokretanje ECM-a) (9)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Stanje električnog opterećenja (motor puhala, grijač prozora vrata prtljažnika, prednja svjetla, ventilator hladnjaka, klima uređaj itd.) (10)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Izlaz terminala "FR" (upravljački ciklus zavojnice polja (3)) koji označava radni omjer uzbudnog namota.
+<br/> 
+ 
+</div> 
+&#13;<div class="ptxt">
+Signal radnog ciklusa na terminalu "C" generatora prilagođava regulacijski napon IC regulatora koji potom regulira radni omjer uzbudnog namota, a time i izlazni napon (izlaz terminala "B") generatora.
+</div> 
+&#13;<div class="ptxt">
+Za više informacija o izlaznom naponu generatora pogledajte Sustav punjenja u odlomku 1J.
+</div> 
+&#13;<div class="ptxt">
+Osim toga, senzor struje električnog opterećenja (6) regulira radno stanje generatora do optimalne razine i linearno detektira stanje električnog opterećenja (utrošak struje) čak i kada se pojavi nagla varijacija u električnom opterećenju i stoga smanjuje opterećenje motora.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="289px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60A111040.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60A111040.swf" quality="high" type="application/x-shockwave-flash" height="289px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60A111040.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="57%"/><col width="5%"/><col width="15%"/><col width="5%"/><col width="13%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+5.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Kontakt brava (model s kontakt bravom) ili relej IG1 (model sa sustavom pokretanja bez ključa, pritiskom prekidača)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+BCM
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+CAN pobuđivač
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+7.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Akumulator
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Kombinirani mjerač
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div>

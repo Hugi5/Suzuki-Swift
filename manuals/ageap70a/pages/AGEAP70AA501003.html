@@ -1,0 +1,343 @@
+&#13;<div class="servinfo" id="AGEAP70AA501003">&#13;<div class="scnbr">10E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Beschreibung der Türverriegelungsfunktion des Systems für schlüsselloses Starten
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AGEAP70AA501003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Die Türverriegelungsfunktion kennt 3 Arten zum Ver-/Entriegeln: über Türsteuerschalter, über die Türschloss-Fernbedienung und über Schlosszylinder.
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70AA501003001"> 
+&#13;<div class="title">
+Ver-/Entriegeln über Türsteuerschalter
+</div> 
+&#13;<div class="ptxt">
+Alle Türen werden wie folgt mit den an den Türaußengriffen der Vordertüren (Fahrer- und Beifahrerseite) und der Heckklappe installierten Türsteuerschaltern ver- und entriegelt.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Durch Drücken des Steuerschalters wird das Anforderungssignal zum Ver- oder Entriegeln an das Steuermodul für schlüsselloses Starten gesendet.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Das Steuermodul für schlüsselloses Starten (1) aktiviert die mittlere (2) und die hintere (3) Innenantenne sowie die hintere Außenantenne (4), um das Anforderungssignal innerhalb des Fahrzeuginnenraums und des Gepäckraums zu übertragen.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Stellt das Steuermodul für schlüsselloses Starten fest, dass die Fernbedienung (5) sich nicht im Fahrzeuginnenraum oder Gepäckraum befindet, aktiviert es die Außenantenne der Tür, deren Türsteuerschalter gedrückt wurde, und sendet ein Anforderungssignal an die Fernbedienung.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Die Fernbedienung, die das Anforderungssignal empfängt, sendet den ID-Code über eine externe Antenne an das Steuermodul für schlüsselloses Starten, das als Empfänger für die Türschloss-Fernbedienung fungiert (6).
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Das Steuermodul für schlüsselloses Starten vergleicht den von der Fernbedienung gesendeten ID-Code mit dem im Steuermodul für schlüsselloses Starten registrierten ID-Code. Stimmen die ID-Codes überein, gibt das Steuermodul für schlüsselloses Starten über CAN-Kommunikation an das BCM (7) das Anforderungssignal zum Ver- oder Entriegeln (je nach Status des Türverriegelungsschalters) aus.
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+Das BCM aktiviert das Türverriegelungs-Stellglied.
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="372px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60AA50001.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50001.swf" quality="high" type="application/x-shockwave-flash" height="372px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50001.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="4%"/><col width="34%"/><col width="4%"/><col width="26%"/><col width="4%"/><col width="26%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Signalfluss "1" bis "6" in Verbindung mit Schritt 1) bis 6)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+10.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Außenantenne auf Beifahrerseite
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Heckklappen-Steuerschalter
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+8.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Fahrertür-Steuerschalter
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Außenantenne auf Fahrerseite
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+9.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Beifahrertür-Steuerschalter
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Jedes Türverriegelungs-Stellglied
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AGEAP70AA501003002"> 
+&#13;<div class="title">
+Betriebsbereich
+</div> 
+&#13;<div class="ptxt">
+Der Abstand zwischen der Fernbedienung und den einzelnen Türantennen sollte maximal etwa 80 cm (31,5 in, 2,6 ft.) (1) betragen, um einwandfreien Betrieb der Türverriegelungsfunktion zu gewährleisten. Zudem ist ein Ver- oder Entriegeln nur dann möglich, wenn sich die Fernbedienung im Betriebsbereich des gedrückten Steuerschalters befindet. (Zum Beispiel: Wurde der Fahrertür-Steuerschalter gedrückt, sollte sich die Fernbedienung innerhalb des Betriebsbereichs der Außenantenne auf der Fahrerseite befinden).
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Das Ver- oder Entriegeln der Türen funktioniert u. U. nicht, wenn eine der folgenden Bedingungen vorliegt: 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Wenn sich die Fernbedienung zu nahe am Fahrzeug, in Bodennähe oder in zu großer Höhe befindet.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Wenn dieselbe Art von Fahrzeugen mit einem System für schlüsselloses Starten nebeneinander gestellt und beide Systeme für schlüsselloses Starten gleichzeitig bedient werden.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Falls die registrierte und die unregistrierte Fernbedienung gleichzeitig mitgeführt werden.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="246px" width="374px"><param name="movie" value="assets/image/I9P60A/I9P60AA50002.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50002.swf" quality="high" type="application/x-shockwave-flash" height="246px" width="374px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50002.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="29%"/><col width="5%"/><col width="29%"/><col width="5%"/><col width="29%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Außenantenne auf Beifahrerseite
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Außenantenne auf Fahrerseite
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Hintere Außenantenne
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="topic" id="AGEAP70AA501003003"> 
+&#13;<div class="title">
+Sicherheitsfunktion
+</div> 
+&#13;<div class="ptxt">
+Türen können nicht mit dem Türsteuerschalter verriegelt werden, wenn eine der nachfolgenden Bedingungen gegeben ist: 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Der Zündungsmodus ist "ACC" oder "EIN".
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Eine der Türen ist geöffnet.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Das Steuermodul für schlüsselloses Starten stellt fest, dass sich die Fernbedienung im Fahrzeuginnenraum befindet.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="topic" id="AGEAP70AA501003004"> 
+&#13;<div class="title">
+Sicherheitsfunktion gegen Einschließen der Fernbedienung im Fahrzeuginnenraum
+</div> 
+&#13;<div class="ptxt">
+Diese Funktion verhindert ein Verriegeln der Türen, wenn sich die Fernbedienung noch im Fahrzeuginnenraum befindet.
+</div> 
+&#13;<div class="ptxt">
+Wenn die mittlere (1) oder hintere Innenantenne (2) unter der folgenden Bedingung die Fernbedienung erkennt (sofern sich diese im Fahrzeuginnenraum befindet), gibt das Steuermodul für schlüsselloses Starten eine Anforderung zum Entriegeln der Türen über CAN-Kommunikation an das BCM aus.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Die Türen werden über den Schlosszylinder (Notschlüssel) oder Türverriegelungsknopf verriegelt, obwohl eine Tür noch offen ist.
+<br/> 
+ 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Die Sicherheitsfunktion gegen Einschließen der Fernbedienung im Fahrzeuginnenraum funktioniert evtl. nicht, wenn sich die Fernbedienung auf dem Armaturenbrett, in einem der Staufächer, im Fußbereich der Fahrer- oder Beifahrerseite oder in einem Türfach befindet.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Bei ausgeschaltetem System für schlüsselloses Starten funktioniert die Sicherheitsfunktion gegen Einschließen der Fernbedienung im Fahrzeuginnenraum nicht.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="202px" width="320px"><param name="movie" value="assets/image/I9P60A/I9P60AA50003.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50003.swf" quality="high" type="application/x-shockwave-flash" height="202px" width="320px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50003.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="46%"/><col width="5%"/><col width="43%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Erfassungsbereich mittlere Innenantenne
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Erfassungsbereich hintere Innenantenne
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70AA501003005"> 
+&#13;<div class="title">
+Ver-/Entriegeln über Türschloss-Fernbedienung
+</div> 
+&#13;<div class="ptxt">
+Sind alle der folgenden Bedingungen erfüllt und das Signal der Fernbedienung zum Ver- oder Entriegeln wird über den Empfänger für Türschloss-Fernbedienung in das Steuermodul für schlüsselloses Starten eingegeben, gibt das Steuermodul für schlüsselloses Starten ein Anforderungssignal zum Ver- oder Entriegeln (je nach Status des Türverriegelungsschalters) über CAN-Kommunikation an das BCM aus. Mit dem Empfang des Signals aktiviert das BCM alle Türverriegelungs-Stellglieder.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Zündungsmodus ist "AUS".
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Alle Türen sind geschlossen. (Beim Verriegeln der Türen)
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70AA501003006"> 
+&#13;<div class="title">
+Ver-/Entriegeln über Schlosszylinder
+</div> 
+&#13;<div class="ptxt">
+Geht das Signal des Schosszylinderschalters zum Ver- oder Entriegeln durch die Betätigung des Schlosszylinders beim Steuermodul für schlüsselloses Starten ein, gibt das Steuermodul für schlüsselloses Starten ein Anforderungssignal zum Ver- oder Entriegeln (je nach Status des Türverriegelungsschalters) über CAN-Kommunikation an das BCM aus. Mit dem Empfang des Signals aktiviert das BCM alle Türverriegelungs-Stellglieder.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70AA501003007"> 
+&#13;<div class="title">
+Zeitversetzte Verriegelungsfunktion
+</div> 
+&#13;<div class="ptxt">
+Diese Funktion verriegelt die Türen automatisch wieder, wenn die Türen über Türsteuerschalter oder Türschloss-Fernbedienung entriegelt werden und keine Tür innerhalb von etwa 30 Sekunden geöffnet wird.
+</div> 
+</div> 
+</div>

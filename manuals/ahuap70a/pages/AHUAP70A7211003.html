@@ -1,0 +1,236 @@
+&#13;<div class="servinfo" id="AHUAP70A7211003">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+A/C működésének leírása ECM-nél
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHUAP70A7211003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+A HVAC vezérlőegységtől érkező A/C kapcsoló ON jelének fogadása után, az ECM szabályozza az A/C kompresszor relét és a hűtő (A/C hűtő) ventilátor reléjét az alábbi táblázatban leírtaknak megfelelően.
+</div> 
+&#13;<div class="ptxt">
+A HVAC vezérlőegységtől A/C kapcsoló ON jel érkezik a BCM-hez. Ezt követően az A/C parancsjeleként továbbítódik az ECM-hez a CAN-en keresztül. A CAN kommunikációs rendszer leírását lásd: 
+<a href="javascript: xref('AHUAP70AA801001')">Kommunikációs rendszer leírása</a>
+.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="14%"/><col width="14%"/><col width="14%"/><col width="57%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Vezérlő elem
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Bemenet érzékelő (vagy jel)
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Leírás
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" rowspan="7" class="t_cell" style="border-left-width:2px;"> 
+
+A/C kompresszor relé vezérlés
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Párologtató hőmérséklet-szabályozás
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Párologtató hőmérséklet-érzékelője
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Az ECM szabályozza az A/C kompresszort azzal, hogy az A/C kompresszor reléjét a BCM-től érkező parancsjel alapján ON/OFF állásba fordítja. A BCM elküldi a párologtató hőmérséklet-érzékelő jele alapján jelet küld a párologtató befagyásának megakadályozása érdekében.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Vezérlés alacsony motor fordulatszámon
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell"> 
+
+CKP érzékelő (motor fordulatszám)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Az ECM megállítja az A/C kompresszort, miközben kikapcsolja az A/C kompresszor relét a CKP érzékelő (motor fordulatszám) jelének függvényében, így akadályozza meg a motor lefulladását alacsony motor fordulatszámon.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Vezérlés nagy motor fordulatszámon
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Az ECM megállítja az A/C kompresszort, miközben kikapcsolja az A/C kompresszor relét a CKP érzékelő (motor fordulatszám) jelének függvényében, így akadályozza meg az A/C kompresszor túlforgását nagy motor fordulatszámon.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Vezérlés a motor indításakor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Az ECM megállítja ideiglenesen az A/C kompresszort, miközben kikapcsolja az A/C kompresszor relét a CKP érzékelő (motor fordulatszám) és további érzékelők jelének függvényében, hogy biztosítsa a motor stabil alapjárati fordulatszámát azonnal a motor indítása után.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Vezérlés rendellenes hűtőközeg nyomás alatt
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+A/C hűtőközegnyomás-érzékelő
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Az ECM megállítja az A/C kompresszort, miközben KIKAPCSOLJA az A/C kompresszor relét az A/C hűtőközegnyomás-érzékelő jele alapján, hogy védje a rendszert, amikor a hűtőközeg nyomása rendellenes.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Az ECM megállítja az A/C kompresszort, az A/C kompresszor relé kikapcsolásával, az A/C hűtőközegnyomás-érzékelő meghibásodásakor.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Vezérlés gyorsításkor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Gázpedálhelyzet-érzékelő és kerékfordulatszám-érzékelő
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Az ECM megállítja ideiglenesen az A/C kompresszort az A/C kompresszor relé kikapcsolásával a gázpedálhelyzet-érzékelő jelének függvényében, hogy biztosítsa a gyorsítást, miközben a gázpedált teljesen lenyomta, függetlenül a jármű sebességétől.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Az ECM megállítja ideiglenesen az A/C kompresszort az A/C kompresszor relé kikapcsolásával a fojtószelephelyzet-érzékelő jelének függvényében, hogy biztosítsa a gyorsítást, amikor a gázpedál a meghatározottnál jobban le van nyomva, ha a jármű sebessége kicsi.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Vezérlés nagy hűtőfolyadék-hőmérséklet esetén
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+ECT érzékelő
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Az ECM megállítja az A/C kompresszort, miközben kikapcsolja az A/C kompresszor relét az ECT érzékelő jelének függvényében, így akadályozza meg a túlmelegedést, amikor a hűtőfolyadék hőmérséklete nagyobb az előírt szintnél.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Az ECM megállítja az A/C kompresszort, az A/C kompresszor relé kikapcsolásával, az ECT érzékelő meghibásodásakor.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Hűtő (A/C hűtő) ventilátor relé szabályozása
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;"> 
+
+A/C hűtőközegnyomás-érzékelő és kerékfordulatszám-érzékelő
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Az ECM meghajtja a hűtőventilátort kis vagy nagy fordulatszámú üzemmódban az alábbi állapotok között, az 1. sz., 2. sz. és 3. sz. hűtőventilátor relék bekapcsolásával/kikapcsolásával, az A/C hűtőközegnyomás-érzékelő és a kerékfordulatszám-érzékelő jele alapján, amikor az A/C kompresszor relé be van kapcsolva.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Kis fordulatszámú üzemmód (1. sz. hűtőventilátor relé bekapcsolva)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+A jármű sebessége kisebb mint az előírt érték
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+A jármű sebessége nagyobb mint az előírt tartomány és a hűtőközeg nyomása nagyobb az előírt értéknél
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+A kerékfordulatszám-érzékelő nem észlelhető
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Nagy fordulatszámú üzemmód (1. sz., 2. sz. és 3. sz. hűtőventilátor relé bekapcsolva)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+A hűtőközeg nyomása nagyobb az előírt értéknél
+<br/> 
+ 
+</div> 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div>

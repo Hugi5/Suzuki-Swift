@@ -1,0 +1,189 @@
+&#13;<div class="servinfo" id="AHRAP70AA501004">&#13;<div class="scnbr">10E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Opis funkcije pokretanja motora bez ključa
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHRAP70AA501004','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AHRAP70AA501004001"> 
+&#13;<div class="title">
+Funkcija prebacivanja načina paljenja
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+	Kada pritisnete prekidač motora dok je daljinski upravljač u kabini i papučica spojke otpuštena, upravljački modul sustava pokretanja bez ključa uspoređuje ID kod koji je poslao daljinski upravljač s ID kodom registriranim u upravljačkom modulu sustava pokretanja bez ključa. Kada se ovi ID kodovi podudaraju, upravljački modul sustava pokretanja bez ključa kontrolira uključivanje i isključivanje releja ACC-a, IG1 i IG2  prema radu prekidača motora za prebacivanje načina paljenja iz “ISKLJ.” → “ACC” → “UKLJ.” (motor ne radi) → “ISKLJ.”. Kada je način paljenja "ACC", indikatorsko svjetlo ACC svijetli na kombiniranom mjeraču. Kada je način paljenja "UKLJ.", indikatorsko svjetlo UKLJ. svijetli na kombiniranom mjeraču.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+	Donja tablica pokazuje prebacivanje načina paljenja prema radu prekidača motora. Jedna strjelica označava prijenos jednim pritiskom prekidača motora.
+<br/> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Osim u slučajevima nužde, ne zaustavljajte rad motora tijekom vožnje.
+</div> 
+</div></div> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="301px" width="599px"><param name="movie" value="assets/image/IAP70A/IAP70AA50001Q.swf"/><param name="quality" value="high"/><embed src="assets/image/IAP70A/IAP70AA50001Q.swf" quality="high" type="application/x-shockwave-flash" height="301px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70AA50001Q.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="4%"/><col width="47%"/><col width="4%"/><col width="44%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Uvijek  promijenite
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+[C]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Promijenite samo kad je vozilo zaustavljeno
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[B]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Promijenite samo kada se ID kod poslan od daljinskog upravljača pododara.
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+[D]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Za vrijeme vožnje (promijenite kada dulje vrijeme držite prekidač motora)
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70AA501004002"> 
+&#13;<div class="title">
+Funkcija pokretanja motora
+</div> 
+&#13;<div class="ptxt">
+Metoda pokretanja motora je sljedeća.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Prilikom pritiskanja papučice spojke, upravljački modul pokretanja bez ključa (1) šalje signal zahtjeva kombiniranom mjeraču (2) putem CAN komunikacije da upali indikatorsko svjetlo PUSH.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Pritiskom prekidača motora (3) dok nosite daljinski upravljač (4), signal prekidača motora šalje se na upravljački modul pokretanja bez ključa.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Upravljački modul pokretanja bez ključa aktivira srednju unutrašnju antenu (5) kako bi poslao signal zahtjeva na daljinski upravljač.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Daljinski upravljač prima signal zahtjeva i zatim šalje ID kod upravljačkom modulu sustava pokretanja bez ključa putem prijamnika ulaska bez ključa (6).
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Upravljački modul sustava pokretanja bez ključa uspoređuje ID kod kojega je poslao daljinski upravljač s ID kodom registriranim u upravljački modul sustava pokretanja bez ključa. Ako se ID kodovi podudaraju, upravljački modul sustava pokretanja bez ključa šalje signal zahtjeva jedinici brave upravljača (7). Istovremeno, šalje i signal pokretanja motora ECM-u (8) i uključuje upravljački relej elektropokretača kako bi aktivirao elektropokretač (9). Ovo omogućuje da se brava upravljača oslobodi i da se motor pokrene.
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="304px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60AA50004.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50004.swf" quality="high" type="application/x-shockwave-flash" height="304px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50004.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="83%" align="center"><col width="9%"/><col width="91%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Tok signala "1" do "5" povezan je s koracima 1) do 5)
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AHRAP70AA501004003"> 
+&#13;<div class="title">
+Područje rada
+</div> 
+&#13;<div class="ptxt">
+Motor se može pokrenuti kada je daljinski upravljač unutar područja detekcije (1) srednje unutrašnje antene.
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Funkcija pokretanja motora bez ključa možda neće raditi kada je daljinski upravljač na ploči s instrumentima, u jednom od pretinaca, oko područja za noge na strani vozača ili suvozača ili u pretincu u vratima, itd.
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="230px" width="368px"><param name="movie" value="assets/image/I9P60A/I9P60AA50005.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50005.swf" quality="high" type="application/x-shockwave-flash" height="230px" width="368px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50005.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="46%" align="center"><col width="16%"/><col width="84%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Srednja unutrašnja antena
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70AA501004004"> 
+&#13;<div class="title">
+Motor se ne može pokrenuti
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Kada daljinski upravljač nije u kabini vozila ili se samo neregistrirani nalazi u kabini vozila, upravljački modul sustava pokretanja bez ključa šalje signal zahtjeva indikatorskog svjetla blokade motora, signal zahtjeva indikatorskog svjetla PUSH i signal zahtjeva zujalice upozorenja kombiniranom mjeraču putem CAN komunikacije kako bi upozorilo vozača. Istovremeno, isključuje upravljačke releje ACC-a, IG1, IG2 i elektropokretača kako bi zabranio promjenu načina paljenja i aktivaciju elektropokretača.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ako se baterija daljinskog upravljača isprazni ili se pojavi greška u sustavu, motor se može pokrenuti postavljanjem daljinskog upravljača  na prekidač motora kao mjera za slučaj nužde. 
+<a class="titleoff" href="javascript: xref('AHRAP70AA321003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+<br/> 
+ 
+</div> 
+</div> 
+</div>

@@ -1,0 +1,450 @@
+&#13;<div class="servinfo" id="ASPBP70A7201002">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descripción del control de HVAC
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASPBP70A7201002','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="ASPBP70A7201002001"> 
+&#13;<div class="title">
+Control de la temperatura
+</div> 
+&#13;<div class="ptxt">
+El módulo de control HVAC calcula la posición deseada de la puerta de control de la temperatura a partir de señales del selector de temperatura, el sensor interior de temperatura del aire, el sensor exterior de temperatura del aire y el sensor solar, y controla el actuador de control de la temperatura de forma que la posición actual de la puerta de control de la temperatura coincida con la deseada.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPBP70A7201002002"> 
+&#13;<div class="title">
+Control del motor del soplador
+</div> 
+&#13;<div class="ptxt">
+El módulo de control HVAC calcula la velocidad deseada del ventilador del soplador a partir de las señales del selector de temperatura, el sensor de temperatura del aire del interior, el sensor de temperatura del aire del exterior, el sensor ECT y el sensor solar, y compara la velocidad calculada con la velocidad del ventilador del soplador introducida por el controlador del motor del soplador para alcanzar el nivel deseado de velocidad del ventilador del soplador.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPBP70A7201002003"> 
+&#13;<div class="title">
+Control del flujo de aire
+</div> 
+&#13;<div class="ptxt">
+El módulo de control HVAC calcula la posición de la portezuela de control de la temperatura deseada mediante las señales del selector de temperatura, el sensor de temperatura del aire del interior, el sensor de temperatura del aire del exterior, el sensor ECT y el sensor solar. A partir de la posición deseada de la puerta de control de la temperatura, calcula la posición de la compuerta de control del flujo de aire deseado y regula el actuador de control del flujo de aire de modo que la posición de la compuerta sea la deseada.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPBP70A7201002004"> 
+&#13;<div class="title">
+Control de admisión de aire
+</div> 
+&#13;<div class="ptxt">
+El módulo de control HVAC determina la posición de la puerta de control de admisión de aire basándose en las señales del selector de temperatura, el sensor interior de temperatura, el sensor de temperatura exterior y el sensor solar, y selecciona cualquiera de las posiciones siguientes controlando la posición de la puerta de control de admisión de aire.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Posición de aire FRESCO (FRE)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Posición de RECIRCULACIÓN de aire (REC)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Posición de MEZCLA de aire (MIX)
+<br/> 
+ 
+</div> 
+</div> 
+ 
+&#13;<div class="servinfosub" id="ASPBP70A7201002005"> 
+&#13;<div class="title">
+Control del relé del compresor del A/C
+</div> 
+&#13;<div class="ptxt">
+El módulo de control de HVAC envía la señal de encendido del A/C al ECM mediante el BCM cuando el vehículo se encuentra en las condiciones descritas a continuación.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+El interruptor del A/C está conectado (posición ON).
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+La temperatura del evaporador es mayor que el valor especificado.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+No se ha detectado ninguna avería en el sensor de temperatura del evaporador.
+<br/> 
+ 
+</div> 
+&#13;<div class="ptxt">
+La comunicación del ECM y el BCM se establece mediante CAN (red de área del controlador). (Para más obtener información sobre la comunicación CAN, consulte 
+<a href="javascript: xref('ASPBP70AA801001')">Descripción del sistema de comunicación</a>
+).
+</div> 
+&#13;<div class="ptxt">
+El ECM coloca en ON el relé del compresor del A/C cuando el vehículo cumple las condiciones descritas a continuación.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Se introduce la señal del interruptor "A/C" conectado (posición ON)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+La presión del refrigerante del A/C se encuentra en el margen especificado.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+El régimen del motor se encuentra en el margen especificado.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+La temperatura del refrigerante del motor es inferior al valor especificado.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+La apertura de la mariposa es inferior al valor especificado.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+El vehículo no se encuentra en estado de arranque o de aceleración rápida.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+No se ha detectado ninguna avería en el sensor ECT.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+No se ha detectado ninguna avería en el sensor de presión del refrigerante del A/C.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPBP70A7201002006"> 
+&#13;<div class="title">
+Control del relé del ventilador de refrigeración del radiador
+</div> 
+&#13;<div class="ptxt">
+El ECM activa el relé del ventilador de refrigeración del radiador en el mismo momento en que el ECM activa el relé del compresor del A/C.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPBP70A7201002007"> 
+&#13;<div class="title">
+Estructura del sistema HVAC
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="545px" width="599px"><param name="movie" value="assets/image/IAP70B/IAP70B722001.swf"/><param name="quality" value="high"/><embed src="assets/image/IAP70B/IAP70B722001.swf" quality="high" type="application/x-shockwave-flash" height="545px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70B/IAP70B722001.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="21%"/><col width="5%"/><col width="20%"/><col width="5%"/><col width="19%"/><col width="6%"/><col width="19%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Flujo de aire
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+5.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Manguera de descarga
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Aire del desescarchador
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+19.
+ 
+</td> 
+&#13;<td valign="bottom" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Compuerta de control de flujo de aire
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[B]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Flujo del refrigerante
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+6.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Manguera de aspiración
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Aire del desempañador
+ 
+</td> 
+&#13;<td valign="bottom" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+20.
+ 
+</td> 
+&#13;<td valign="bottom" align="left" class="ct_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+Núcleo del calentador
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[C]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Flujo de refrigerante del motor
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+7.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Tubo del líquido
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+14.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Aire limpio
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+21.
+ 
+</td> 
+&#13;<td valign="bottom" align="left" class="ct_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+Filtro de aire de HVAC
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+1.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Unidad HVAC
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+8.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Válvula de expansión
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+15.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Aire de recirculación
+ 
+</td> 
+&#13;<td valign="bottom" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+22.
+ 
+</td> 
+&#13;<td valign="bottom" align="left" class="ct_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+Motor
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Compresor del A/C
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+9.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Aire de la ventilación lateral
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+16.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Evaporador
+ 
+</td> 
+&#13;<td valign="bottom" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+23.
+ 
+</td> 
+&#13;<td valign="bottom" align="left" class="ct_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+Radiador
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Conjunto del condensador
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+10.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Aire de la ventilación central
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+17.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Puerta de admisión de aire
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+24.
+ 
+</td> 
+&#13;<td valign="bottom" align="left" class="ct_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+Depósito
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Receptor/secador
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Aire para pies delantero
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+18.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Puerta de control de temperatura
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="bottom" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div>

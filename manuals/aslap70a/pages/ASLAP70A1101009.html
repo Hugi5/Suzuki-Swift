@@ -1,0 +1,125 @@
+&#13;<div class="servinfo" id="ASLAP70A1101009">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Opis riadiaceho systému alternátora
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASLAP70A1101009','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Regulačný systém alternátora pozostáva z alternátora (1), prúdového snímača elektrickej záťaže (6) a ECM (4).
+</div> 
+&#13;<div class="ptxt">
+ECM reguluje vytvorený elektrický prúd (nastavuje napätie regulátora IC (2)) tak, aby bol vhodný pre motor a podmienky zaťaženia motora. Aby ste predišli poklesu rýchlosti voľnobehu, ktorá vyústi z rýchleho uvoľnenia elektrického zaťaženia a následného zvýšenia zaťaženia motora, ECM vykoná kontrolu, aby sa výstup alternátora zvyšoval postupne. V prípade dočasného zvýšenia produkovania elektriny požadovanej počas jazdy, ECM vykoná kontrolu obmedzenia prevádzky alternátora a tak zvýši limity zaťaženia motora, aby udržala výkon motora, kedykoľvek je to potrebné (napríklad počas akcelerácie).
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A1101009001"> 
+&#13;<div class="title">
+Činnosť
+</div> 
+&#13;<div class="ptxt">
+ECM optimálne riadi výstupné napätie alternátora zmenou pomeru výkonu signálu do svorky „C“ (svorka regulácie alternátora), a to na základe nasledovných informácií.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Podmienky motora (ECT, rýchlosť vozidla, otáčky motora, teplota, atď.) (8)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Napätie akumulátora (napätie napájania ECM) (9)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Podmienky elektrickej záťaže (motor ventilátora, odhmlievač okna zadných koncových dverí, predné svetlá, ventilátor chladiča, klimatizácia atď.) (10)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Výstup svorky FR (regulátor výkonu budiacej cievky (3)), ktorý stanovuje prevádzkový výkon budiacej cievky.
+<br/> 
+ 
+</div> 
+&#13;<div class="ptxt">
+Signál pracovného cyklu do svorky „C“ alternátora nastavuje regulované napätie IC regulátora, ktorý prepína ovládanie pomeru výkonu budiacej cievky a tým výstupné napätie (výstup svorky „B“) alternátora.
+</div> 
+&#13;<div class="ptxt">
+(Podrobnosti o výstupnom vytvorenom napätí si pozrite v časti Systém dobíjania v kapitole 1J.)
+</div> 
+&#13;<div class="ptxt">
+Navyše, vytvorené podmienky alternátora sú riadené na optimálnu úroveň snímačom elektrického zaťaženia (6), ktorý detekuje podmienky elektrického zaťaženia (spotrebu prúdu) lineárne, dokonca aj vtedy, keď sa vyskytne náhle elektrické zaťaženie a z toho dôvodu sa zníži zaťaženie motora.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="289px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60A111040.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60A111040.swf" quality="high" type="application/x-shockwave-flash" height="289px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60A111040.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="65%"/><col width="5%"/><col width="12%"/><col width="5%"/><col width="10%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+5.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Spínač zapaľovania (model so spínačom zapaľovania) alebo relé IG1 (model s bezkľúčovým štartovaním)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+BCM
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Ovládač CAN
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+7.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Akumulátor
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Združený prístroj
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div>

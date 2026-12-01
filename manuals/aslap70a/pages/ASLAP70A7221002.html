@@ -1,0 +1,148 @@
+&#13;<div class="servinfo" id="ASLAP70A7221002">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Popis regulácie HVAC
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASLAP70A7221002','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="ASLAP70A7221002001"> 
+&#13;<div class="title">
+Ovládanie teploty
+</div> 
+&#13;<div class="ptxt">
+Riadiaca jednotka HVAC počíta cieľovú polohu regulačnej klapky teploty na základe signálov z voliča teploty, snímača teploty vnútorného vzduchu, snímača teploty vonkajšieho vzduchu a snímača slnečného žiarenia, pričom reguluje ovládač regulácie teploty tak, aby bola aktuálna poloha klapky regulácie teploty v súlade s jej cieľovou polohou.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A7221002002"> 
+&#13;<div class="title">
+Ovládanie otáčok ventilátora
+</div> 
+&#13;<div class="ptxt">
+Riadiaca jednotka HVAC vypočítava cieľové otáčky ventilátora dúchadla na základe signálov z ovládača teploty, snímača teploty vzduchu vo vnútri vozidla, snímača vonkajšej teploty, snímača ECT a snímača slnečného žiarenia, porovnáva ich s údajom o aktuálnych otáčkach ventilátora dúchadla privádzaným z ovládača motora dúchadla tak, aby aktuálne otáčky ventilátora dúchadla zodpovedali jeho cieľovým otáčkam.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A7221002003"> 
+&#13;<div class="title">
+Ovládanie výstupu vzduchu
+</div> 
+&#13;<div class="ptxt">
+Riadiaca jednotka HVAC vypočítava cieľovú polohu klapky regulácie teploty na základe signálov z ovládača teploty, snímača teploty vzduchu vo vnútri vozidla, snímača vonkajšej teploty, snímača ECT a snímača slnečného žiarenia. Pomocou týchto údajov sa získava cieľová poloha regulačnej klapky teploty, ďalej sa počíta cieľová poloha regulačnej klapky prúdenia vzduchu a riadi sa ovládač regulácie prúdania vzduchu tak, aby bola aktuálna poloha regulačnej klapky prúdenia vzduchu cieľovou polohou.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A7221002004"> 
+&#13;<div class="title">
+Ovládanie polohy nasávania vzduchu
+</div> 
+&#13;<div class="ptxt">
+Riadiaca jednotka HVAC stanovuje polohu klapky naasávania vzduchu na základe signálov z ovládača teploty, snímača vnútornej teploty, snímača vonkajšej teploty a snímača slnečného žiarenia, pričom si vyberá spomedzi nasledovných polôh, a to reguláciou polohy klapky prívodu vzduchu.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Poloha FRESH (FRE)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Poloha RECIRCULATION (REC)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Poloha MIX (MIX)
+<br/> 
+ 
+</div> 
+</div> 
+ 
+&#13;<div class="servinfosub" id="ASLAP70A7221002005"> 
+&#13;<div class="title">
+Regulácia relé kompresora klimatizácie
+</div> 
+&#13;<div class="ptxt">
+Riadiaca jednotka HVAC vyvádza signál zopnutia klimatizácie do ECM cez BCM, ak stav vozidla vyhovuje nižšie uvedeným podmienkam.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Spínač klimatizácie v polohe ON
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Teplota výparníka je vyššia ako prespísaná hodnota
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Nezistila sa porucha snímača teploty výparníka
+<br/> 
+ 
+</div> 
+&#13;<div class="ptxt">
+Komunikácia medzi ECM a TCM sa realizuje cez CAN (Sieť oblasti ovládača). (Podrobnosti o komunikácii v CAN nájdete v časti 
+<a href="javascript: xref('ASLAP70AA801001')">Popis komunikačného systému</a>
+.)
+</div> 
+&#13;<div class="ptxt">
+ECM zapína relé kompresora klimatizácie, keď stav vozidla spĺňa požiadavky popísané nižšie.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Privádza sa signál zapnutia klimatizácie
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Tlak chladiacej zmesi klimatizácie je v rámci predpísaného rozsahu
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Otáčky motora sú v rámci predpísaného rozsahu
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Teplota chladiacej kvapaliny motora je nižšia ako predpísaná hodnota
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Otvorenie škrtiacej klapky je menšie ako predpísaná hodnota
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Vozidlo nie je ani v stave štartovania, ani rýchlej akcelerácie
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Nezistila sa porucha snímača ECT
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Nezistila sa porucha snímača tlaku chladiacej zmesi klimatizácie
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A7221002006"> 
+&#13;<div class="title">
+Kontrola relé ventilátora chladiča
+</div> 
+&#13;<div class="ptxt">
+ECM zapína relé ventilátora chladiča v tom istom čase, ako ECM zapína relé kompresora klimatizácie.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A7221002007"> 
+&#13;<div class="title">
+Konštrukcia systému HVAC
+</div> 
+&#13;<div class="ptxt">
+Obráťte sa na “Konštrukcia systému HVAC” v 
+<a href="javascript: xref('ASLAP70A7211001')">Popis systému HVAC:Manuálny typ</a>
+ .
+</div> 
+</div> 
+</div>

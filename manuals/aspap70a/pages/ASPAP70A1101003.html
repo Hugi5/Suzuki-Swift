@@ -1,0 +1,538 @@
+&#13;<div class="servinfo" id="ASPAP70A1101003">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descripción del sistema OBD 
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASPAP70A1101003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+El ECM de este vehículo tiene las funciones que se describen a continuación: 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Con el encendido conectado (posición "ON") con el motor parado, la MIL (1) se enciende para comprobar el circuito de la MIL (1). 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Cuando el ECM detecta una avería que perjudica a las emisiones del vehículo mientras el motor está funcionando, el ECM enciende la MIL (1) en el juego de instrumentos del panel de instrumentos, o la hace parpadear (la luz parpadea solamente cuando se detecta un fallo de encendido que puede dañar el catalizador), y el área afectada queda registrada en su memoria. 
+<br/> 
+
+(Si el ECM detecta una avería solo en el primer ciclo de conducción (consulte 
+<a href="javascript: xref('ASPAP70A1101003002')">Ciclo de conducción</a>
+) pero no detecta la misma avería en los 2 ciclos de conducción consecutivos siguientes, el ECM no enciende la MIL (1) aunque guarda en su memoria el DTC asociado.) 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+En el caso de algunas averías, el ECM adopta la lógica de detección de 3 ciclos de conducción (consulte 
+<a href="javascript: xref('ASPAP70A1101003003')">Lógica de detección de 3 ciclos de conducción</a>
+) para evitar la detección errónea. 
+<br/> 
+
+Con esta lógica, la MIL se enciende cuando la misma avería se detecta en 3 ciclos de conducción consecutivos. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Cuando se detecta una avería, las condiciones del motor y de la conducción en ese momento se almacenan en la memoria del ECM como datos de imagen fija. (Para obtener información más detallada, consulte 
+<a href="javascript: xref('ASPAP70A1101003007')">Borrado de los datos de imagen fija:</a>
+). 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Es posible comunicarse a través del DLC (3) utilizando no sólo la herramienta de escaneado SUZUKI (2), sino también la herramienta de escaneado genérica OBD de la comunicación CAN. (Es posible acceder a la información de diagnóstico utilizando una herramienta de escaneado.) 
+<br/> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><img src="assets/image/IAP70A/IAP70A110001.jpg" width="328px" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70A110001.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPAP70A1101003001"> 
+&#13;<div class="title">
+Ciclo de calentamiento 
+</div> 
+&#13;<div class="ptxt">
+Un "ciclo de calentamiento" significa mantener el motor en funcionamiento después de arrancar hasta que la temperatura del refrigerante sea de al menos 22 °C (40 °F) o alcance una temperatura mínima de 71 °C (160 °F). 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPAP70A1101003002"> 
+&#13;<div class="title">
+Ciclo de conducción 
+</div> 
+&#13;<div class="ptxt">
+Un "ciclo de conducción" es la duración desde el arranque del motor hasta el siguiente apagado del motor. 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPAP70A1101003003"> 
+&#13;<div class="title">
+Lógica de detección de 3 ciclos de conducción 
+</div> 
+&#13;<div class="ptxt">
+La avería detectada en el primer ciclo de conducción se almacena en la memoria del ECM (en forma de un DTC pendiente) pero la MIL no se enciende en ese momento. El ECM hace que la MIL se encienda cuando detecta por tercera vez la misma avería en los dos ciclos de conducción siguientes. 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPAP70A1101003004"> 
+&#13;<div class="title">
+DTC pendiente 
+</div> 
+&#13;<div class="ptxt">
+El "DTC pendiente" es relevante para aquellos DTC a los que se aplica la "lógica de detección de 3 ciclos de conducción". Si se detecta dicho DTC y se almacena provisionalmente durante el primero de los tres ciclos de conducción consecutivos, el DTC recibe el nombre de "DTC pendiente". 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPAP70A1101003005"> 
+&#13;<div class="title">
+Datos de imagen fija 
+</div> 
+&#13;<div class="ptxt">
+El ECM almacena en su memoria el estado del motor y las condiciones de la conducción en el momento de la detección de una avería. Estos datos se llaman "Datos de imagen fija". 
+</div> 
+&#13;<div class="ptxt">
+Por consiguiente, es posible examinar los datos de imagen fija y conocer las condiciones del motor y de la conducción (por ejemplo, si el motor estaba caliente o no, si el vehículo estaba en marcha o detenido, si la mezcla de aire/combustible era rica o pobre) cuando se detectó una avería. Además, el ECM tiene una función que permite almacenar los datos de cada imagen fija para tres averías diferentes y en el orden en que se detectaron. Mediante esta función, es posible conocer el orden de detección de estas averías. Esto es útil cuando se vuelve a revisar o se diagnostica un problema. 
+</div> 
+&#13;<div class="ptxt">
+Para obtener información detallada acerca de los datos fijos que se pueden leer desde el ECM, consulte la tabla siguiente. 
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="61%"><col width="100%"/> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:2px;"> 
+
+DTC
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Sistema Combust 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Carga calculada 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+ECT
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Reaj combust cort plaz 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Reaj combust larg plaz 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAP 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Régimen de motor 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Velocidad Vehículo 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Avance Encendido 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Temperatura del aire de admisión 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAF
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+TP absoluta 1* 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Serv purg recip EVAP 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Tiempo tras el arranque del motor 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Nivel Tanq Combust
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Presión Baromét 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Tensión de Batería 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+TP relativa** 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+TP absoluta 2* 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+APP absoluta 1* 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+APP absoluta 2* 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:2px;"> 
+
+Pos marip deseada 
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Los datos de imagen fija con asterisco (*) indican la relación de la tensión de salida con la tensión de alimentación eléctrica del sensor relativo. 
+<br/> 
+
+Cuando la tensión de la alimentación eléctrica es de 5,0 V y la tensión de salida es de 4,0 V, los datos de imagen fija se visualizan de la manera siguiente. 
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Para los sistemas en los que la salida es proporcional a la tensión de entrada, muestra 80 % (= el porcentaje de la tensión de referencia de entrada máxima). 
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Para los sistemas en los que la salida es inversamente proporcional a la tensión de entrada, muestra 20 % (= 100 % menos el porcentaje de la tensión de referencia de entrada máxima). 
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+En cuanto a la TP relativa con asteriscos (**) de la tabla anterior, indica el valor calculado mediante la fórmula ([tensión de salida - tensión de salida en la posición de mariposa cerrada] / tensión de la alimentación eléctrica). 
+<br/> 
+
+Cuando la tensión de la alimentación eléctrica sea de 5,0 V y la tensión de salida en la posición de la mariposa cerrada sea de 1,0 V, los datos de imagen fija se visualizarán de la manera siguiente. 
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+En la posición de la mariposa cerrada (tensión de salida = 1,0 V), muestra 0 %. 
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+En la posición de la mariposa complemente cerrada (tensión de salida = 4,0 V), muestra 60 %. 
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="ptxt">
+Sin embargo, para los sistemas en los que la salida es inversamente proporcional a la tensión de entrada, muestra 100 % menos el resultado de la fórmula mencionada arriba. 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+&#13;<div class="title">
+Datos de imagen fija (por ejemplo) 
+</div> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="321px" width="238px"><param name="movie" value="assets/image/I9R90A/I9R90A111029.swf"/><param name="quality" value="high"/><embed src="assets/image/I9R90A/I9R90A111029.swf" quality="high" type="application/x-shockwave-flash" height="321px" width="238px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9R90A/I9R90A111029.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="topic" id="ASPAP70A1101003006"> 
+&#13;<div class="title">
+Prioridad de los datos de imagen fija: 
+</div> 
+&#13;<div class="ptxt">
+El ECM tiene 4 recuadros donde se pueden guardar los datos de imagen fija. 
+</div> 
+&#13;<div class="ptxt">
+El recuadro 1 es un recuadro especial en el que los datos de imagen fija relacionados con las averías que afectan a las emisiones tienen prioridad respecto a los datos relativos a otras averías (generales). Si se detecta cualquier avería que afecta a las emisiones mientras el recuadro 1 almacena datos relacionados con averías generales (datos de prioridad "2" de la tabla siguiente), los datos guardados en ese momento se sustituyen entonces por los datos relativos a la avería recién detectada (datos de prioridad "1" de la siguiente tabla). 
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="11%"/><col width="89%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Prioridad 
+ 
+</th> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Datos de imagen fija en el recuadro 1 
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+1 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Datos relacionados con cualquiera de las siguientes averías: Fallo de encendido detectado (P0300 - P0304), sistema demasiado pobre (P0171) y sistema demasiado rico (P0172) 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+2 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Datos relacionados con averías distintas a las anteriores. 
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="ptxt">
+Los recuadros 2 a 4 se asignan a averías generales. Almacenan de manera individual los datos de imagen fija para 3 averías generales diferentes en el orden de detección (es decir, el recuadro 2 almacena los datos para la primera avería detectada y el recuadro 4 los datos para la última avería detectada). A diferencia de los datos del recuadro 1, los datos de estos 3 recuadros no se actualizan, por lo que los datos de imagen fija de cualquier avería detectada posteriormente no se almacenan. 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="159px" width="600px"><param name="movie" value="assets/image/I7Y50A/I7Y50A110039S.swf"/><param name="quality" value="high"/><embed src="assets/image/I7Y50A/I7Y50A110039S.swf" quality="high" type="application/x-shockwave-flash" height="159px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7Y50A/I7Y50A110039S.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="ptxt">
+—: No hay datos de imagen fija 
+</div> 
+</div> 
+&#13;<div class="topic" id="ASPAP70A1101003007"> 
+&#13;<div class="title">
+Borrado de los datos de imagen fija: 
+</div> 
+&#13;<div class="ptxt">
+Cuando se borra un DTC, los datos de imagen fija para la avería representada por dicho DTC también se borran. 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPAP70A1101003008"> 
+&#13;<div class="title">
+Prueba de disponibilidad del sistema 
+</div> 
+&#13;<div class="ptxt">
+La prueba de disponibilidad del sistema se realiza con el objetivo de confirmar que cada uno de los sistemas relacionados con las emisiones de escape cumple las condiciones que permiten al ECM detectar una avería cuando aparece y establecer el DTC correspondiente. 
+</div> 
+&#13;<div class="ptxt">
+La prueba se realiza supervisando los elementos específicos (componentes) con una herramienta de escaneado (herramienta de escaneado SUZUKI o herramienta de escaneado genérica OBD de la comunicación CAN). Cuando la prueba muestra que se cumplen las condiciones preestablecidas para el sistema comprobado, el ECM realiza un diagnóstico a bordo del sistema, el estado de la prueba de disponibilidad del sistema cambia de "Incompleta" a "Completa", y hace que se muestre el estado "Completa" en la herramienta de escaneado. 
+</div> 
+&#13;<div class="ptxt">
+El estado "Completa" se mantiene hasta que se realiza el borrado de DTC utilizando la herramienta de escaneado. 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+El estado de la prueba de disponibilidad del sistema puede cambiar de "Completa" a "Incompleta" si se realiza alguna de las siguientes operaciones de mantenimiento. 
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Desconexión del cable negativo (–) de la batería 
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Desconexión de los conectores del ECM. 
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Desconexión del cable de masa del ECM 
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Los elementos (componentes) indicados en la tabla siguiente se supervisan en esta prueba de disponibilidad del sistema para confirmar la disponibilidad para detectar los DTC enumerados junto a cada punto de supervisión. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+El estado "Completa" o "Incompleta" identificado mediante la prueba de disponibilidad del sistema NO significa que el resultado del diagnóstico a bordo sea "Normal" o "Anómala". 
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="ASPAP70A1101003009"> 
+&#13;<div class="title">
+Tabla de elementos de supervisión de la prueba de disponibilidad del sistema 
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="35%"/><col width="22%"/><col width="21%"/><col width="22%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Elemento de supervisión
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="3" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+DTC relacionado con el elemento de supervisión
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Catalizador
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0420
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Sensor O2
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0133
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P2270
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+P2271
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Calentador del sensor O2
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+P0135
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div>

@@ -1,0 +1,343 @@
+&#13;<div class="servinfo" id="AHUAP70AA501003">&#13;<div class="scnbr">10E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Kulcsnélküli indítórendszer ajtózárási funkciójának leírása
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHUAP70AA501003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Az ajtózárás funkcióhoz 3 típusú zárási/nyitási mód tartozik: jeladókapcsoló használatával, kulcsnélküli ajtónyitó rendszer használatával és a zárbetét működtetésével.
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70AA501003001"> 
+&#13;<div class="title">
+Zárás/nyitás az ajtó jeladókapcsoló használatával
+</div> 
+&#13;<div class="ptxt">
+Valamennyi ajtó zárható és nyitható az első (vezető- és utasoldali) ajtók külső kilincsébe és a csomagtérajtó kilincsébe épített jeladókapcsolók bármelyikével a következők szerint.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+A jeladókapcsoló gombját megnyomva a zárási vagy nyitási kérés jele a kulcsnélküli indítás vezérlőmoduljához továbbítódik.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+A kulcsnélküli indítás vezérlőmodulja (1) a középső belső antennát (2), a hátsó belső antennát (3), a hátsó külső antennát (4) a parancsjel utastérben és csomagtérben történő továbbításához.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Ha a kulcsnélküli indításvezérlő modul úgy ítéli meg, hogy a távirányító (5) nincs az utastérben, sem a csomagtartóban, aktiválja annak az ajtónak a külső antennáját, amelynek jeladókapcsolóját megnyomták, és parancsjelet küld a távirányítónak.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+A távirányító a parancsjelet megkapva visszaküldi az azonosító kódját a kulcsnélküli indítás vezérlőmoduljához a külső antennán keresztül, ami a kulcsnélküli ajtónyitó rendszer vevőegységeként (6) funkcionál.
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+A kulcsnélküli indításvezérlő modul összehasonlítja a távirányító által elküldött azonosító kódot a kulcsnélküli indításvezérlő modulban regisztrált azonosító kóddal. Ha az azonosító kód egyezik, a kulcsnélküli indítás vezérlőmodul leadja az ajtó zárás/nyitás parancsjelet (az ajtózár-kapcsoló állapotától függően) a BCM-nek (7) a CAN kommunikáción keresztül.
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+A BCM aktiválja az ajtózár aktuátorát
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="372px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60AA50001.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50001.swf" quality="high" type="application/x-shockwave-flash" height="372px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50001.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="4%"/><col width="34%"/><col width="4%"/><col width="26%"/><col width="4%"/><col width="26%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Jelfolyam „1”-től „6”-ig az 1-6. lépéshez kapcsolódóan.
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+10.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Utasoldali külső antenna
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Csomagtérajtó jeladókapcsoló
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+8.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Vezetőoldali ajtó jeladókapcsoló
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Vezetőoldali külső antenna
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+9.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Utasoldali ajtó jeladókapcsoló
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Valamennyi ajtózár aktuátora
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AHUAP70AA501003002"> 
+&#13;<div class="title">
+Működési terület
+</div> 
+&#13;<div class="ptxt">
+A távirányító és az ajtóantennák közötti távolságnak körülbelül 80 cm-nek (31,5 in., 2,6 láb) (1) kell lennie az ajtózár funkció működéséhez. A zárás és nyitás csak akkor lehetséges, ha a távirányító a működési területen belül van, amikor az ajtó jeladókapcsolóját megnyomják. (Például: Amikor a vezetőoldali ajtó jeladókapcsolóját megnyomják, a távirányítónak a vezetőoldali külső antenna működési területén belül kell lennie.)
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Az ajtó nem zárható vagy nyitható, ha a következő feltételek bármelyike fennáll:
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ha a távirányító túl közel van a járműhöz, a földhöz, vagy túl magasan van.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ha ugyanolyan típusú, kulcsnélküli indítórendszerrel felszerelt járművek állnak egymás mellett, és mindkét kulcsnélküli indítórendszert egyszerre működtetik.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ha a vezetőnél egy regisztrált és egy nem regisztrált távirányító is található egyszerre.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="246px" width="374px"><param name="movie" value="assets/image/I9P60A/I9P60AA50002.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50002.swf" quality="high" type="application/x-shockwave-flash" height="246px" width="374px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50002.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="29%"/><col width="5%"/><col width="29%"/><col width="5%"/><col width="29%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Utasoldali külső antenna
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Vezetőoldali külső antenna
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Hátsó külső antenna
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="topic" id="AHUAP70AA501003003"> 
+&#13;<div class="title">
+Biztonsági funkció
+</div> 
+&#13;<div class="ptxt">
+Lehetséges, hogy az ajtók nem zárhatók be az ajtó jeladókapcsolóval, ha az alábbi feltételek egyike teljesül.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+A gyújtási mód „ACC" vagy „ON" helyzetben van.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Az egyik ajtó nyitva van.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+A kulcsnélküli indítás vezérlőmodul azt észleli, hogy a távirányító az utastérben van.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="topic" id="AHUAP70AA501003004"> 
+&#13;<div class="title">
+A távirányító járműbe bezárását megakadályozó funkció
+</div> 
+&#13;<div class="ptxt">
+Ez a funkció megakadályozza, hogy a vezető bezárja az ajtókat, és elhagyja a járművet úgy, hogy a távirányítót az utastérben hagyja.
+</div> 
+&#13;<div class="ptxt">
+Amikor a középső belső antenna (1) vagy a hátsó belső antenna (2) észleli a távirányítót (azaz a távirányító az utastérben van) az alábbi körülmények teljesülése esetén, a kulcsnélküli indítás vezérlőmodul ajtónyitás parancsjelet küld a BCM-nek CAN kommunikáció segítségével.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Az ajtók zárbetéttel (biztonsági kulccsal) vagy ajtózárkapcsoló használatával bezárásra kerülnek, miközben az egyik ajtó nyitva van.
+<br/> 
+ 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Lehetséges, hogy a távirányító járműbe történő bezárását megakadályozó funkció nem működik, ha a távirányító a műszerfalon, az egyik tároló rekeszben, a vezetőoldali vagy utasoldali lábtérben, vagy az ajtózsebben stb. van.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ha a kulcsnélküli indítórendszer ki van kapcsolva, a távirányító járműbe történő bezárását megakadályozó funkció nem működik.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="202px" width="320px"><param name="movie" value="assets/image/I9P60A/I9P60AA50003.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50003.swf" quality="high" type="application/x-shockwave-flash" height="202px" width="320px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50003.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="46%"/><col width="5%"/><col width="43%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Középső belső antenna észlelési területe
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Hátsó belső antenna észlelési területe
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70AA501003005"> 
+&#13;<div class="title">
+Zárás / nyitás a kulcsnélküli ajtónyitó rendszerrel
+</div> 
+&#13;<div class="ptxt">
+Ha a következő feltételek mindegyike teljesül, és a távirányítóról érkező zárás vagy nyitás jele eljut a kulcsnélküli indítás vezérlőmoduljához a kulcsnélküli ajtónyitó rendszer vevőjén keresztül, a kulcsnélküli indítás vezérlőmodul CAN kommunikáció segítségével leadja az ajtó zárás/nyitás parancsjelet (az ajtózár-kapcsoló állapotától függően) a BCM-nek. Amikor a BCM megkapja a jelet, aktiválja az ajtózár-aktuátort.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+A gyújtási mód „OFF" helyzetben van.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Minden ajtó zárva van. (az ajtók zárásánál)
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70AA501003006"> 
+&#13;<div class="title">
+Zárás / nyitás zárbetéttel
+</div> 
+&#13;<div class="ptxt">
+Ha a zárbetéttől érkező zárás vagy nyitás jele bejut a kulcsnélküli indítás vezérlőmodulba a zárbetét működtetésével, a kulcsnélküli indítás vezérlőmodul CAN kommunikáció segítségével kiadja az ajtó zárás/nyitás parancsjelet (az ajtózár-kapcsoló állapotától függően) a BCM-nek. Amikor a BCM megkapja a jelet, aktiválja az ajtózár-aktuátort.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70AA501003007"> 
+&#13;<div class="title">
+Időzített zárási funkció
+</div> 
+&#13;<div class="ptxt">
+Ez a funkció automatikusan újra bezárja az ajtókat, ha azokat az ajtó jeladókapcsolóval vagy a kulcsnélküli ajtónyitó rendszerrel kinyitották, és egyetlen ajtó sem lesz nyitható kb. 30 másodpercig.
+</div> 
+</div> 
+</div>

@@ -1,0 +1,236 @@
+&#13;<div class="servinfo" id="AITAP70A7211003">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descrizione funzionale dell'impianto A/C dalla parte della ECM
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AITAP70A7211003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Dopo aver ricevuto il segnale di attivazione dell'interruttore A/C da parte della centralina HVAC, l'ECM comanda il relè compressore A/C e il relè ventola di raffreddamento radiatore (condensatore) come descritto nella tabella che segue.
+</div> 
+&#13;<div class="ptxt">
+Il segnale di attivazione dell'interruttore A/C viene inviato dalla centralina HVAC alla BCM. Successivamente, viene trasmesso alla ECM sotto forma di segnale di richiesta attivazione A/C via linea di comunicazione CAN. Relativamente al sistema di comunicazione CAN, fare riferimento a 
+<a href="javascript: xref('AITAP70AA801001')">Descrizione del sistema di comunicazione</a>
+.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="14%"/><col width="14%"/><col width="14%"/><col width="57%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Elemento di comando
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Sensore di ingresso (o segnale)
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Descrizione
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" rowspan="7" class="t_cell" style="border-left-width:2px;"> 
+
+Comando relè compressore A/C
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Comando temperatura evaporatore
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Sensore temperatura evaporatore
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+L'ECM comanda il compressore A/C eccitando/diseccitando il relè compressore A/C in funzione del segnale di richiesta proveniente dalla BCM. La BCM invia il segnale sulla base del segnale che riceve dal sensore temperatura evaporatore in maniera da scongiurare il rischio di congelamento dell'evaporatore.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Comando durante il regime motore basso
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell"> 
+
+Sensore CKP (giri/min motore)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+L'ECM arresta il compressore A/C diseccitando il relè compressore A/C in funzione del segnale proveniente dal sensore CKP (giri/min motore) in maniera da evitare l'arresto del motore quando il regime è basso.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Comando durante il regime motore alto
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+L'ECM arresta il compressore A/C diseccitando il relè compressore A/C in funzione del segnale proveniente dal sensore CKP (giri/min motore) in maniera da evitare il fuorigiri del compressore A/C quando il regime motore è alto.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Comando all'avviamento del motore
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+L'ECM arresta temporaneamente il compressore A/C diseccitando il relè compressore A/C in funzione dei segnali provenienti dal sensore CKP (giri/min motore) e da altri sensori in maniera da garantire un regime minimo del motore stabile immediatamente dopo l'avviamento del motore.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Comando con pressione del fluido refrigerante anomala
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Sensore della pressione del fluido refrigerante A/C
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+L'ECM arresta il compressore A/C diseccitando il relè compressore A/C in funzione del segnale proveniente dal sensore della pressione del fluido refrigerante A/C in maniera da proteggere il sistema quando la pressione del fluido refrigerante è anomala.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+L'ECM arresta il compressore A/C diseccitando il relè compressore A/C quando il sensore della pressione del fluido refrigerante A/C non funziona correttamente.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Comando durante l'accelerazione
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Sensore di posizione pedale dell'acceleratore e sensore velocità ruota
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+L'ECM arresta temporaneamente il compressore A/C diseccitando il relè compressore A/C in funzione del segnale proveniente dal sensore di posizione pedale dell'acceleratore in maniera da garantire l'accelerazione quando il pedale dell'acceleratore viene premuto a fondo, indipendentemente dalla velocità del veicolo.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+L'ECM arresta temporaneamente il compressore A/C diseccitando il relè compressore A/C in funzione del segnale proveniente dal sensore di posizione farfalla in maniera da garantire l'accelerazione quando il pedale dell'acceleratore viene premuto per oltre il valore di specifica quando la velocità del veicolo è bassa.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Comando con temperatura liquido di raffreddamento del motore alta
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Sensore ECT
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+L'ECM arresta il compressore A/C diseccitando il relè compressore A/C in funzione del segnale proveniente dal sensore ECT in maniera da evitare il surriscaldamento quando la temperatura liquido di raffreddamento del motore è maggiore del valore specificato.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+L'ECM arresta il compressore A/C diseccitando il relè compressore A/C quando il sensore ECT non funziona correttamente.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Comando del relè della ventola di raffreddamento del radiatore (condensatore)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;"> 
+
+Sensore della pressione del fluido refrigerante A/C e sensore velocità ruota
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+L'ECM comanda la modalità di bassa o alta velocità della ventola di raffreddamento del radiatore nelle condizioni che seguono, eccitando/diseccitando i relè n.1, n. 2 e n. 3 della ventola di raffreddamento radiatore in base ai segnali provenienti dal sensore della pressione del fluido refrigerante A/C e dal sensore velocità ruota quando il relè compressore A/C è eccitato.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Modalità bassa velocità (relè n. 1 ventola di raffreddamento radiatore eccitato)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+La velocità del veicolo è inferiore all'intervallo specificato
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+La velocità del veicolo e la pressione del fluido refrigerante sono superiori agli intervalli specificati.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Non vengono rilevati guasti del sensore velocità ruota
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Modalità alta velocità (relè n. 1, n. 2, n. 3 ventola di raffreddamento radiatore eccitati)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Pressione del fluido refrigerante superiore all'intervallo specificato
+<br/> 
+ 
+</div> 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div>

@@ -1,0 +1,125 @@
+&#13;<div class="servinfo" id="AITAP70A1101009">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descrizione del sistema di controllo alternatore
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AITAP70A1101009','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Il sistema di controllo dell'alternatore è composto dall'alternatore (1), dal sensore assorbimento di corrente elettrica (6) e dall'ECM (4).
+</div> 
+&#13;<div class="ptxt">
+L'ECM controlla l’energia elettrica erogata (regolando la tensione del regolatore a circuito integrato (2)) in modo che risulti adeguata per le condizioni di funzionamento del motore e di carico elettrico. Per evitare cali di regime motore che causerebbero un rapido incremento del carico elettrico e, conseguentemente, del carico motore, l'ECM attua un controllo che fa aumentare l'uscita dell'alternatore gradualmente. In caso di aumento temporaneo della richiesta di generazione di elettricità durante la marcia, l'ECM attua un controllo che limita il funzionamento dell'alternatore e quindi limita l'aumento del carico sul motore al fine di conservare le prestazioni motore per quando sono effettivamente necessarie (ad esempio, durante l'accelerazione).
+</div> 
+&#13;<div class="servinfosub" id="AITAP70A1101009001"> 
+&#13;<div class="title">
+Funzionamento
+</div> 
+&#13;<div class="ptxt">
+L'ECM controlla in maniera ottimale la tensione in uscita dell'alternatore variando la percentuale del ciclo di lavoro utile del segnale diretto al terminale "C" (terminale di controllo alternatore) sulla base delle seguenti informazioni.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Condizioni di funzionamento del motore (temperatura liquido di raffreddamento motore, velocità veicolo, regime motore, posizione farfalla, ecc.) (8)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Tensione di batteria (tensione di alimentazione ECM) (9)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Condizione di carico elettrico (motorino ventilatore, lunotto termico, fari, ventola del radiatore, A/C, ecc.) (10)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Uscita del terminale "FR" (ciclo di lavoro utile del dispositivo di controllo della bobina di campo (3)) indicante il tasso di operatività della bobina di campo.
+<br/> 
+ 
+</div> 
+&#13;<div class="ptxt">
+Il segnale del ciclo di lavoro diretto al terminale "C" dell'alternatore mette a punto la tensione regolata del regolatore IC il quale, a sua volta, comanda la percentuale del ciclo di lavoro utile della bobina di campo e quindi la tensione in uscita (uscita terminale "B") dell'alternatore.
+</div> 
+&#13;<div class="ptxt">
+Per ulteriori informazioni sulla tensione in uscita dell'alternatore, fare riferimento a Impianto di ricarica nella Sezione 1J).
+</div> 
+&#13;<div class="ptxt">
+Inoltre, la quantità di energia generata dall’alternatore viene regolata in misura ottimale grazie al sensore assorbimento di corrente elettrica (6) che rileva la condizione di carico elettrico (consumo di corrente) linearmente anche quando questa varia bruscamente, riducendo di conseguenza il carico del motore.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="289px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60A111040.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60A111040.swf" quality="high" type="application/x-shockwave-flash" height="289px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60A111040.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="56%"/><col width="5%"/><col width="15%"/><col width="5%"/><col width="13%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+5.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Commutatore di accensione (modello con commutatore di accensione) o relè IG1 (modello con sistema di avviamento motore a pulsante senza chiave)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+BCM
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Eccitatore CAN
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+7.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Batteria
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Quadro strumenti
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div>

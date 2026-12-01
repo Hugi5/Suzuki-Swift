@@ -1,0 +1,343 @@
+&#13;<div class="servinfo" id="AFRAP70AA501003">&#13;<div class="scnbr">10E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Description de la fonction de verrouillage de porte du système de démarrage sans clé 
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AFRAP70AA501003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+La fonction de verrouillage de porte se compose de 3 types de méthodes de verrouillage/déverrouillage: à l'aide du contacteur de demande de porte, du système d'ouverture sans clé et du barillet de serrure. 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70AA501003001"> 
+&#13;<div class="title">
+Verrouiller / déverrouiller à l'aide du contacteur de demande de porte 
+</div> 
+&#13;<div class="ptxt">
+Toutes les portes sont verrouillées ou déverrouillées avec n'importe quel contacteur de demande de porte posé sur les poignées extérieures des portes avant (côté conducteur et passager) et de la porte de coffre, comme indiqué ci-dessous. 
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+En enfonçant le bouton du contacteur de demande, le signal de demande de verrouillage ou de déverrouillage est transmis au module de commande de démarrage sans clé. 
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Le module de commande de démarrage sans clé (1) active l'antenne intérieure médiane (2), l'antenne intérieure arrière (3), l'antenne extérieure arrière (4) pour qu'elles émettent un signal de demande dans l'habitacle du véhicule et le compartiment à bagages. 
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Lorsque le module de commande de démarrage sans clé détermine que le dispositif de commande à distance (5) n'est pas dans l'habitacle du véhicule ni dans le compartiment à bagages, il active l'antenne extérieure de la porte sur laquelle le contacteur de demande de porte a été enfoncé et envoie le signal de demande au dispositif de commande à distance. 
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Le dispositif de commande à distance qui reçoit le signal de demande envoie le code ID au module de commande de démarrage sans clé via l'antenne extérieure qui agit comme un récepteur d'ouverture sans clé (6). 
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Le module de commande de démarrage sans clé compare le code ID envoyé par le dispositif de commande à distance avec le code ID enregistré dans le module de commande de démarrage sans clé. Si les codes ID ne correspondent pas, le module de commande de démarrage sans clé émet le signal de demande de verrouillage/déverrouillage (selon l'état du contacteur de verrouillage de porte) vers le BCM (7) via la communication CAN. 
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+Le BCM active l'actionneur de verrouillage de porte. 
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="372px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60AA50001.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50001.swf" quality="high" type="application/x-shockwave-flash" height="372px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50001.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="4%"/><col width="34%"/><col width="4%"/><col width="26%"/><col width="4%"/><col width="26%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Flux de signal "1" à "6" liés aux étapes 1) à 6) 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+10. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Antenne extérieure côté passager 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+13. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Contacteur de demande de porte de coffre 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+8. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Contacteur de demande de porte du conducteur 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+11. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Antenne extérieure côté conducteur 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+9. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Contacteur de demande de porte du passager 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+12. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Actionneur de verrouillage de chaque porte 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AFRAP70AA501003002"> 
+&#13;<div class="title">
+Zone de fonctionnement 
+</div> 
+&#13;<div class="ptxt">
+La distance entre le dispositif de commande à distance et chaque antenne de porte doit être d'environ 80 cm (31,5 in, 2,6 ft.) (1), pour garantir le fonctionnement du verrouillage de porte. Par ailleurs, le verrouillage et le déverrouillage sont uniquement possibles lorsque le dispositif de commande à distance se trouve dans la zone de fonctionnement dans laquelle le contacteur de demande a été enfoncé. (Par exemple: Lorsque le contacteur de demande de porte du conducteur est enfoncé, le dispositif de commande à distance doit se trouver dans la zone de fonctionnement de l'antenne extérieure côté conducteur). 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Le verrouillage ou le déverrouillage de la porte peut ne pas fonctionner dans les conditions suivantes: 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Si le dispositif de commande à distance est placé trop près du véhicule, près du sol ou trop haut. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Si des types de véhicules identiques équipés de système de démarrage sans clé sont placés l'un à côté de l'autre et que les systèmes de démarrage sans clé sont actionnés en même temps. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Si le dispositif de commande à distance enregistré et le dispositif de commande à distance non enregistré sont ensemble. 
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="246px" width="374px"><param name="movie" value="assets/image/I9P60A/I9P60AA50002.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50002.swf" quality="high" type="application/x-shockwave-flash" height="246px" width="374px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50002.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="29%"/><col width="5%"/><col width="29%"/><col width="5%"/><col width="29%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Antenne extérieure côté passager 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+3. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Antenne extérieure côté conducteur 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Antenne extérieure arrière 
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="topic" id="AFRAP70AA501003003"> 
+&#13;<div class="title">
+Fonction de sécurité 
+</div> 
+&#13;<div class="ptxt">
+Les portes ne peuvent pas être verrouillées avec le contacteur de demande de porte lorsque l'une des conditions suivantes est présente. 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Le mode d'allumage est "ACC" ou "ON". 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Une des portes est ouverte. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Le module de commande de démarrage sans clé détermine que le dispositif de commande à distance se trouve dans l'habitacle du véhicule. 
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="topic" id="AFRAP70AA501003004"> 
+&#13;<div class="title">
+Fonction de prévention de verrouillage du dispositif de commande à distance dans le véhicule 
+</div> 
+&#13;<div class="ptxt">
+Cette fonction permet d'éviter au conducteur de verrouiller les portes et de laisser le dispositif de commande à distance dans l'habitacle du véhicule. 
+</div> 
+&#13;<div class="ptxt">
+Lorsque l'antenne intérieure médiane (1) ou l'antenne intérieure arrière (2) détecte le dispositif de commande à distance (c'est-à-dire que le dispositif de commande à distance est dans l'habitacle du véhicule) dans la condition suivante, le module de commande de démarrage sans clé émet un signal de déverrouillage de porte vers le BCM via la communication CAN. 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Les portes sont verrouillées avec le barillet de serrure (clé de sécurité) ou le bouton de verrouillage de porte et l'une des portes est ouverte. 
+<br/> 
+ 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+La fonction de prévention de verrouillage du dispositif de commande à distance dans le véhicule peut ne pas être opérationnelle lorsque le dispositif de commande à distance est sur le tableau de bord, dans l'une des boîtes de rangement, aux pieds du conducteur ou du passager ou dans le vide poches, etc. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Lorsque la fonction de système de démarrage sans clé est désactivée, la fonction de prévention de verrouillage du dispositif de commande à distance dans le véhicule ne fonctionne pas. 
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="202px" width="320px"><param name="movie" value="assets/image/I9P60A/I9P60AA50003.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50003.swf" quality="high" type="application/x-shockwave-flash" height="202px" width="320px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50003.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="46%"/><col width="5%"/><col width="43%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+3. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Zone de détection de l'antenne intérieure médiane 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Zone de détection de l'antenne intérieure arrière 
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70AA501003005"> 
+&#13;<div class="title">
+Verrouillage / déverrouillage avec système d'ouverture sans clé 
+</div> 
+&#13;<div class="ptxt">
+Lorsque toutes les conditions suivantes sont remplies et que le signal de verrouillage ou déverrouillage du dispositif de commande à distance est transmis au module de commande de démarrage sans clé via le récepteur d'ouverture sans clé, le module de commande de démarrage sans clé émet le signal de demande de verrouillage/déverrouillage de porte (en fonction de l'état du contacteur de verrouillage de porte) vers le BCM via la communication CAN. Lorsque le BCM reçoit ce signal, il active chaque actionneur de verrouillage de porte. 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Le mode d'allumage est en position "OFF". 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Toutes les portes sont fermées. (lors du verrouillage des portes) 
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70AA501003006"> 
+&#13;<div class="title">
+Verrouillage / déverrouillage avec le barillet de serrure 
+</div> 
+&#13;<div class="ptxt">
+Lorsque le signal de verrouillage ou déverrouillage du contacteur de barillet de serrure est transmis au module de commande de démarrage sans clé par le fonctionnement du barillet de serrure, le module de commande de démarrage sans clé émet le signal de demande de verrouillage/déverrouillage de porte (en fonction de l'état du contacteur de verrouillage de porte) vers le BCM via la communication CAN. Lorsque le BCM reçoit ce signal, il active chaque actionneur de verrouillage de porte. 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AFRAP70AA501003007"> 
+&#13;<div class="title">
+Fonction de verrouillage temporisé 
+</div> 
+&#13;<div class="ptxt">
+Cette fonction verrouille à nouveau les portes automatiquement si elles sont déverrouillées avec le contacteur de demande de porte ou le système d'ouverture sans clé et qu'aucune porte n'est ouverte pendant environ 30 secondes. 
+</div> 
+</div> 
+</div>

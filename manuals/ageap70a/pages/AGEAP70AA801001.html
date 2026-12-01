@@ -1,0 +1,39 @@
+&#13;<div class="servinfo" id="AGEAP70AA801001">&#13;<div class="scnbr">10H</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Beschreibung des Kommunikationssystems
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AGEAP70AA801001','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AGEAP70AA801001001"> 
+&#13;<div class="title">
+Systembeschreibung
+</div> 
+&#13;<div class="ptxt">
+Die Kommunikation aller Steuermodule und -geräte erfolgt durch ein fortwährendes Senden und Empfangen von digitalen EIN/AUS-Signalen, wobei verschiedene Datenelemente parallel verarbeitet werden. Das Senden/Empfangen dieser Daten wird erfolgt über eine serielle Kommunikationsschnittstelle.
+</div> 
+&#13;<div class="ptxt">
+Für das Kommunikationssystem im Fahrzeug wurden serielle Kommunikationsschnittstellen nach UART-, CAN- und LIN-Protokollen (Kommunikationsstandards) übernommen.
+</div> 
+&#13;<div class="ptxt">
+UART wird bei der Kommunikation vom Steuermodul für schlüsselloses Starten zur Lenkschlosseinheit verwendet.
+</div> 
+&#13;<div class="ptxt">
+LIN wird für die Kommunikation zwischen Kombiinstrument und Parksensorsystem-Steuermodul sowie zwischen HVAC-Steuermodul und Auto-A/C-Bedienfeld verwendet.
+</div> 
+&#13;<div class="ptxt">
+Darüber hinaus senden/empfangen das Steuermodul für schlüsselloses Starten (Modell mit schlüssellosem Startsystem), BCM, ECM, Kombiinstrument, P/S-Steuermodul, HVAC-Steuermodul (Auto-A/C-Modell), ESP<sup class="sup">®</sup>-Steuermodul, SDM und der Lenkwinkelsensor, die über das CAN-Netzwerk miteinander verbunden sind, Daten über ein verdrilltes Leiterpaar aus zwei Kommunikationsleitungen (CAN High und CAN Low). Die von einem Steuermodul empfangenen Daten können per CAN-Kommunikation auch von dem anderen Steuermodul verwendet werden.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70AA801001002"> 
+&#13;<div class="title">
+CAN-Kommunikationssignal
+</div> 
+&#13;<div class="ptxt">
+Beim CAN-Kommunikationssystem handelt es sich um ein serielles Kommunikationssystem zur Übertragung einer Vielzahl von Datenelementen (Werte von Sensoren, Steuerungsdaten und Steuersignale) in Form von digitalen EIN/AUS-Signalen über die Kommunikationsleitungen. Dieses System verwendet zwei Leitungen (CAN High und CAN Low) für den Kommunikationsschaltkreis, so dass auch dann eine hohe Zuverlässigkeit gegeben ist, wenn es für die serielle Hochgeschwindigkeitskommunikation verwendet wird.
+</div> 
+&#13;<div class="ptxt">
+Wie unten gezeigt, werden bei der seriellen Kommunikation 2,5 V als Referenzwert für sowohl das CAN-High-Signal (1) als auch das CAN-Low-Signal (2) verwendet. Das CAN-High-Signal liegt innerhalb eines Bereichs von 2,5 V bis ungefähr 3,5 V; das CAN-Low-Signal liegt in einem Bereich von 2,5 V bis ungefähr 1,5 V. Liegen beide bei 2,5 V, wird das Signal als AUS gewertet. Ist das CAN-High-Signal 3,5 V und das CAN-Low-Signal 1,5 V (d. h. die Differenz zwischen hoher und niedriger Spannung beträgt mehr als 2 V), dann wird das Signal als EIN gewertet. Aus diesem Grund liegt ein Merkmal des CAN-Kommunikationssignals darin, dass die Signalwellenform zwischen den CAN-High- und CAN-Low-Signalen im Hinblick auf den Wert von 2,5 V symmetrisch ist. Die CAN-Kommunikation schlägt fehl, wenn diese symmetrische Signalform zusammenbricht.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="190px" width="541px"><param name="movie" value="assets/image/I7V10A/I7V10AA81002G.swf"/><param name="quality" value="high"/><embed src="assets/image/I7V10A/I7V10AA81002G.swf" quality="high" type="application/x-shockwave-flash" height="190px" width="541px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7V10A/I7V10AA81002G.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+</div> 
+</div>

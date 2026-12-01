@@ -1,0 +1,538 @@
+&#13;<div class="servinfo" id="ASLAP70A1101003">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Popis systému OBD
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASLAP70A1101003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Riadiaca jednotka motora má vo vozidle tieto funkcie.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ak motor stojí a spínač zapaľovania je prepnutý do polohy „ON“, kontrolka poruchy (1) sa rozsvieti, aby ste skontrolovali jej žiarovku.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Keď riadiaca jednotka motora odhalí poruchu, ktorá škodlivo pôsobí na emisie vozidla počas chodu motora, rozsvieti sa alebo bliká kontrolné svetlo poruchy (1) v zapojení s meracím prístrojom prístrojovej dosky (bliká len keď odhalí zlyhanie, ktoré môže poškodiť katalyzátor) a do pamäte si uloží miesto poruchy.
+<br/> 
+
+(Ak ECM detekuje poruchu iba v prvom jazdnom cykle (viď 
+<a href="javascript: xref('ASLAP70A1101003002')">Cyklus jazdy</a>
+ .), ale nedetekuje rovnakú poruchu v nasledovných 2 jazdných cykloch, ECM nezapne MIL (1), aj keď príslušná DTC zostane v jej pamäti.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Pri niektorých poruchách má ECM logiku rozpoznania 3 jazdných cyklov (viď 
+<a href="javascript: xref('ASLAP70A1101003003')">Logika rozpoznávania 3 jazdných cyklov</a>
+ ), aby sa predišlo nesprávnemu rozpoznaniu. 
+<br/> 
+
+Pomocou tejto logiky sa MIL pri rozpoznaní rovnakej poruchy v 3 postupných jazdných cykloch zapne.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ak bola zistená porucha, v pamäti riadiacej jednotky motora sa uloží stav motora a jazdné podmienky v tom momente v podobe rámcových údajov. (Viac informácií nájdete v časti 
+<a href="javascript: xref('ASLAP70A1101003007')">Vymazanie momentových údajov rámca:</a>
+.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Komunikácia cez DLC (3) je možná nielen pomocou skenovacieho zariadenia SUZUKI (2), ale aj pomocou bežného skenovacieho zariadenia komunikácie OBD. (Diagnostické údaje možno sprístupniť pomocou skenovacieho zariadenia.)
+<br/> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><img src="assets/image/IAP70A/IAP70A110001.jpg" width="328px" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70A110001.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A1101003001"> 
+&#13;<div class="title">
+Cyklus zahrievania
+</div> 
+&#13;<div class="ptxt">
+Zahrievací cyklus je taká prevádzka vozidla, pri ktorej sa teplota chladiacej kvapaliny zvýši aspoň o 22 °C (40 °F) od naštartovania motora a dosiahne minimálnu teplotu 71 °C (160 °F).
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A1101003002"> 
+&#13;<div class="title">
+Cyklus jazdy
+</div> 
+&#13;<div class="ptxt">
+Jazdný cyklus je doba od naštartovania motora po nasledovné vypnutie motora.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A1101003003"> 
+&#13;<div class="title">
+Logika rozpoznávania 3 jazdných cyklov
+</div> 
+&#13;<div class="ptxt">
+Porucha zistená v prvom cykle sa uloží do pamäte riadiacej jednotky motora (ako predbežný DTC). Kontrolné svetlo poruchy MIL sa v tomto prípade nesvieti. ECM spôsobuje rozsvietenie MIL keď detekuje tretíkrát rovnakú poruchu v nasledovných dvoch jazdných cykloch.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A1101003004"> 
+&#13;<div class="title">
+Predbežný DTC
+</div> 
+&#13;<div class="ptxt">
+Predbežný DTC sa týka tých DTC, na ktoré je aplikovaná logika rozoznávania 3 jazdných cyklov. Ak je detekovaný taký DTC a dočasne uložený počas prvého z troch následných jazdných cyklov, tento DTC sa nazýva predbežný DTC.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A1101003005"> 
+&#13;<div class="title">
+Uchované údaje rámca
+</div> 
+&#13;<div class="ptxt">
+ECM si uloží do svojej pamäte stav motora a jazdné podmienky v čase zistenia poruchy. Tieto údaje sú "Uchované údaje rámca".
+</div> 
+&#13;<div class="ptxt">
+A tak skontrolovaním uchovaných údajov rámca je možné zistiť stav motora a jazdné podmienky (napr., či bol motor teplý alebo nie, či vozidlo bolo v prevádzke alebo stálo, či bola zmes vzduchu/paliva chudobná alebo bohatá) v čase, keď bola porucha zistená. Funkciou riadiacej jednotky motora je teda uložiť každý údaj rámca pre tri rôzne poruchy v takom poradí, ako boli zistené. Použitie tejto funkcie umožňuje zistiť poradie zistených porúch. To pomáha pri opätovnej kontrole a diagnostike problémov.
+</div> 
+&#13;<div class="ptxt">
+Detaily o údajoch rámca, ktoré sa dajú vyčítať z ECM nájdete v nižšie uvedenej tabuľke.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="50%"><col width="100%"/> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:2px;"> 
+
+DTC
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Palivový systém
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Vypočítaná záťaž
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+ECT
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Krátkodobá úprava paliva
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Dlhodobá úprava paliva
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAP
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Rýchlosť motora
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Vehicle Speed
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Zapaľovací posun
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Teplota nasávaného vzduchu
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAF
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolútne TP 1*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+EVAP Canist Prg Duty
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Čas po naštartovaní motora
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Hladina paliva v nádrži
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Atmosférický tlak
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Napätie akumulátora
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Relatívne TP**
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolútne TP 2*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolútne APP 1*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolútne APP 2*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:2px;"> 
+
+Poloha uzavretej škrtiacej klapky
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Uchované údaje rámca s hviezdičkou (*) indikujú pomer výstupného napätia k napätiu napájania príslušného snímača.
+<br/> 
+
+Keď je napájacie napätie 5,0 V a výstupné napätie 4,0 V, uchovaný údaj rámca zobrazuje nasledovné.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+V prípade systémov, kde je výstupné napätie priamo úmerné vstupnému napätiu, zobrazí sa 80 % (= percento maximálneho vstupného referenčného napätia).
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+V prípade systémov, kde je výstupné napätie priamo úmerné vstupnému napätiu, zobrazí sa 20 % (= percento maximálneho vstupného referenčného napätia).
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Pre príslušné TP s hviezdičkou (**) vo vyššie uvedenej tabuľke indikuje hodnotu vypočítanú podľa vzorca (výstupné napätie - výstupné napätie so zatvorenou škrtiacou klapkou/napätie napájania).
+<br/> 
+
+Keď je napájacie napätie 5,0 V a výstupné napätie v polohe zatvorenej škrtiacej klapky 1,0 V, uchovaný údaj rámca zobrazuje nasledovné.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+V polohe zatvorenej škrtiacej klapky (výstupné napätie = 1,0 V), zobrazí 0 %.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+V polohe úpne otvorenej škrtiacej klapky (výstupné napätie = 4,0 V), zobrazí 60 %.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="ptxt">
+Pre systémy, kde je výstup priamo úmerný vstupnému napätiu však zobrazí 100 % mínus vyššie uvedený vzorec.
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+&#13;<div class="title">
+Uchované údaje rámca (napríklad)
+</div> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="321px" width="238px"><param name="movie" value="assets/image/I9R90A/I9R90A111029.swf"/><param name="quality" value="high"/><embed src="assets/image/I9R90A/I9R90A111029.swf" quality="high" type="application/x-shockwave-flash" height="321px" width="238px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9R90A/I9R90A111029.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="topic" id="ASLAP70A1101003006"> 
+&#13;<div class="title">
+Priorita uchovaných údajov rámca:
+</div> 
+&#13;<div class="ptxt">
+Riadiaca jednotka motora má 4 rámce, v ktorých môžu byť uložené údaje rámca.
+</div> 
+&#13;<div class="ptxt">
+Rámec 1 je špeciálny rámec, kde údaje rámca týkajúce sa poruchy ovplyvňujúcej emisie majú prioritu pred údajmi týkajúcimi sa iných (všeobecných) porúch. Ak je detekovaná akákoľvek porucha ovplyvňujúca emisie, zatiaľ čo rámec 1 obsahuje údaje týkajúce sa všeobecných porúch (priorita údajov „2“ v nasledovnej tabuľke), vtedy sa aktuálne uložené údaje nahradia údajmi, týkajúcimi sa novo detekovanej poruchy (priorita údajov „1“ v nasledovnej tabuľke).
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="11%"/><col width="89%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Priorita
+ 
+</th> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Momentové údaje rámca v rámci 1
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+1
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Údaje týkajúce sa ktorejkoľvek z nasledovných porúch: Zistené vynechanie valcov (P0300 – P0304), Palivový systém je príliš ochudobnený (P0171) a Palivový systém je príliš bohatý (P0172)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+2
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Údaje týkajúce sa iných, ako vyššie uvedených porúch.
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="ptxt">
+Rámce 2 a 4 sú pridelené k všeobecným poruchám. Individuálne uložia rámcové údaje pre 3 rôzne všeobecné poruchy v poradí detekovania (napr. rámec 2 uloží údaje prvej vybranej poruchy a rámec 4 údaje pre naposledy detekovanú poruchu). Na rozdiel od údajov rámca 1 sa údaje v týchto 3 rámcoch neaktualizujú, preto sa údaje nehybného rámca pre ktorúkoľvek následne detekovanú poruchu neuložia nikde.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="159px" width="600px"><param name="movie" value="assets/image/I7Y50A/I7Y50A110039V.swf"/><param name="quality" value="high"/><embed src="assets/image/I7Y50A/I7Y50A110039V.swf" quality="high" type="application/x-shockwave-flash" height="159px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7Y50A/I7Y50A110039V.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="ptxt">
+—: Bez uchovaných údajov rámca
+</div> 
+</div> 
+&#13;<div class="topic" id="ASLAP70A1101003007"> 
+&#13;<div class="title">
+Vymazanie momentových údajov rámca:
+</div> 
+&#13;<div class="ptxt">
+Keď je DTC vymazaný, údaje nehybného rámca pre poruchu predstavovanú týmto DTC sa vymažú tiež.
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70A1101003008"> 
+&#13;<div class="title">
+Skúška pripravenosti systému
+</div> 
+&#13;<div class="ptxt">
+Skúška pripravenosti systému sa vykonáva za účelom potvrdenia, že každý systém prislúchajúci k výfukovým plynom spĺňa podmienky, ktoré umožňujú ECm detekovať poruchu, ak sa vyskytne a na nastavenie príslušného DTC.
+</div> 
+&#13;<div class="ptxt">
+Skúška sa vykonáva monitorovaním špecifických položiek (komponentov) pomocou skenovacieho nástroja (skenovacieho nástroja SUZUKI alebo iného bežného OBD skenovacieho zariadnenia komunikácie CAN). Keď skúška ukáže, že vopred určené podmienky pre skúšobný systém sú splnené, ECM vykoná vlastnú diagnostiku systému, zmení stav skúšky pripravenosti systému z „Incomplete (Nedokončené)“ na „Complete (Dokončené)“ a zobrazí na skenovacom nástroji stav „Complete“.
+</div> 
+&#13;<div class="ptxt">
+Stav „Complete (Dokončené)“ sa udrží, až kým sa pomocou skenovacieho nástroja nevykoná činnosť vymazania DTC.
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Stav skúšky pripravenosti systému sa môže zmeniť z „Complete (Dokončené)“ na „Incomplete (Nedokončené)“, ak sú vykonané nasledovné servisné činnosti.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Odpojenie záporného kábla (-) akumulátora
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Odpojenie konektorov ECM
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Odpojenie uzemňovacieho kábla ECM
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Položky (komponenty) indikované v nižšie uvedenej tabuľke sú monitorované v skúške pripravenosti systému, pre potvrdenie pripravenosti na detekovanie DTC, ktoré sú uvedené vedľa každej monitorovanej položky.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Stav „Complete (Dokončené)“ alebo „Incomplete (Nedokončené)“ identifikovaný skúškou pripravenosti systému NEZNAMENÁ výsledok „Normal (Normálny)“ alebo „Abnormal (Nenormálny)“ vlastnej diagnostiky.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="ASLAP70A1101003009"> 
+&#13;<div class="title">
+Tabuľka položky monitorovania skúšky pripravenosti systému
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="35%"/><col width="22%"/><col width="21%"/><col width="22%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Položka monitorovania
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="3" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+DTC prislúchajúce k položke monitorovania
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Katalyzátor
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0420
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Snímač O2
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0133
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P2270
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+P2271
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Ohrievač snímača O2
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+P0135
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div>

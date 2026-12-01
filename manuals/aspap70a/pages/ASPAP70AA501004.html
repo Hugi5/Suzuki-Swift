@@ -1,0 +1,189 @@
+&#13;<div class="servinfo" id="ASPAP70AA501004">&#13;<div class="scnbr">10E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descripción de la función de arranque del motor sin llave 
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASPAP70AA501004','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="ASPAP70AA501004001"> 
+&#13;<div class="title">
+Función de cambio del modo de encendido 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+	Si se pulsa el interruptor del motor con el mando a distancia dentro de la cabina y el pedal del embrague sin pisar, el módulo de control de arranque sin llave compara el código ID enviado por el mando a distancia con el código ID registrado en el módulo de control de arranque sin llave. Si estos códigos ID coinciden, el módulo de control de arranque sin llave controla la posición ON u OFF de los relés ACC, IG1 e IG2 en función del accionamiento del interruptor del motor con el fin de cambiar el modo de encendido de la siguiente manera: "OFF" → "ACC" → "ON" (motor parado) → "OFF". Cuando el modo de encendido es "ACC", la luz indicadora ACC se enciende en el juego de instrumentos. Cuando el modo es "ON" (motor parado), la luz indicadora ON se enciende en el juego de instrumentos. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+	La tabla que se muestra a continuación refleja el cambio del modo de encendido en función del accionamiento del interruptor del motor. Cada flecha refleja un cambio de modo mediante una sola pulsación del interruptor del motor. 
+<br/> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Exceptuando casos de emergencia, no detenga el motor durante la marcha. 
+</div> 
+</div></div> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="321px" width="599px"><param name="movie" value="assets/image/IAP70A/IAP70AA50001S.swf"/><param name="quality" value="high"/><embed src="assets/image/IAP70A/IAP70AA50001S.swf" quality="high" type="application/x-shockwave-flash" height="321px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70AA50001S.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="4%"/><col width="47%"/><col width="4%"/><col width="44%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Cambia siempre 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+[C]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Cambia únicamente mientras el vehículo se encuentra detenido 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[B]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Cambia únicamente cuando el código ID enviado por el mando a distancia coincide 
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+[D]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Durante la marcha (cambia mientras se mantiene pulsado el interruptor del motor durante un tiempo prolongado) 
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPAP70AA501004002"> 
+&#13;<div class="title">
+Función de arranque del motor 
+</div> 
+&#13;<div class="ptxt">
+El método de arranque del motor es el siguiente: 
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Cuando se pisa el pedal del embrague, el módulo de control de arranque sin llave (1) envía una señal de solicitud al juego de instrumentos (2) a través de la comunicación CAN para encender la luz indicadora PUSH del juego de instrumentos. 
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Si se pulsa el interruptor del motor (3) llevando consigo el mando a distancia (4), se envía una señal del interruptor del motor al módulo de control sin llave. 
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+El módulo de control de arranque sin llave activa la antena interior intermedia (5) para enviar una señal de solicitud al mando a distancia. 
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+El mando a distancia recibe la señal de solicitud y envía el código ID al módulo de control de arranque sin llave a través del receptor de entrada sin llave (6). 
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+El módulo de control de arranque sin llave compara el código ID enviado desde el mando a distancia con el código ID registrado en él. Si los códigos ID coinciden, el módulo de control de arranque sin llave emite una señal de solicitud de desbloqueo del bloqueo de la dirección a la unidad de bloqueo de la dirección (7). Al mismo tiempo, emite una señal de arranque del motor al ECM (8) y enciende (ON) el relé de control del motor de arranque con el fin de activar el motor de arranque (9). Esto permite desbloquear el bloqueo de la dirección y arrancar el motor. 
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="304px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60AA50004.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50004.swf" quality="high" type="application/x-shockwave-flash" height="304px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50004.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="83%" align="center"><col width="9%"/><col width="91%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[A]: 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Los puntos del "1" al "5" correspondientes al flujo de la señal coinciden con los pasos del 1) al 5). 
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="ASPAP70AA501004003"> 
+&#13;<div class="title">
+Área de funcionamiento 
+</div> 
+&#13;<div class="ptxt">
+Es posible arrancar el motor cuando el mando a distancia se encuentra dentro del área de funcionamiento de la antena interior intermedia (1). 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Puede que la función de arranque del motor sin llave no funcione si el mando a distancia se encuentra sobre el panel de instrumentos, en una de las cajas de almacenamiento, en la zona del suelo del lado del conductor o del pasajero, en el compartimiento de la puerta, en el compartimiento de equipajes, etc. 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="230px" width="368px"><param name="movie" value="assets/image/I9P60A/I9P60AA50005.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50005.swf" quality="high" type="application/x-shockwave-flash" height="230px" width="368px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50005.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="46%" align="center"><col width="16%"/><col width="84%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2. 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Antena interior intermedia 
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPAP70AA501004004"> 
+&#13;<div class="title">
+No se puede poner en marcha el motor 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Cuando el mando a distancia no se encuentra en el interior del vehículo o el mando a distancia que hay en el interior del vehículo no está registrado, el módulo de control de arranque sin llave envía una señal de solicitud de la luz indicadora del inmovilizador, una señal de solicitud de la luz indicadora PUSH y una señal de solicitud del indicador acústico de advertencia al juego de instrumentos a través de la línea de comunicación CAN para advertir al conductor. Al mismo tiempo, desactiva (OFF) los relés ACC, IG1, IG2 y de control del motor de arranque para evitar el cambio del modo de encendido y la activación del motor de arranque. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+En caso de que la batería del mando a distancia se haya agotado o el sistema esté averiado, es posible arrancar el motor colocando el mando a distancia en el interruptor del motor como medida de emergencia. 
+<a class="titleoff" href="javascript: xref('ASPAP70AA321003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+<br/> 
+ 
+</div> 
+</div> 
+</div>

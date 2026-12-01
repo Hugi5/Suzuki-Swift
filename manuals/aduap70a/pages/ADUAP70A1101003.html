@@ -1,0 +1,538 @@
+&#13;<div class="servinfo" id="ADUAP70A1101003">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Beschrijving van het OBD-systeem
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ADUAP70A1101003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+De ECM in dit voertuig heeft de volgende functies.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Als het contactslot in de "ON"-stand staat en de motor is afgezet, gaat het MIL (1) branden om het circuit van het MIL (1) te controleren.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Als de ECM een storing waarneemt die een schadelijk gevolg kan hebben op de uitlaatgasemissie terwijl de motor draait, dan zorgt de ECM dat het MIL (1) op het instrumentenpaneel gaat branden of knipperen (alleen knipperen als overslaan wordt vastgesteld dat schade aan de katalysator kan veroorzaken) en wordt de plaats van de storing in het geheugen opgeslagen.
+<br/> 
+
+(Als de ECM enkel een storing detecteert in de eerste rijcyclus (verwijs naar 
+<a href="javascript: xref('ADUAP70A1101003002')">Rijcyclus</a>
+), maar dezelfde storing niet detecteert in de 2 volgende rijcycli, dan zorgt de ECM er niet voor dat het MIL (1) gaat branden hoewel dit behouden blijft in het geheugen van de geassocieerde DTC.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Voor sommige storingen hanteert de ECM de opsporingslogica van 3 rijcycli (verwijs naar 
+<a href="javascript: xref('ADUAP70A1101003003')">Opsporingslogica van 3 rijcycli</a>
+) om verkeerde waarnemingen te voorkomen.
+<br/> 
+
+Door deze logica wordt het MIL ingeschakeld als dezelfde storing in 3 opeenvolgende rijcycli wordt waargenomen.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Wanneer een storing wordt waargenomen, worden de motor- en de rijtoestand op het moment dat de string is waargenomen in het ECM-geheugen opgeslagen als freeze-framegegevens. (Raadpleeg de beschrijving onder 
+<a href="javascript: xref('ADUAP70A1101003007')">Wissen van freeze-framegegevens:</a>
+ voor nadere bijzonderheden.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Communiceren via DLC (3) is niet alleen met het SUZUKI-uitleesapparaat (2) mogelijk maar ook met een algemeen gebruikt OBD-uitleesapparaat met CAN-communicatie. (De diagnose-informatie is toegankelijk met een uitleesapparaat.)
+<br/> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><img src="assets/image/IAP70A/IAP70A110001.jpg" width="328px" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70A110001.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="servinfosub" id="ADUAP70A1101003001"> 
+&#13;<div class="title">
+Opwarmcyclus
+</div> 
+&#13;<div class="ptxt">
+Een "opwarmcyclus" betekent de motor laten draaien na het starten totdat de koelvloeistoftemperatuur met ten minste 22 °C (40 °F) is gestegen of de minimumtemperatuur van 71 °C (160 °F) is bereikt.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ADUAP70A1101003002"> 
+&#13;<div class="title">
+Rijcyclus
+</div> 
+&#13;<div class="ptxt">
+Een "Rijcyclus" is de tijdspanne tussen het starten en terug stilleggen van de motor.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ADUAP70A1101003003"> 
+&#13;<div class="title">
+Opsporingslogica van 3 rijcycli
+</div> 
+&#13;<div class="ptxt">
+De storing die tijdens de eerste rijcyclus is waargenomen, wordt in het ECM-geheugen opgeslagen (als een voorlopige DTC) maar het MIL gaat op dit moment nog niet branden. De ECM zorgt ervoor dat het MIL gaat branden als het dezelfde storing voor de derde maal waarneemt in de daaropvolgende twee rijcycli.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ADUAP70A1101003004"> 
+&#13;<div class="title">
+Voorlopige DTC
+</div> 
+&#13;<div class="ptxt">
+"Voorlopige DTC" is belangrijk voor de DTC's waarop de "3 rijcycli opsporingslogica" wordt toegepast. Als zo'n DTC wordt waargenomen en tijdelijk wordt opgeslagen tijdens de eerste van drie opeenvolgende cycli, dan wordt de DTC een "voorlopige DTC" genoemd.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ADUAP70A1101003005"> 
+&#13;<div class="title">
+Freeze-framegegevens
+</div> 
+&#13;<div class="ptxt">
+ECM bewaart de motor- en rijomstandigheden op het moment waarop de storing in het geheugen wordt opgeslagen. Deze gegevens worden de "Freeze-framegegevens" genoemd.
+</div> 
+&#13;<div class="ptxt">
+Op die manier kunnen de motortoestand en de rijomstandigheden (b.v. of de motor al dan nietwarm was, of de motor al dan niet draaide, of het lucht-brandstofmengsel arm of rijk was) op het ogenblik waarop de storing werd waargenomen, door het aflezen van de freeze-framegegevens worden achterhaald. Daarnaast heeft de ECM ook een functie waarmee alle freeze-framegegevens voor drie verschillende storingen worden opgeslagen in de volgorde waarin ze werden waargenomen. Deze functie maakt het mogelijk de volgorde te achterhalen waarin deze storingen zijn waargenomen. Dat komt van pas bij het opnieuw controleren of onderzoeken van een storing.
+</div> 
+&#13;<div class="ptxt">
+Voor nadere bijzonderheden van freeze-framegegevens die u kunt aflezen van de ECM, verwijs naar de tabel onderaan.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="50%"><col width="100%"/> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:2px;"> 
+
+DTC
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Brandstofsysteem
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Berekende belasting
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+ECT
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Kortetermijn-brandstofafstelling
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Langetermijn-brandstofafstelling
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAP
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Motortoerental
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Rijsnelheid
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Vervroeging van ontsteking
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Inlaatluchttemperatuur
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAF
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute TP 1*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Afzuigwerking EVAP-reservoir
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Tijd na het starten van de motor
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Brandstoftankpeil
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Barometrische druk
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Accuspanning
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Relatieve TP**
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute TP 2*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute APP 1*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute APP 2*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:2px;"> 
+
+Voorg. gaskleppos.
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Voor freeze-framegegevens met een sterretje (*) geeft het de verhouding tussen de uitgangsspanning en de voedingsspanning van de betrokken sensor aan.
+<br/> 
+
+Wanneer de voedingsspanning 5,0 V is en de uitgangsspanning 4,0 V is, worden de freeze-framegegevens als volgt weergegeven.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Voor systemen waarbij de uitgangspanning evenredig is met de ingangsspanning, geeft het 80% weer (= het percentage van de maximale ingangsreferentiespanning).
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Voor systemen waarbij de uitgangspanning omgekeerd evenredig is met de ingangsspanning, geeft het 20% weer (=100% min het percentage van de maximale ingangsreferentiespanning).
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Voor relatieve TP met sterretjes (**) in de bovenstaande tabel, wordt de waarde weergegeven die is berekend aan de hand van de formule ((uitgangsspanning - uitgangsspanning met gesloten gaskleppositie) / voedingsspanning).
+<br/> 
+
+Wanneer de voedingsspanning 5,0 V is en de uitgangsspanning met gesloten gaskleppositie 1,0 V is, worden de freeze-framegegevens als volgt weergegeven.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Bij gesloten gaskleppositie (uitgangsspanning = 1,0 V), wordt 0% weergegeven.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Bij volledig geopende gaskleppositie (uitgangsspanning = 4,0 V), wordt 60% weergegeven.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="ptxt">
+Voor systemen waarbij de uitgangspanning omgekeerd evenredig is met de ingangsspanning, geeft het 100% min de bovenvermelde formule weer.
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+&#13;<div class="title">
+Freeze-framegegevens (voorbeeld)
+</div> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="321px" width="238px"><param name="movie" value="assets/image/I9R90A/I9R90A111029.swf"/><param name="quality" value="high"/><embed src="assets/image/I9R90A/I9R90A111029.swf" quality="high" type="application/x-shockwave-flash" height="321px" width="238px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9R90A/I9R90A111029.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="topic" id="ADUAP70A1101003006"> 
+&#13;<div class="title">
+Prioriteit van freeze-framegegevens: 
+</div> 
+&#13;<div class="ptxt">
+De ECM heeft 4 frames waarin de freeze-framegegevens kunnen worden opgeslagen.
+</div> 
+&#13;<div class="ptxt">
+Frame 1 is een speciaal frame waar freeze-framegegevens voor storingen over de uitstoot prioriteit hebben over gegevens die over andere (algemene) storingen gaan. Als een storing over de uitstoot wordt waargenomen terwijl frame 1 gegevens vasthoudt over algemene storingen (prioriteit "2" gegevens in de volgende tabel), dan worden de op dit ogenblik opgeslagen gegevens vervangen door de gegevens van de nieuw waargenomen storing (prioriteit "1" gegevens in de volgende tabel).
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="11%"/><col width="89%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Prioriteit
+ 
+</th> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Freeze-framegegevens in frame 1
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+1
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Gegevens over een van de volgende storingen: Overslaan waargenomen (P0300 – P0304), systeem te arm (P0171) en systeem te rijk (P0172)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+2
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Gegevens over andere storingen dan bovenaan vermeld.
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="ptxt">
+Frames 2 tot 4 worden toegewezen voor algemene storingen. Ze slaan afzonderlijk de freeze-framegegevens voor 3 verschillende algemene storingen op in volgorde van waarneming (bv. frame 2 slaat de gegevens op voor de eerst waargenomen storing en frame 4 de gegevens voor de laatst waargenomen storing). Anders dan de gegevens in frame 1 worden de gegevens in deze 3 frames niet bijgewerkt, dus freeze-framegegevens voor storingen die vervolgens worden waargenomen, worden nergens opgeslagen.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="153px" width="600px"><param name="movie" value="assets/image/I7Y50A/I7Y50A110039D.swf"/><param name="quality" value="high"/><embed src="assets/image/I7Y50A/I7Y50A110039D.swf" quality="high" type="application/x-shockwave-flash" height="153px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7Y50A/I7Y50A110039D.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="ptxt">
+—: Geen freeze-framegegevens
+</div> 
+</div> 
+&#13;<div class="topic" id="ADUAP70A1101003007"> 
+&#13;<div class="title">
+Wissen van freeze-framegegevens: 
+</div> 
+&#13;<div class="ptxt">
+Als een DTC wordt gewist, worden de freeze-framegegevens voor de storing in deze DTC ook gewist.
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ADUAP70A1101003008"> 
+&#13;<div class="title">
+Gereedheidstest van systeem
+</div> 
+&#13;<div class="ptxt">
+De systeemgereedheidstest wordt uitgevoerd met als doel te controleren of elk van de uitlaatemissie gerelateerde systemen aan de voorwaarden voldoet zodat de ECM een storing kan waarnemen als deze optreedt en deze in de overeenkomstige DTC kan plaatsen.
+</div> 
+&#13;<div class="ptxt">
+De test wordt uitgevoerd door het bewaken van bepaalde items (componenten) door middel van een uitleesapparaat (SUZUKI-uitleesapparaat of algemeen gebruikt OBD-uitleesapparaat met CAN-communicatie). Als de test aangeeft dat aan de voorwaarden is voldaan door het geteste systeem, dan voert de ECM een boorddiagnose van het systeem uit, verandert het de status van de systeemgereedheidstest van "Niet voltooid" naar "Voltooid" en wordt de status "Voltooid" weergegeven op het uitleesapparaat.
+</div> 
+&#13;<div class="ptxt">
+De status "Voltooid" blijft behouden totdat de handeling voor het wissen van de DTC wordt uitgevoerd met het uitleesapparaat.
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+De status van de systeemgereedheidstest kan veranderen van "Voltooid' naar "Onvoltooid" als een van de volgende onderhoudshandelingen wordt uitgevoerd.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Loskoppeling van de negatieve (–) accukabel
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Loskoppeling van de ECM-stekkers
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Verwijdering van de massakabel van de ECM
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+De items (componenten) aangeduid in de tabel onderaan worden bewaakt in de systeemgereedheidstest om de gereedheid voor het waarnemen van de DTC's naast elk van de waar te nemen items te bevestigen.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+De status "Voltooid" of "Niet voltooid" bepaald door de systeemgereedheidstest betekent NIET het "Normale" of "Abnormale" resultaat van de boorddiagnose.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="ADUAP70A1101003009"> 
+&#13;<div class="title">
+Testtabel controle van item van systeemgereedheid
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="35%"/><col width="22%"/><col width="21%"/><col width="22%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Controle-item
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="3" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+DTC met betrekking tot controle-item
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Katalysator
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0420
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+O2-sensor
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0133
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P2270
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+P2271
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+O2-sensorverwarming
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+P0135
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div>

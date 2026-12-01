@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suzuki Swift Service Manual</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #000000; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 36px 20px 40px; }
+  .wrap { max-width: 660px; width: 100%; text-align: center; }
+  .sz-logo { height: 110px; width: auto; object-fit: contain; margin-bottom: 4px; }
+  .model { font-size: 84px; font-weight: 900; font-style: italic; letter-spacing: 3px; line-height: 0.92; margin: 2px 0 12px; color: #000000; }
+  .subtitle { font-size: 24px; font-weight: 800; letter-spacing: 2.5px; margin: 0; color: #1e293b; }
+  .divider { border: 0; height: 2px; background: linear-gradient(to right, transparent, #cbd5e1, transparent); margin: 30px auto 34px; width: 100%; }
+  .controls-area { max-width: 500px; margin: 0 auto; }
+  .lang-box { margin-bottom: 24px; font-size: 13px; font-weight: 700; color: #334155; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  select { padding: 7px 14px; border: 2px solid #1d4ed8; border-radius: 6px; background: #fff; color: #1e3a8a; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .btn-list { display: flex; flex-direction: column; gap: 14px; }
+  a.sz-btn { display: block; padding: 14px 20px; border-radius: 6px; text-decoration: none; color: #ffffff; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15.5px; letter-spacing: 0.6px; border: 1px solid #1e40af; box-shadow: 0 3px 6px rgba(29,78,216,0.25); background: repeating-linear-gradient(to bottom, #3b6ef6 0px, #3b6ef6 3px, #2b5ce6 3px, #2b5ce6 6px); transition: transform .12s, filter .12s; }
+  a.sz-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  a.sz-btn small { display: block; font-family: Arial, sans-serif; font-size: 11.5px; font-weight: 600; opacity: 0.92; margin-top: 3px; letter-spacing: 0.3px; }
+  @media (max-width: 520px) { .sz-logo { height: 84px; } .model { font-size: 62px; } .subtitle { font-size: 19px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="assets/icon/suzukilogo.png" alt="SUZUKI" class="sz-logo">
+  <div class="model">SWIFT</div>
+  <div class="subtitle">SERVICE MANUAL</div>
+  <hr class="divider">
+  <div class="controls-area">
+    <div class="lang-box">
+      <label for="langPick">LANGUAGE:</label>
+      <select id="langPick"></select>
+    </div>
+    <div class="btn-list" id="modelGrid">Loading manuals...</div>
+  </div>
+</div>
+<script>
+const LABELS = {
+  ap70a: { title: "K12B ENGINE MANUAL (AZG412)", sub: "1.2L Petrol" },
+  ap70b: { title: "K14B ENGINE MANUAL (AZG414)", sub: "1.4L Petrol" },
+  bp70a: { title: "M16A ENGINE MANUAL (AZG416)", sub: "1.6L Swift Sport" },
+  cp70a: { title: "D13A ENGINE MANUAL (AZD413)", sub: "1.3L DDiS Diesel" }
+};
+let manuals = [];
+async function start() {
+  manuals = await (await fetch("manuals.json")).json();
+  const sel = document.getElementById("langPick");
+  const langs = [...new Map(manuals.map(m => [m.lang, m.langName])).entries()];
+  langs.forEach(([c, n]) => sel.add(new Option(n, c)));
+  if (langs.some(([c]) => c === "en")) sel.value = "en";
+  sel.onchange = () => draw(sel.value);
+  draw(sel.value);
+}
+function draw(lang) {
+  const grid = document.getElementById("modelGrid");
+  grid.innerHTML = "";
+  manuals.filter(m => m.lang === lang).forEach(m => {
+    const code = m.id.slice(3).toLowerCase();
+    const info = LABELS[code] || { title: m.name.toUpperCase(), sub: "Workshop Manual" };
+    const a = document.createElement("a");
+    a.className = "sz-btn";
+    a.href = `reader.html?m=${m.id}`;
+    a.innerHTML = `${info.title}<small>${info.sub} &bull; ${m.count} Sections</small>`;
+    grid.appendChild(a);
+  });
+}
+start();
+</script>
+</body>
+</html>

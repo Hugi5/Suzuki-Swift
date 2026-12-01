@@ -1,0 +1,18 @@
+&#13;<div class="servinfo" id="ASPBP70A1101007">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descripción de la calibración del sistema eléctrico de control de la mariposa
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASPBP70A1101007','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+El ECM calcula la apertura controlada de la válvula de mariposa basándose en la posición completamente cerrada de la válvula de mariposa del sistema de control de la mariposa eléctrica. Los datos de la posición de cierre completo se guardan en la memoria del ECM. Sin embargo, el cierre completo de la válvula de mariposa del sistema de control de la mariposa eléctrica (tensión de señal procedente del sensor de posición cuando la mariposa está completamente cerrada) difiere dependiendo de las diferencias individuales de la válvula de mariposa y del sensor de posición de la mariposa. Dado que tales diferencias individuales deben tenerse en cuenta a la hora de controlar la válvula de mariposa, es necesario registrar en el ECM los datos de la posición de cierre completo de dicha válvula. Cuando se registra ese dato en el ECM, se guarda en la memoria RAM del ECM y se utiliza como dato base para el control de la válvula de mariposa. Estos datos se borran cuando se realiza cualquiera de los trabajos descritos en "Medidas de precaución para la calibración del sistema de control eléctrico de la mariposa" que se encuentran en 
+<a href="javascript: xref('ASPBP70A1000001')">Medidas de precaución para el motor</a>
+.
+</div> 
+&#13;<div class="ptxt">
+De la misma manera, tras la sustitución del conjunto eléctrico del cuerpo de la mariposa y/o del conjunto del pedal del acelerador (que incorpora el sensor APP), los datos de la posición completamente cerrada almacenados en la memoria del ECM deben borrarse una vez y registrarse los nuevos. De lo contrario, el ECM no podrá determinar correctamente la posición de cierre completo.
+</div> 
+&#13;<div class="ptxt">
+Para conocer el procedimiento de registro de dichos datos, consulte 
+<a href="javascript: xref('ASPBP70A1306004')">Calibración del sistema eléctrico de control de la mariposa</a>
+. (Una vez borrados los datos de posición de cierre completo del ECM, sólo la primera vez, se abre y cierra la válvula de mariposa durante unos 5 seg. tras colocar el encendido en ON, para registrar la posición de cierre completo de la válvula de mariposa. Si el motor se arranca durante este proceso de registro, pueden presentarse síntomas como "tiempo extendido de arranque" o "incremento lento del régimen del motor tras el encendido". Sin embargo, si se desconecta el encendido (posición OFF) una vez y después se vuelve a arrancar el motor, se registra la posición en el ECM de manera correcta.)
+</div> 
+</div>

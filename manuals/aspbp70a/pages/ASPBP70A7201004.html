@@ -1,0 +1,236 @@
+&#13;<div class="servinfo" id="ASPBP70A7201004">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descripción del funcionamiento del A/C en el ECM
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASPBP70A7201004','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Al recibir la señal de conexión del interruptor "A/C" enviada desde el módulo de control de HVAC, el ECM controla el relé del compresor del A/C y los relés del ventilador de refrigeración del radiador (condensador), tal y como se describe en la tabla siguiente.
+</div> 
+&#13;<div class="ptxt">
+La señal de conexión (posición ON) del interruptor "A/C" es enviada al BCM desde el módulo de control de HVAC. A continuación, es transmitida al ECM como una señal de solicitud de A/C a través de la línea CAN. Para obtener información sobre el sistema de comunicación CAN, consulte 
+<a href="javascript: xref('ASPBP70AA801001')">Descripción del sistema de comunicación</a>
+.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="14%"/><col width="14%"/><col width="14%"/><col width="57%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Elemento de control
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Sensor de entrada (o señal)
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Descripción
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" rowspan="7" class="t_cell" style="border-left-width:2px;"> 
+
+Control del relé del compresor del A/C
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control de la temperatura del evaporador
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Sensor de temperatura del evaporador
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+El ECM controla el compresor del A/C activando o desactivando el relé del compresor del A/C en función de la señal de solicitud del BCM. El BCM envía la señal en función de la señal procedente del sensor de temperatura del evaporador para evitar que el evaporador se congele.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control durante un régimen bajo del motor
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell"> 
+
+Sensor CKP (rpm del motor)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Para evitar que el motor se cale si el régimen del motor es bajo, el ECM detiene el compresor del A/C desconectando el relé del compresor del A/C según la señal del sensor CKP (rpm del motor).
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control durante un régimen alto del motor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Para evitar que el compresor del A/C se sobrerrevolucione mientras el régimen del motor es alto, el ECM detiene el compresor del A/C desconectando el relé del compresor del A/C según la señal del sensor CKP (rpm del motor).
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control en el momento de arranque del motor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Para garantizar un régimen de ralentí estable inmediatamente después de arrancar el motor, el ECM detiene provisionalmente el compresor del A/C desconectando el relé del compresor del A/C según las señales del sensor CKP (rpm del motor) y otras.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control con presión del refrigerante anómala
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Sensor de presión del refrigerante del A/C
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Para proteger el sistema cuando la presión del refrigerante es anómala, el ECM detiene el compresor del A/C desconectando el relé de dicho compresor según la señal procedente del sensor de presión del refrigerante del A/C.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+El ECM detiene el compresor del A/C desconectando el relé de dicho compresor cuando el sensor de presión del refrigerante del A/C presenta alguna avería.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control durante la aceleración
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Sensor APP, sensor TP y sensor de velocidad de la rueda
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+El ECM detiene provisionalmente el compresor del A/C desconectando el relé de dicho compresor según la señal del sensor APP para garantizar la aceleración mientras el pedal del acelerador está completamente pisado independientemente de la velocidad del vehículo.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+El ECM detiene provisionalmente el compresor del A/C desconectando el relé de dicho compresor según la señal del sensor de TP para garantizar la aceleración mientras el pedal del acelerador está completamente pisado y la velocidad del vehículo es baja.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control de la temperatura alta del refrigerante del motor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Sensor ECT
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Para evitar que el motor se sobrecaliente si la temperatura del refrigerante del motor es superior a los niveles especificados, el ECM detiene el compresor del A/C desconectando el relé del compresor del A/C según la señal del sensor ECT .
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+El ECM detiene el compresor del A/C desconectando el relé de dicho compresor cuando el sensor ECT presenta alguna avería.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Control del relé del ventilador de refrigeración del radiador (condensador)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;"> 
+
+Sensor de velocidad de las ruedas y sensor de presión del refrigerante del A/C
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+El ECM acciona el ventilador de refrigeración del radiador en modo de alta o baja velocidad según las condiciones siguientes. Para ello, conecta o desconecta los relés n° 1, 2 y 3 del ventilador de refrigeración del radiador según las señales procedentes del sensor de presión del refrigerante del A/C y el sensor de velocidad de las ruedas cuando el relé del compresor del A/C está en posición ON.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Modo de baja velocidad (el relé n° 1 del ventilador de refrigeración del radiador está conectado)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+La velocidad del vehículo es inferior al margen especificado.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+La velocidad del vehículo es superior al margen especificado así como la presión del refrigerante
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+No se detecta ninguna avería en el sensor de velocidad de las ruedas
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Modo de alta velocidad (relés n° 1, 2 y 3 del ventilador de refrigeración del radiador)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+La presión del refrigerante es superior al margen especificado
+<br/> 
+ 
+</div> 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div>

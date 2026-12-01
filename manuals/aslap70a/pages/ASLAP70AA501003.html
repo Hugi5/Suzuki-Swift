@@ -1,0 +1,343 @@
+&#13;<div class="servinfo" id="ASLAP70AA501003">&#13;<div class="scnbr">10E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Popis funkcie zamykania dverí v rámci systému bezkľúčového štartovania
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASLAP70AA501003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Funkcia zámky dverí obsahuje 3 typy spôsobov zamknutia/odomknutia: pomocou spínača požiadavky, pomocou systému bezkľúčového vstupu a pomocou činnosti spínača zámky.
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70AA501003001"> 
+&#13;<div class="title">
+Zamknutie/Odomknutie pomocou spínača požiadavky dverí
+</div> 
+&#13;<div class="ptxt">
+Všetky dvere sa zamknú alebo odomknú pomocou ktoréhokoľvek spínača požiadavky dverí, ktorý je namontovaný na vonkajších rukovätiach predných dverí (vodiča a spolujazdca) a zadných dverách nasledovne.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Stlačením tlačidla spínača požiadavky sa odošle signál požiadavky zamknutia alebo odomknutia do riadiacej jednotky bezkľúčového štartovania.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Riadiaca jednotka bezkľúčového štartovania (1) aktivuje strednú vnútornú anténu (2), zadnú vnútornú anténu (3), zadnú vonkajšiu anténu (4) a prenáša signál v priestore vozidla a batožinovom priestore.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Keď riadiaca jednotka bezkľúčového štartovania určí, že diaľkový ovládač (5) nie je priestor vozidla a batožinový priestor, aktivuje vonkajšiu anténu dverí v ktorých bol spínač požiadavky stlačený a vyšle požiadavku na signál do diaľkového ovládača.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Diaľkový ovládač, ktorý prijme signál požiadavky pošle ID kód do riadiacej jednotky bezkľúčového štartovania cez externú anténu, ktorá slúži ako prijímač bezkľúčového vstupu (6).
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Riadiaca jednotka bezkľúčového štartovania porovná ID kód odoslaný z diaľkového ovládača s ID kódom zaregistrovaným v riadiacej jednotke bezkľúčového štartovania. Ak ID kód súhlasí, riadiaca jednotka bezkľúčového štartovania vyšle signál požiadavky zamknutia/odomknutia dverí (závisí od stavu spínača zámky dverí) do BCM (7) cez komunikáciu CAN.
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+BCM aktivuje ovládač zámky dverí.
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="372px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60AA50001.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50001.swf" quality="high" type="application/x-shockwave-flash" height="372px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50001.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="4%"/><col width="34%"/><col width="4%"/><col width="26%"/><col width="4%"/><col width="26%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Prietok signálu vedenia “1” až “6” s krokom 1) až 6)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+10.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Anténa dverí na strane spolujazdca
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Spínač požiadavky zadných koncových dverí
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+8.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Spínač požiadavky dverí vodiča
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Vonkajšia anténa na strane vodiča
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+9.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Spínač požiadavky dverí spolujazdca
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Spúšťač zámky každých dverí
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="ASLAP70AA501003002"> 
+&#13;<div class="title">
+Prevádzková oblasť
+</div> 
+&#13;<div class="ptxt">
+Vzdialenosť medzi diaľkovým ovládačom a každou dverovou anténou by mala byť približne 80 cm (31,5 in, 2,6 ft) (1), aby ste zabezpečili činnosť funkcie zámky dverí. Zamknutie a odomknutie je možné iba ak je diaľkový ovládač v rámci prevádzkovej oblasti, kde bol stlačený spínač požiadavky. (Napríklad: Keď bol stlačený spínač požiadavky vodiča, diaľkový ovládač by mal byť v prevádzkovej oblasti vonkajšej antény vodiča.)
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Zamknutie alebo odomknutie dverí nemusí fungovať v nasledovných podmienkach:
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ak je diaľkový ovládač umiestnený príliš blízko k vozidlu, blízko zeme, alebo príliš vysoko.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ak sú vedľa seba dve vozidlá s rovnakým typom systému bezkľúčového štartovania a ak sú ovládané oby systémy bezkľúčového štartovania naraz.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ak sa naraz akrtivuje zaregistrovaný diaľkový ovládač a nezaregistrovaný ovládač.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="246px" width="374px"><param name="movie" value="assets/image/I9P60A/I9P60AA50002.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50002.swf" quality="high" type="application/x-shockwave-flash" height="246px" width="374px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50002.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="29%"/><col width="5%"/><col width="29%"/><col width="5%"/><col width="29%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Anténa dverí na strane spolujazdca
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Vonkajšia anténa na strane vodiča
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Zadná vonkajšia anténa
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA501003003"> 
+&#13;<div class="title">
+Bezpečnostná funkcia
+</div> 
+&#13;<div class="ptxt">
+Dvere sa nedajú zamknúť pomocou spínača požiadavky dverí v nasledovných prípadoch:
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Režim zapaľovania „ACC“ alebo „ON“
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Jedny z dverí sú otvorené.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Riadiaca jednotka bezkľúčového štartovania určuje, či je diaľkový ovládač v priestore vozidla.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA501003004"> 
+&#13;<div class="title">
+Funkcia prevencie zamknutia diaľkového ovládača vo vozidle
+</div> 
+&#13;<div class="ptxt">
+Táto funkcia zabraňuje vodičovi zamknúť dvere a nechať votidlo s diaľkovým ovládačom v priestore vozidla.
+</div> 
+&#13;<div class="ptxt">
+Keď stredná vnútorná anténa (1) alebo zadná vnútorná anténa (2) zistí diaľkový ovládač (napr. diaľkový ovládač je v priestore vozidla) za nasledovných podmienok, riadiaca jednotka bezkľúčového štartovania odošle požiadavku na odomknutie dverí do BCM cez komunikáciu CAN.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Dvere sa uzamknú so spínačom (núdzovým kľúčom) alebo spínačom zámky dverí s jednými dverami otvorenými.
+<br/> 
+ 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Funkcia prevencie zamknutia diaľkového ovládača v aute nemusí fungovať keď je diaľkový ovládač na prístrojovej doske, v jednej z úložných skriniek, okolo oblasti nôh na strane vodiča alebo spolujazdca, alebo vo vrecku dverí a pod.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+S vypnutým systémom bezkľúčového štartovania funkcia prevencie zamknutia diaľkového ovládača vo vozidle nefunguje.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="202px" width="320px"><param name="movie" value="assets/image/I9P60A/I9P60AA50003.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50003.swf" quality="high" type="application/x-shockwave-flash" height="202px" width="320px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50003.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="46%"/><col width="5%"/><col width="43%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Oblasť detekcie strednej vnútornej antény
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Oblasť detekcie zadnej vnútornej antény
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70AA501003005"> 
+&#13;<div class="title">
+Zamknutie/Odomknutie pomocou systému bezkľúčového štartovania
+</div> 
+&#13;<div class="ptxt">
+Keď sú splnené všetky nasledovné podmienky a signál zamknutia alebo odomknutia z diaľkového ovládača je odoslaný do riadiacej jednotky bezkľúčového štartovania cez prijímač bezkľúčového vstupu, riadiaca jednotka bezkľúčového štartovania odošle signál požiadavky zamknutia/odomknutia dverí (závisí od stavu spínača zámky dverí) do BCM cez riadiacu jednotku CAN. Keď BCM príjme signál, aktivuje každý ovládač zámky dverí.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Režim zapaľovania je vypnutý.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Všetky dvere sú zatvorené. (Pri zamykaní dverí.)
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70AA501003006"> 
+&#13;<div class="title">
+Zamykanie/Odomykanie spínačom
+</div> 
+&#13;<div class="ptxt">
+Keď sa do riadiacej jednotky bezkľúčového štartovania dostane signál zo spínača, riadiaca jednotka bezkľúčového štartovania odošle signál požiadavky na zamknutie/odomknutie (závisí od stavu spínača zámky dverí) do BCM cez komunikáciu CAN. Keď BCM príjme signál, aktivuje každý ovládač zámky dverí.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70AA501003007"> 
+&#13;<div class="title">
+Funkcia časového uzamknutia
+</div> 
+&#13;<div class="ptxt">
+Táto funkcia automaticky zamkne dvere opätovne po odomknutí dverí spínačom požiadavky alebo systémom bezkľúčového štartovania a ak sa žiadne dvere neotvoria približne do 30 sekúnd.
+</div> 
+</div> 
+</div>

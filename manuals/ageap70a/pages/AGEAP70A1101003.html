@@ -1,0 +1,538 @@
+&#13;<div class="servinfo" id="AGEAP70A1101003">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Beschreibung des Borddiagnosesystems
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AGEAP70A1101003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Das ECM dieses Fahrzeugs erfüllt folgende Aufgaben.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Wird der Zündschalter bei abgestelltem Motor auf ON gedreht, wird die MIL (1) eingeschaltet, um die Betriebsbereitschaft des Schaltkreises der MIL (1) zu überprüfen.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Falls das ECM während des Motorbetriebs eine Störung erfasst, die den Schadstoffausstoß des Fahrzeugs nachhaltig erhöht, schaltet es die MIL (1) im Kombiinstrument des Armaturenbretts ein bzw. auf Blinken (Blinken nur bei Erfassung von Fehlzündungen, die den Katalysator beschädigen können) und speichert den Störungsbereich.
+<br/> 
+
+(Falls das ECM eine Störung nur während des ersten Fahrzyklus (siehe 
+<a href="javascript: xref('AGEAP70A1101003002')">Fahrzyklus</a>
+) aber nicht mehr bei den nächsten 2 darauf folgenden Fahrzyklen erkennt, steuert das ECM die MIL (1) nicht an, speichert jedoch den zugeordneten DTC ab.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Bei einigen Störungen verwendet das ECM die 3-Fahrten-Testlogik, um eine fehlerhafte Erfassung zu verhindern (siehe 
+<a href="javascript: xref('AGEAP70A1101003003')">3-Fahrten-Testlogik</a>
+).
+<br/> 
+
+Bei dieser Logik wird die MIL eingeschaltet, wenn dieselbe Störung in 3 aufeinander folgenden Fahrzyklen erfasst wird.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Wird eine Störung erfasst, so werden die jeweiligen Motor- und Fahrbedingungen zum Zeitpunkt der Störungserfassung im ECM-Speicher als Schnappschussdaten gespeichert. (Für Einzelheiten siehe Beschreibung unter 
+<a href="javascript: xref('AGEAP70A1101003007')">Löschen von Schnappschussdaten:</a>
+.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Die Kommunikation über den DLC (3) ist nicht nur mit dem SUZUKI-Diagnosegerät (2), sondern auch mit einem Standard-OBD-Diagnosegerät mit CAN-Schnittstelle möglich. (Diagnosedaten können mit einem Diagnosegerät abgefragt werden.)
+<br/> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><img src="assets/image/IAP70A/IAP70A110001.jpg" width="328px" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70A110001.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70A1101003001"> 
+&#13;<div class="title">
+Warmlaufphase
+</div> 
+&#13;<div class="ptxt">
+Als Warmlaufphase bezeichnet man die Zeitspanne nach dem Starten des Motors, bis die Kühlmitteltemperatur um mindestens 22 °C (40 °F) bzw. auf eine Mindesttemperatur von 71 °C (160 °F) angestiegen ist.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70A1101003002"> 
+&#13;<div class="title">
+Fahrzyklus
+</div> 
+&#13;<div class="ptxt">
+Als "Fahrzyklus" bezeichnet man die Zeitspanne nach dem Anlassen des Motors bis zum folgenden Abschalten.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70A1101003003"> 
+&#13;<div class="title">
+3-Fahrten-Testlogik
+</div> 
+&#13;<div class="ptxt">
+Die während des ersten Fahrzyklus erfasste Störung wird im ECM-Speicher (in Form eines vorgemerkten DTCs) gespeichert; die MIL leuchtet zu diesem Zeitpunkt jedoch nicht auf. Das ECM schaltet die MIL erst nach der dritten Erfassung der gleichen Störung während der nächsten beiden Fahrzyklen ein.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70A1101003004"> 
+&#13;<div class="title">
+Vorgemerkter DTC
+</div> 
+&#13;<div class="ptxt">
+Ein "vorgemerkter DTC" bezieht sich auf DTCs, die von der 3-Fahrten-Testlogik beim ersten Störungsauftritt gesetzt werden. Solch ein DTC wird bei Störungsauftritt im ersten von drei aufeinander folgenden Fahrzyklen vorübergehend gespeichert, weshalb man ihn als "vorgemerkten DTC" bezeichnet.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70A1101003005"> 
+&#13;<div class="title">
+Schnappschussdaten
+</div> 
+&#13;<div class="ptxt">
+Das ECM speichert die Motor- und Fahrbedingungen zum Zeitpunkt der Feststellung einer Fehlfunktion im Speicher. Diese Daten werden als "Schnappschussdaten" bezeichnet.
+</div> 
+&#13;<div class="ptxt">
+Um die bei einem auftretenden Fehler herrschenden Bedingungen (z. B.. Motor warm oder kalt, Fahrzeug stehend oder fahrend, Luft/Kraftstoff-Mischungsverhältnis fett oder mager) zu ermitteln, ist es somit lediglich erforderlich, die Schnappschussdaten abzufragen. Ferner kann das ECM Schnappschussdaten für drei verschiedene Störungen in der Reihenfolge ihres Auftretens abspeichern. Mit dieser Funktion ist es somit möglich, die Reihenfolge des Auftretens verschiedener Störungen zu ermitteln. Dies ist eine nützliche Funktion beim erneuten Überprüfen oder Diagnostizieren einer Störung.
+</div> 
+&#13;<div class="ptxt">
+Einzelheiten zu den Schnappschussdaten, die vom ECM ausgelesen werden können, siehe Tabelle unten.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="57%"><col width="100%"/> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:2px;"> 
+
+DTC
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Kraftstoffsystem
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Kalkulierte Last
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+ECT
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Kurzzeit-Gemischkorrektur
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Langzeit-Gemischkorrektur
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAP
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Motordrehzahl
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Fahrzeuggeschwindigkeit
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Zündverstellung
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Ansauglufttemperatur
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAF
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute Drosselklappenstellung 1*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+EVAP-Kanisterspülung
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Zeit n. Motorstart
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Tankfüllstand
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Luftdruck
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Batteriespannung
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Relative Drosselklappenstellung**
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute Drosselklappenstellung 2*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute Gaspedalstellung 1*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute Gaspedalstellung 2*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:2px;"> 
+
+Soll DK Position
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Die mit einem Sternchen (*) gekennzeichneten Schnappschussdaten zeigen das Verhältnis zwischen Stromversorgungsspannung und Ausgangsspannung des betreffenden Sensors.
+<br/> 
+
+Wenn die Stromversorgungsspannung 5,0 V und die Ausgangsspannung 4,0 V ist, werden folgende Schnappschussdaten angezeigt.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Bei Systemen, in denen die Ausgangsspannung proportional zur Eingangsspannung ist, wird 80% (= Prozentsatz der maximalen Eingangs-Referenzspannung) angezeigt.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Bei Systemen, in denen die Ausgangsspannung umgekehrt proportional zur Eingangsspannung ist, wird 20% (= 100% minus Prozentsatz der maximalen Eingangs-Referenzspannung) angezeigt.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Für die relative Drosselklappenstellung mit Sternchen (**) in der obigen Tabelle wird der mit der Formel ((Ausgangsspannung - Ausgangsspannung bei geschlossener Drosselklappe) / Stromversorgungsspannung) berechnete Wert angezeigt.
+<br/> 
+
+Wenn die Stromversorgungsspannung gleich 5,0 V und die Ausgangsspannung bei geschlossener Drosselklappe 1,0 V ist, werden folgende Schnappschussdaten angezeigt.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Bei geschlossener Drosselklappe (Ausgangsspannung = 1,0 V) wird 0% angezeigt.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Bei weit geöffneter Drosselklappe (Ausgangsspannung = 4,0 V) wird 60% angezeigt.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="ptxt">
+Bei Systemen, in denen die Ausgangsspannung umgekehrt proportional zur Eingangsspannung ist, wird jedoch 100% minus oben angegebene Formel angezeigt.
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+&#13;<div class="title">
+Schnappschussdaten (Beispiel)
+</div> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="321px" width="238px"><param name="movie" value="assets/image/I9R90A/I9R90A111029.swf"/><param name="quality" value="high"/><embed src="assets/image/I9R90A/I9R90A111029.swf" quality="high" type="application/x-shockwave-flash" height="321px" width="238px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9R90A/I9R90A111029.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="topic" id="AGEAP70A1101003006"> 
+&#13;<div class="title">
+Priorität von Schnappschussdaten: 
+</div> 
+&#13;<div class="ptxt">
+Das ECM verfügt über 4 Frames bzw. Speicherplätze, in denen die Schnappschussdaten gespeichert werden können.
+</div> 
+&#13;<div class="ptxt">
+Frame 1 ist ein spezieller Speicherplatz, in dem den Schadstoffausstoß betreffende Schnappschussdaten Vorrang vor Daten über (allgemeine) Störungen haben. Wird eine Störung erfasst, die sich auf die Emissionen auswirkt, während Frame 1 bereits Daten einer allgemeinen Störung (Priorität "2" in der nachfolgenden Tabelle) enthält, werden diese Daten durch die Schnappschussdaten der neu erfassten Störung (Priorität "1" in der nachfolgenden Tabelle) überschrieben.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="11%"/><col width="89%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Priorität
+ 
+</th> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Schnappschussdaten in Frame 1
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+1
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Schnappschussdaten bei Erfassung von folgenden Störungen: "Fehlzündung erfasst" (P0300-P0304), "Gemisch zu mager" (P0171) und "Gemisch zu fett" (P0172)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+2
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Daten bei anderen Störungen als oben.
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="ptxt">
+Die Frames 2 bis 4 sind allgemeinen Störungen zugeordnet. Diese können die Schnappschussdaten für 3 verschiedene, allgemeine Störungen in der Reihenfolge ihres Auftretens abspeichern (d.h. Frame 2 speichert die Daten der ersten und Frame 4 die Daten der letzten erfassten Störung). Im Gegensatz zu den Daten in Frame 1 werden die Inhalte in diesen 3 Frames nicht aktualisiert, wodurch evtl. nachfolgende Störungen nicht mehr im Speicher registriert werden.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="148px" width="600px"><param name="movie" value="assets/image/I7Y50A/I7Y50A110039G.swf"/><param name="quality" value="high"/><embed src="assets/image/I7Y50A/I7Y50A110039G.swf" quality="high" type="application/x-shockwave-flash" height="148px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7Y50A/I7Y50A110039G.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="ptxt">
+—: Keine Schnappschussdaten
+</div> 
+</div> 
+&#13;<div class="topic" id="AGEAP70A1101003007"> 
+&#13;<div class="title">
+Löschen von Schnappschussdaten: 
+</div> 
+&#13;<div class="ptxt">
+Beim Löschen eines DTC werden die mit diesem DTC verknüpften Schnappschussdaten simultan gelöscht.
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70A1101003008"> 
+&#13;<div class="title">
+Systemfunktionsprüfung
+</div> 
+&#13;<div class="ptxt">
+Die Systemfunktionsprüfung soll sicherstellen, dass alle Systeme, die sich auf den Schadstoffausstoß auswirken, die Voraussetzungen erfüllen, damit das ECM eine Störung bei Auftritt erfassen und den entsprechenden DTC registrieren kann.
+</div> 
+&#13;<div class="ptxt">
+Diese Prüfung erfolgt durch Überwachung von spezifischen Posten (Komponenten) per Diagnosegerät (SUZUKI-Diagnosegerät oder CAN-kompatibles Standard-OBD-Diagnosegerät). Sobald die Prüfung ergibt, dass das getestete System die Voraussetzungen erfüllt, löst das ECM eine Selbstdiagnose des Systems aus und ändert dessen Prüfungsstatus von "Unvollständig" zu "Vollständig", was durch Anzeige von "Vollständig" auf dem Diagnosegerät bestätigt wird.
+</div> 
+&#13;<div class="ptxt">
+Wenn der Zustand "Vollständig" angezeigt wird, wird er bis zur Durchführung von "DTC Löschen" mit dem Diagnosegerät beibehalten.
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Der Zustand der Systemfunktionsprüfung kann von "Vollständig" auf "Unvollständig" wechseln, wenn folgende Vorgänge durchgeführt werden.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Abklemmen des Massekabels (–) von der Batterie
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Lösen der ECM-Steckverbinder
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Lösen des ECM-Massekabels
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Die in der Tabelle unten aufgeführten Posten (Komponenten) werden bei der Systemfunktionsprüfung kontrolliert, um die Fähigkeit zur Erfassung der neben dem jeweiligen Posten aufgelisteten DTCs sicherzustellen.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+"Vollständig" oder "Unvollständig" als Ergebnis bei der Systemfunktionsprüfung ist NICHT mit der Bedeutung von "Normal" bzw. "Abnormal" bei der Selbstdiagnose gleichzusetzen.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AGEAP70A1101003009"> 
+&#13;<div class="title">
+Tabelle der von der Systemfunktionsprüfung überwachten Elemente
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="35%"/><col width="22%"/><col width="21%"/><col width="22%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Überwachtes Element
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="3" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+DTC zum überwachten Element
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Katalysator
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0420
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Lambdasonde
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0133
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P2270
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+P2271
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Lambdasondenheizung
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+P0135
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div>

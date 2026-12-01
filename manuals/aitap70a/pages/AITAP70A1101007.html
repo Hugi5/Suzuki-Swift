@@ -1,0 +1,18 @@
+&#13;<div class="servinfo" id="AITAP70A1101007">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descrizione della calibrazione del sistema di controllo farfalla motorizzata
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AITAP70A1101007','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+L'ECM calcola l'apertura ottimale della valvola a farfalla del sistema di controllo della farfalla motorizzata partendo dalla posizione di farfalla completamente chiusa. Il dato relativo alla posizione di chiusura completa è memorizzato nella ECM. Tuttavia, la posizione di chiusura completa della valvola a farfalla del sistema di controllo della farfalla motorizzata (tensione del segnale proveniente dal sensore di posizione farfalla a farfalla completamente chiusa) può subire piccole variazioni in funzione delle singole differenze intrinseche nelle valvole a farfalla e nei sensori di posizione farfalla. Poiché occorre tenere presenti queste piccole variazioni individuali per comandare correttamente la valvola a farfalla, è necessario che registrare la posizione di valvola completamente chiusa nella ECM. Quando questi dati vengono registrati nella ECM, vengono memorizzati all'interno della RAM e sono successivamente utilizzati come riferimento nella gestione della valvola medesima. Questo dato viene perso ogni volta che si effettua una delle operazioni descritte in "Norme di sicurezza riguardanti la calibrazione del sistema di controllo farfalla motorizzata" in 
+<a href="javascript: xref('AITAP70A1000001')">Norme di sicurezza riguardanti il motore</a>
+.
+</div> 
+&#13;<div class="ptxt">
+Inoltre, a seguito della sostituzione della farfalla motorizzata e/o del gruppo sensore APP, è necessario cancellare le informazioni sulla posizione di chiusura completa della valvola a farfalla nell'ECM e registrare quelle nuove, altrimenti l'ECM non sarà in grado di riconoscere correttamente tale posizione.
+</div> 
+&#13;<div class="ptxt">
+Per la procedura di registrazione di suddette informazioni, fare riferimento a 
+<a href="javascript: xref('AITAP70A1306005')">Calibrazione del sistema di controllo farfalla motorizzata</a>
+. (Dopo aver cancellato le informazioni relative alla posizione di chiusura completa dalla ECM, soltanto la prima volta dopo che l'accensione viene messa in posizione ON, la valvola a farfalla si apre e si chiude per circa 60 secondi al fine di memorizzare la posizione di chiusura completa. Se il motore viene avviato mentre è in corso questo processo di memorizzazione, potrebbero verificarsi sintomi quali l'"avviamento prolungato" o l'"incremento lento del regime di giri subito dopo l'avviamento". Ad ogni modo, portare l'accensione su "OFF" e, riavviando poi il motore, la posizione verrà registrata correttamente nella ECM.)
+</div> 
+</div>

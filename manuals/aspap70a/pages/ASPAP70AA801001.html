@@ -1,0 +1,39 @@
+&#13;<div class="servinfo" id="ASPAP70AA801001">&#13;<div class="scnbr">10H</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descripción del sistema de comunicación 
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASPAP70AA801001','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="ASPAP70AA801001001"> 
+&#13;<div class="title">
+Descripción del sistema 
+</div> 
+&#13;<div class="ptxt">
+La comunicación con los módulos de control y dispositivos se establece a través de la recepción y del envío de señales digitales ON/OFF junto a diversos conjuntos de datos que se gestionan de forma paralela. El envío/recepción de estos datos recibe el nombre de interfaz de comunicación en serie. 
+</div> 
+&#13;<div class="ptxt">
+Para el sistema de comunicación del vehículo se han adoptado interfaces de comunicación en serie tales como los protocolos UART, CAN y LIN (estándares de comunicación). 
+</div> 
+&#13;<div class="ptxt">
+El protocolo UART se utiliza para establecer comunicación entre el módulo de control de arranque sin llave y la unidad de bloqueo de la dirección. 
+</div> 
+&#13;<div class="ptxt">
+LIN se utiliza para las comunicaciones del juego de instrumentos con el módulo de control del sistema del sensor de estacionamiento, y para las comunicaciones del módulo de control HVAC con el panel del A/C. 
+</div> 
+&#13;<div class="ptxt">
+Además, el módulo de control de arranque sin llave (modelos con sistema de arranque por pulsación sin llave), el BCM, el ECM, el juego de instrumentos, el módulo de control de P/S, el módulo de control HVAC (modelos con A/C automático), el módulo de control del ESP<sup class="sup">®</sup>, el SDM y el sensor del ángulo de dirección envían y reciben datos a través de un par trenzado de dos líneas de comunicación (CAN alta y CAN baja) conectado con la comunicación CAN. Los datos obtenidos por un módulo de control se pueden compartir con otro módulo de control comunicado mediante CAN. 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASPAP70AA801001002"> 
+&#13;<div class="title">
+Señales de comunicación CAN 
+</div> 
+&#13;<div class="ptxt">
+El sistema de comunicación CAN es un sistema de comunicación en serie que permite enviar varios datos (valores de sensores, datos de control y señales de control) en forma de señales digitales ON/OFF por medio de las líneas de comunicación. Este sistema emplea dos líneas (CAN alta y CAN baja) como circuito de comunicación con el fin de mantener una alta fiabilidad incluso cuando se emplea para comunicaciones en serie de alta velocidad. 
+</div> 
+&#13;<div class="ptxt">
+La comunicación en serie se establece tal y como se muestra a continuación, utilizando 2,5 V como nivel de referencia para ambas señales de CAN alta (1) y baja (2). El intervalo de la señal de CAN alta va de 2,5 V a 3,5 V aproximadamente, y la de CAN baja va de 2,5 V a 1,5 V aproximadamente. Si el valor de ambas CAN es de 2,5 V, se determina que la señal corresponde a OFF. Si el valor de la señal de CAN alta es de 3,5 V y el de CAN baja de 1,5 V (es decir, si la diferencia entre la tensión de CAN alta y CAN baja es superior a aproximadamente 2 V), se determina que la señal corresponde a ON. Por este motivo, una característica de la señal de comunicación CAN consiste en que la forma de onda de dicha señal es simétrica entre las señales de CAN alta y CAN baja con respecto al valor 2,5 V. La comunicación CAN falla cuando dicha simetría desaparece. 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="190px" width="541px"><param name="movie" value="assets/image/I7V10A/I7V10AA81002S.swf"/><param name="quality" value="high"/><embed src="assets/image/I7V10A/I7V10AA81002S.swf" quality="high" type="application/x-shockwave-flash" height="190px" width="541px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7V10A/I7V10AA81002S.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+</div> 
+</div>

@@ -1,0 +1,122 @@
+&#13;<div class="servinfo" id="AGEAP70AA314006">&#13;<div class="scnbr">10C</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+DTC P1610
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AGEAP70AA314006','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AGEAP70AA314006001"> 
+&#13;<div class="title">
+Bedingung für DTC-Erfassung und Störungsbereich
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="46%"/><col width="54%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Bedingung für DTC-Erfassung
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Störungsbereich
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+ 
+<span class="bold">
+P1610: Wegfahrsperren-ID nicht registriert 
+</span> 
+<br/> 
+
+ID-Code der Wegfahrsperre ist nicht registriert.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Der ECM-ID-Code ist nicht im BCM registriert.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Schaltkreis/Steckverbinder der CAN-Kommunikation
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Mit CAN-Kommunikationslinie verbundenes Steuermodul
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70AA314006002"> 
+&#13;<div class="title">
+DTC-Fehlersuche
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="AGEAP70AA314006003">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="AGEAP70AA314006005">1</td>&#13;<td class="testaction">&#13;<div class="title">
+DTC-Überprüfung
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+DTC im BCM abrufen. 
+<a class="titleoff" href="javascript: xref('AGEAP70AA204003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Wird DTC B1173, B1175 oder B1176 erfasst?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Weiter mit betreffender DTC-Fehlersuche.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Weiter mit Schritt 2.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AGEAP70AA314006004">2</td>&#13;<td class="testaction">&#13;<div class="title">
+ECM-Registrierung
+</div>&#13;<div class="test1"><span class="test1num">1)</span> 
+<a href="javascript: xref('AGEAP70AA316003')">ECM-Registrierung:Modell mit Zündschalter</a>
+ durchführen.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Die DTCs erneut abrufen. 
+<a class="titleoff" href="javascript: xref('AGEAP70AA314003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Wird DTC P1610 noch immer erfasst?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Weiter mit Schritt 3.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Ende. (ECM war nicht registriert)
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AGEAP70AA314006006">3</td>&#13;<td class="testaction">&#13;<div class="title">
+DTC-Überprüfung
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+DTC bezüglich CAN-Kommunikation überprüfen.
+</div>&#13;<div class="question">
+Werden CAN-DTC(s) erfasst?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Weiter mit betreffender DTC-Fehlersuche.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+ECM austauschen und DTC erneut abrufen. 
+<a class="titleoff" href="javascript: xref('AGEAP70A1306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr></table> 
+</div> 
+</div>

@@ -1,0 +1,236 @@
+&#13;<div class="servinfo" id="AGEAP70A7211003">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Funktionsbeschreibung der Klimaanlage bei ECM
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AGEAP70A7211003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Erhält das ECM von der HVAC-Steuereinheit das Signal A/C-Schalter ON, steuert es das A/C-Kompressorrelais und das Kühlerlüfter-/Kondensatorlüfterrelais wie in der Tabelle unten angegeben.
+</div> 
+&#13;<div class="ptxt">
+Das Signal A/C-Schalter ON wird von der HVAC-Steuereinheit an das BCM gesendet. Anschließend wird es über CAN als A/C-Anforderungssignal an das ECM übertragen. Zum CAN-Kommunikationssystem siehe 
+<a href="javascript: xref('AGEAP70AA801001')">Beschreibung des Kommunikationssystems</a>
+.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="14%"/><col width="14%"/><col width="14%"/><col width="57%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Steuerposten
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Eingangssensor (bzw. -signal)
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Beschreibung
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" rowspan="7" class="t_cell" style="border-left-width:2px;"> 
+
+Steuerung des A/C-Kompressorrelais
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Steuerung der Verdampfertemperatur
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Verdampfer-Temperatursensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Das ECM regelt den A/C-Kompressor, indem es das A/C-Kompressorrelais entsprechend dem Anforderungssignal des BCM auf ON bzw. OFF schaltet. Das BCM sendet das Signal ausgehend vom Signal des Verdampfer-Temperatursensors, um ein Einfrieren des Verdampfers zu vermeiden.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Steuerung bei niedriger Motordrehzahl
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell"> 
+
+Kurbelwinkelsensor (Motordrehzahl)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Um ein Absterben des Motors bei niedriger Motordrehzahl zu verhindern, stoppt das ECM den A/C-Kompressor, indem es das A/C-Kompressorrelais entsprechend dem Signal vom Kurbelwinkelsensor (Motordrehzahl) auf OFF schaltet.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Steuerung bei hoher Motordrehzahl
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Um ein Überdrehen des A/C-Kompressors bei hoher Motordrehzahl zu verhindern, stoppt das ECM den A/C-Kompressor, indem es das A/C-Kompressorrelais entsprechend dem Signal vom Kurbelwinkelsensor (Motordrehzahl) auf OFF schaltet.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Steuerung beim Anlassen des Motors
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Um eine stabile Motorleerlaufdrehzahl sofort nach Anlassen des Motors zu gewährleisten, stoppt das ECM den A/C-Kompressor vorübergehend, indem es das A/C-Kompressorrelais entsprechend den Signalen vom Kurbelwinkelsensor (Motordrehzahl) und anderen Sensoren auf OFF schaltet.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Steuerung bei abnormalem Kältemitteldruck
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Drucksensor für A/C-Kältemittel
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Um das System bei abnormalem Kältemitteldruck zu schützen, stoppt das ECM den A/C-Kompressor, indem es das A/C-Kompressorrelais entsprechend dem Signal vom Drucksensor für A/C-Kältemittel auf OFF schaltet.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Bei einer Fehlfunktion des Drucksensors für A/C-Kältemittel stoppt das ECM den A/C-Kompressor, indem es das A/C-Kompressorrelais auf OFF schaltet.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Steuerung während der Beschleunigung
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Gaspedal-Positionssensor und Raddrehzahlsensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Um eine Beschleunigung bei voll durchgetretenem Gaspedal unabhängig von der Fahrzeuggeschwindigkeit zu gewährleisten, stoppt das ECM den A/C-Kompressor vorübergehend, indem es das A/C-Kompressorrelais entsprechend dem Signal vom Gaspedal-Positionssensor auf OFF schaltet.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Um eine Beschleunigung zu gewährleisten, wenn das Gaspedal bei geringer Fahrzeuggeschwindigkeit weiter als vorgegeben heruntergedrückt wird, stoppt das ECM den A/C-Kompressor vorübergehend, indem es das A/C-Kompressorrelais entsprechend dem Signal vom Drosselklappenstellungssensor auf OFF schaltet.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Steuerung bei hoher Motorkühlmitteltemperatur
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+ECT-Sensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Um ein Überhitzen zu verhindern, wenn die Motorkühlmitteltemperatur die Vorgaben überschreitet, stoppt das ECM den A/C-Kompressor, indem es das A/C-Kompressorrelais entsprechend dem Signal vom ECT-Sensor auf OFF schaltet.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Bei einer Fehlfunktion des ECT-Sensors stoppt das ECM den A/C-Kompressor, indem es das A/C-Kompressorrelais auf OFF schaltet.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Steuerung des Kühlerlüfter-/Kondensatorlüfterrelais
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;"> 
+
+Drucksensor für A/C-Kältemittel und Raddrehzahlsensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Das ECM steuert den Kühlerlüfter unter den folgenden Bedingungen im Schnell- oder Langsam-Modus an, indem es – wenn das A/C-Kompressorrelais auf ON steht – die Kühlerlüfterrelais Nr. 1, 2 und 3 entsprechend den Signalen vom Drucksensor für A/C-Kältemittel und vom Raddrehzahlsensor auf ON bzw. OFF schaltet.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Langsam-Modus (Kühlerlüfterrelais Nr. 1 auf ON)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Fahrgeschwindigkeit liegt unterhalb des Sollbereichs
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Sowohl Fahrgeschwindigkeit als auch Kältemitteldruck liegen oberhalb des Sollbereichs
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Eine Fehlfunktion des Raddrehzahlsensors ist nicht festzustellen
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Schnell-Modus (Kühlerlüfterrelais Nr. 1, Nr. 2 und Nr. 3 auf ON)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Kältemitteldruck liegt oberhalb des Sollbereichs
+<br/> 
+ 
+</div> 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div>

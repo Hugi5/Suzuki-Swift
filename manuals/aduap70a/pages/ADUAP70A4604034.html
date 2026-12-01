@@ -1,0 +1,141 @@
+&#13;<div class="servinfo" id="ADUAP70A4604034">&#13;<div class="scnbr">4F</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+DTC C1090 / C1091 / C1094
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ADUAP70A4604034','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="ADUAP70A4604034001"> 
+&#13;<div class="title">
+DTC-waarnemingsvoorwaarde en plaats van de storing
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="67%"/><col width="33%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+DTC-waarnemingsvoorwaarde
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Plaats van de storing
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+ 
+<span class="bold">
+C1090: De ECM neemt een storing in de rolteller van het ESP<sup class="sup">®</sup>-regelapparaat waar
+</span> 
+<br/> 
+
+Het ESP<sup class="sup">®</sup>-regelapparaat stuurt ongeldige CAN-gegevens naar de ECM.
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+CAN-communicatiecircuit
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ESP<sup class="sup">®</sup>-regelapparaat
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+ 
+<span class="bold">
+C1091: Ongeldige CAN-gegevens van de ECM 
+</span> 
+<br/> 
+
+Er wordt een DTC die verband houdt met de ECM waargenomen.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+ 
+<span class="bold">
+C1094: Verwerpingsstatus van het koppelverzoek
+</span> 
+<br/> 
+
+Het ESP<sup class="sup">®</sup>-regelapparaat ontvangt ongeldige CAN-gegevens van de ECM (over de motorkoppelregeling).
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ADUAP70A4604034002"> 
+&#13;<div class="title">
+DTC-storingzoeken
+</div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ADUAP70A4604034003">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ADUAP70A4604034004">1</td>&#13;<td class="testaction">&#13;<div class="question">
+Werd "Controle van ESP<sup class="sup">®</sup>-systeem" uitgevoerd?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Ga naar stap 2.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Ga naar 
+<a href="javascript: xref('ADUAP70A4604001')">Controle van ESP®-systeem</a>
+.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ADUAP70A4604034005">2</td>&#13;<td class="testaction">&#13;<div class="title">
+DTC-controle
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Voer 
+<a href="javascript: xref('ADUAP70A4604005')">DTC-controle</a>
+ uit.
+</div>&#13;<div class="question">
+Worden er behalve C1090, C1091 of C1094 nog andere DTC's weergegeven?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Ga naar DTC-storingzoeken van de betrokken DTC.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Ga naar stap 3.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ADUAP70A4604034006">3</td>&#13;<td class="testaction">&#13;<div class="title">
+DTC-controle van de ECM
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Controleer de DTC's van de ECM. 
+<a class="titleoff" href="javascript: xref('ADUAP70A1104003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Worden DTC U0073 of U0121 waargenomen?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Ga naar 
+<a href="javascript: xref('ADUAP70AA804004')">Storingzoeken bij "Communicatiebus uit"</a>
+ of 
+<a href="javascript: xref('ADUAP70AA804003')">Storingzoeken naar verbroken communicatie</a>
+.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vervang het samenstel van de hydraulische regeleenheid / het regelapparaat van het ESP<sup class="sup">®</sup> en controleer de DTC opnieuw. 
+<a class="titleoff" href="javascript: xref('ADUAP70A4606005')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr></table> 
+</div> 
+</div>

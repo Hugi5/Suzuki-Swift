@@ -1,0 +1,236 @@
+&#13;<div class="servinfo" id="AFRAP70A7211003">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Description du fonctionnement A/C au niveau de l'ECM 
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AFRAP70A7211003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+A réception du signal ON de contacteur A/C en provenance de l'unité de commande HVAC, l'ECM commande le relais de compresseur A/C et le relais de ventilateur de refroidissement de radiateur (condenseur) tel que décrit dans le tableau ci-dessous. 
+</div> 
+&#13;<div class="ptxt">
+Le signal ON de contacteur A/C est envoyé de l'unité de commande HVAC au BCM. Il est ensuite transmis à l'ECM en tant que signal de demande d'A/C via le CAN. Pour le système de communication CAN, se reporter au point 
+<a href="javascript: xref('AFRAP70AA801001')">Description du système de communication</a>
+. 
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="14%"/><col width="14%"/><col width="14%"/><col width="57%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Elément de commande 
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Capteur d'entrée (ou signal) 
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Description 
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" rowspan="7" class="t_cell" style="border-left-width:2px;"> 
+
+Commande de relais de compresseur A/C 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Commande de température d'évaporateur 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Capteur de température d'évaporateur 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+L'ECM commande le compresseur A/C en activant/désactivant le relais de compresseur A/C en fonction du signal de demande en provenance du BCM. Le BCM envoie le signal en fonction du signal transmis par le capteur de température d’évaporateur pour empêcher l'évaporateur de geler. 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Commande lorsque le régime moteur est bas 
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell"> 
+
+Capteur CKP (régime moteur) 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+L'ECM arrête le compresseur A/C en désactivant le relais de compresseur A/C sur la base du signal transmis par le capteur CKP (régime moteur) afin d'éviter que le moteur ne cale lorsqu'il tourne à bas régime. 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Commande lorsque le régime moteur est élevé 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+L'ECM arrête le compresseur A/C en désactivant le relais de compresseur A/C sur la base du signal transmis par le capteur CKP (régime moteur) afin d'éviter que le compresseur A/C ne connaisse un surrégime lorsque le moteur tourna à haut régime. 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Commande au démarrage du moteur 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+L'ECM arrête provisoirement le compresseur A/C en désactivant le relais de compresseur A/C sur la base des signaux transmis par le capteur CKP (régime moteur) et les autres capteurs afin de garantir un régime de ralenti stable au moteur lorsqu'il démarre. 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Commande lorsque la pression de réfrigérant est anormale 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Capteur de pression de réfrigérant A/C 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+L'ECM arrête le compresseur A/C en désactivant le relais de compresseur A/C sur la base du signal transmis par le capteur de pression de réfrigérant A/C afin de protéger le système lorsque la pression de réfrigérant est anormale. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+L'ECM arrête le compresseur A/C en désactivant le relais de compresseur A/C lorsque le capteur de pression de réfrigérant A/C présente des dysfonctionnements. 
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Commande pendant l'accélération 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Capteur de position de pédale d'accélérateur et capteur de vitesse de roue 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+L'ECM arrête provisoirement le compresseur A/C en désactivant le relais de compresseur A/C sur la base du signal en provenance du capteur de position de pédale d'accélérateur afin de garantir l'accélération lorsque la pédale d'accélérateur est complètement enfoncée, et ce indépendamment de la vitesse du véhicule. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+L'ECM arrête provisoirement le compresseur A/C en désactivant le relais de compresseur A/C sur la base du signal en provenance du capteur de position de papillon afin de garantir l'accélération lorsque l'enfoncement de la pédale d'accélérateur est supérieure aux spécifications et que la vitesse du véhicule est faible. 
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Commande lorsque la température de liquide de refroidissement du moteur est élevée 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Capteur ECT 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+L'ECM arrête le compresseur A/C en désactivant le relais de compresseur A/C sur la base du signal transmis par le capteur ECT afin d'éviter une surchauffe lorsque la température de liquide de refroidissement du moteur est supérieure au niveau prescrit. 
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+L'ECM arrête le compresseur A/C en désactivant le relais de compresseur A/C lorsque le capteur ECT présente un dysfonctionnement. 
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Commande de relais de ventilateur de refroidissement de radiateur (condenseur) 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;"> 
+
+Capteur de pression de réfrigérant A/C et capteur de vitesse de roue 
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+L'ECM entraîne le ventilateur de refroidissement de radiateur en mode vitesse rapide ou lente, selon les conditions suivantes, en activant/désactivant les relais de ventilateur de refroidissement de radiateur n° 1, n° 2 et n° 3 en fonction des signaux en provenance du capteur de pression de réfrigérant A/C et du capteur de vitesse de roue, lorsque le relais de compresseur A/C est activé. 
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Mode de vitesse lente (relais de ventilateur de refroidissement de radiateur n° 1 activé) 
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+La vitesse du véhicule est inférieure à la plage spécifiée. 
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+La vitesse du véhicule est supérieure à la plage spécifiée, et la pression de réfrigérant est supérieure à la plage spécifiée. 
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Détection d'un dysfonctionnement au niveau du capteur de vitesse de roue 
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Mode de vitesse rapide (relais de ventilateur de refroidissement de radiateur n° 1, n° 2 et n° 3 activés) 
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+La pression de réfrigérant est supérieure à la plage spécifiée 
+<br/> 
+ 
+</div> 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div>

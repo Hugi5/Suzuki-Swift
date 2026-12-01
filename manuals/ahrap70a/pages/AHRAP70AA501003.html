@@ -1,0 +1,343 @@
+&#13;<div class="servinfo" id="AHRAP70AA501003">&#13;<div class="scnbr">10E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Opis funkcije brave vrata sustava pokretanja bez ključa
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHRAP70AA501003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Funkcija zaključavanja vrata sastoji se od 3 tipa metoda zaključavanja / otključavanja: pomoću prekidača zahtjeva vrata, pomoću sustava ulaska bez ključa i pomoću rada cilindra brave.
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70AA501003001"> 
+&#13;<div class="title">
+Zaključavanje / otključavanje pomoću prekidača zahtjeva vrata
+</div> 
+&#13;<div class="ptxt">
+Sva vrata se zaključavaju i otključavaju bilo kojim prekidačem zahtjeva vrata ugrađenim na vanjske ručke vrata na prednjim vratima (vozača i suvozača) i vratima prtljažnika kako slijedi.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Pritiskom gumba prekidača zahtjeva šalje se signal zahtjeva za zaključavanje ili otključavanje na upravljački modul sustava pokretanja bez ključa.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Upravljački modul sustava pokretanja bez ključa (1) aktivira srednju unutrašnju antenu (2), stražnju unutarnju antenu (3), stražnju vanjsku antenu (4) kako bi poslao signal zahtjeva u kabinu vozila i prostor prtljažnika.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Kada upravljački modul sustava pokretanja bez ključa utvrdi da daljinski upravljač (5) nije u kabini vozila i prostoru prtljažnika, on aktivira vanjsku antenu na vratima čiji je prekidač zahtjeva pritisnut i šalje signal zahtjeva daljinskom upravljaču.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Daljinski upravljač koji primi signal zahtjeva šalje ID kod upravljačkom modulu sustava pokretanja bez ključa preko vanjske antene koja ima funkciju prijamnika ulaska bez ključa (6).
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Upravljački modul sustava pokretanja bez ključa uspoređuje ID kod kojega je poslao daljinski upravljač s ID kodom registriranim u upravljački modul sustava pokretanja bez ključa. Ako se ID kodovi podudaraju, upravljački modul sustava pokretanja bez ključa šalje signal zahtjeva zaključavanja / otključavanja vrata (ovisno o stanju prekidača brave vrata) BCM-u (7) putem CAN komunikacije.
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+BCM aktivira aktuator brave vrata.
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="372px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60AA50001.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50001.swf" quality="high" type="application/x-shockwave-flash" height="372px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50001.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="4%"/><col width="34%"/><col width="4%"/><col width="26%"/><col width="4%"/><col width="26%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Tok signala "1" do "6" povezan je s koracima 1) do 6)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+10.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Vanjska antena na strani suvozača
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Prekidač zahtjeva vrata prtljažnika
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+8.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Prekidač zahtjeva vozačevih vrata
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-left-width:0px;"> 
+
+Vanjska antena na strani vozača
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+9.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Prekidač zahtjeva suvozačevih vrata
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Aktivator brave svakih vrata
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AHRAP70AA501003002"> 
+&#13;<div class="title">
+Područje rada
+</div> 
+&#13;<div class="ptxt">
+Udaljenost između daljinskog upravljača i svake antene vrata treba biti približno unutar 80 cm (31,5 in, 2,6 ft) (1), kako bi se osigurao rad funkcije brave vrata. Također, zaključavanje i otključavanje je moguće kada je daljinski upravljač unutar područja rada gdje je prekidač zahtjeva vrata pritisnut. (Na primjer: Kada se pritisne prekidač zahtjeva vozačevih vrata, daljinski upravljač treba biti unutar područja rada vanjske antene vozača.)
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Otključavanje ili zaključavanje vrata možda neće raditi u bilo kojem od sljedećih stanja.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ako je daljinski upravljač postavljen preblizu vozila, blizu tla ili previsoko.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ako su isti tipovi vozila opremljeni sustavom pokretanja bez ključa smješteni jedno pored drugog, a istovremeno se upravlja s oba sustava pokretanja bez ključa.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ako se registrirani i neregistrirani daljinski upravljači istovremeno nose.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="246px" width="374px"><param name="movie" value="assets/image/I9P60A/I9P60AA50002.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50002.swf" quality="high" type="application/x-shockwave-flash" height="246px" width="374px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50002.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="29%"/><col width="5%"/><col width="29%"/><col width="5%"/><col width="29%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Vanjska antena na strani suvozača
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Vanjska antena na strani vozača
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Vanjska antena na stražnjem kraju
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="topic" id="AHRAP70AA501003003"> 
+&#13;<div class="title">
+Sigurnosna funkcija
+</div> 
+&#13;<div class="ptxt">
+Vrata se ne mogu zaključati prekidačem zahtjeva vrata u bilo kojem od sljedećih uvjeta.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Način paljenja je "ACC" ili "UKLJ.".
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Jedna su vrata otvorena.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Upravljački modul sustava pokretanja bez ključa utvrđuje da se daljinski upravljač nalazi u prostoru kabine vozila.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="topic" id="AHRAP70AA501003004"> 
+&#13;<div class="title">
+Funkcija sprječavanja zaključavanja vozila iznutra na daljinskom upravljaču.
+</div> 
+&#13;<div class="ptxt">
+Ova funkcija sprječava vozača da zaključa vrata i napusti vozilo, a daljinski upravljač ostavi u kabini vozila.
+</div> 
+&#13;<div class="ptxt">
+Kada srednja unutrašnja antena (1) ili stražnja unutrašnja antena (2) detektiraju daljinski upravljač (npr. daljinski upravljač je u kabini vozila)  pod sljedećim uvjetom, upravljački modul sustava pokretanja bez ključa šalje signal za otključavanje vrata BCM-u putem CAN komunikacije.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Vrata se zaključavaju cilindrom brave (ključ za nuždu) ili gumbom zaključavanja vrata kada su jedna vrata otvorena.
+<br/> 
+ 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Funkcija sprječavanja zaključavanja vozila iznutra na daljinskom upravljaču možda neće raditi kada je daljinski upravljač na ploči s instrumentima, u jednom od pretinaca, oko područja za noge na strani vozača ili suvozača ili u pretincu u vratima, itd.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Kada je funkcija sustava pokretanja bez ključa isključena, funkcija sprječavanja zaključavanja vozila iznutra na daljinskom upravljaču ne radi.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="202px" width="320px"><param name="movie" value="assets/image/I9P60A/I9P60AA50003.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50003.swf" quality="high" type="application/x-shockwave-flash" height="202px" width="320px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50003.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="5%"/><col width="46%"/><col width="5%"/><col width="43%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Područje detekcije srednje unutrašnje antene
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Područje detekcije stražnje unutrašnje antene
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70AA501003005"> 
+&#13;<div class="title">
+Zaključavanje / otključavanje sa sustavom ulaska bez ključa
+</div> 
+&#13;<div class="ptxt">
+Kada se ispune svi sljedeći uvjeti i upravljački modul sustava pokretanja bez ključa primi signal zaključavanja ili otključavanja od daljinskog upravljača preko prijamnika ulaska bez ključa, upravljački modul sustava ulaska bez ključa šalje signal zahtjeva za zaključavanje / otključavanje vrata (ovisno o stanju prekidača brave vrata) BCM-u putem CAN komunikacije. Kada BCM zaprimi signal, aktivira aktuator svake brave vrata.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Način paljenja je isključen.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Sva vrata su zatvorena. (Pri zaključavanju vrata)
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70AA501003006"> 
+&#13;<div class="title">
+Zaključavanje / otključavanje s cilindrom brave
+</div> 
+&#13;<div class="ptxt">
+Kada upravljački modul sustava pokretanja bez ključa primi signal zaključavanja ili otključavanja s prekidača cilindra brave putem rada cilindra brave, upravljački modul sustava ulaska bez ključa šalje signal zahtjeva za zaključavanje / otključavanje vrata (ovisno o stanju prekidača brave vrata) BCM-u putem CAN komunikacije. Kada BCM zaprimi signal, aktivira aktuator svake brave vrata.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70AA501003007"> 
+&#13;<div class="title">
+Funkcija vremenskog zaključavanja
+</div> 
+&#13;<div class="ptxt">
+Ova funkcija automatski ponovo zaključava vrata ako su vrata otključana prekidačem zahtjeva vrata ili sustavom ulaska bez ključa i nijedna vrata nisu otvarana približno 30 sekundi.
+</div> 
+</div> 
+</div>

@@ -1,0 +1,125 @@
+&#13;<div class="servinfo" id="AHUAP70A1101009">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Generátorvezérlő rendszer leírása
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHUAP70A1101009','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+A generátorvezérlő rendszer részei a generátor (1), az elektromosterhelés-érzékelő (6) és az ECM (4).
+</div> 
+&#13;<div class="ptxt">
+Az ECM szabályozza a generált feszültséget (az IC szabályozó (2) feszültségének beállításával), ezért az megfelel a motor és az elektromos terhelés aktuális állapotának. Hogy az alapjárati fordulatszám ne essen, és ezáltal az elektromos terhelés és végső soron a motor terhelése ne nőjön meg hirtelen, az ECM úgy végzi a vezérlést, hogy a generátor kimenő teljesítménye fokozatosan növekedjen. Amennyiben az elektromosság generálására vonatkozó igény vezetés közben ideiglenesen megnő, az ECM korlátozza a generátor működését, és ezzel a motor terhelését, hogy a motor teljesítménye szükség esetén mindig rendelkezésre álljon (pl. gyorsításhoz).
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70A1101009001"> 
+&#13;<div class="title">
+Működés
+</div> 
+&#13;<div class="ptxt">
+Az ECM optimálisan szabályozza a generátor kimenő feszültségét. Ehhez a következő információk alapján módosítja a „C” érintkezőre (generátor-vezérlő érintkező) adott jel kitöltési tényezőjét.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+A motor állapota (ECT, jármű sebessége, motor fordulatszáma, TP stb.) (8)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Akkumulátorfeszültség (ECM tápfeszültsége) (9)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Az elektromos terhelés állapota (szellőztetőmotor, hátsó ablak páramentesítő, fényszórók, hűtőventilátor, A/C stb.) (10)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Az „FR” érintkező kimenet (gerjesztőtekercs (3) vezérlésének kitöltési tényezője), ami a gerjesztőtekercs működési arányát jelzi.
+<br/> 
+ 
+</div> 
+&#13;<div class="ptxt">
+A generátor „C” érintkezőjére érkező kitöltési tényező jel beállítja az IC szabályozó szabályozási feszültségét, ami pedig a gerjesztőtekercs kitöltési tényezőjét, és ezzel a generátor kimentő feszültségét („B” érintkező kimenet) vezérli.
+</div> 
+&#13;<div class="ptxt">
+(A generátor kimenő feszültségével kapcsolatos további információkat lásd: 1J fejezet, Töltőrendszer c. része.)
+</div> 
+&#13;<div class="ptxt">
+A generátor gerjesztési állapotát ezen kívül az elektromos terhelésérzékelő (6) tartja optimális értékek. Az érzékelő lineárisan érzékeli az elektromos terhelést (az aktuális fogyasztást) olyankor is, mikor az elektromos terhelés hirtelen változik, és ezáltal a motor terhelése csökken.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="289px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60A111040.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60A111040.swf" quality="high" type="application/x-shockwave-flash" height="289px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60A111040.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="6%"/><col width="54%"/><col width="6%"/><col width="15%"/><col width="6%"/><col width="13%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+5.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Gyújtáskapcsoló (gyújtáskapcsolóval szerelt modell) vagy IG1 relé (nyomógombos indítórendszerrel szerelt modell)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+BCM
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+CAN vezérlő
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+7.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Akkumulátor
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Műszeregység
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div>

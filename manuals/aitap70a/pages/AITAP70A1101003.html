@@ -1,0 +1,538 @@
+&#13;<div class="servinfo" id="AITAP70A1101003">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descrizione del sistema OBD
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AITAP70A1101003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Su questo tipo di veicolo, la ECM svolge le funzioni indicate di seguito.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Con accensione su ON a motore spento, la spia MIL (1) si accende per controllare il circuito della spia MIL (1).
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Se, a motore in funzione, la ECM rileva un guasto che si ripercuote negativamente sulle emissioni del veicolo, fa accendere a luce fissa o lampeggiante (lampeggiante in caso di mancate accensioni che possono danneggiare il catalizzatore) la spia MIL (1) nel quadro strumenti del cruscotto e registra gli estremi del guasto nella propria memoria.
+<br/> 
+
+(Se la ECM rileva un guasto soltanto nel primo ciclo di guida (fare riferimento a 
+<a href="javascript: xref('AITAP70A1101003002')">Ciclo di guida</a>
+) ma non lo rileva più nei successivi 2 cicli di guida, l'ECM non fa accendere la spia MIL (1) nonostante memorizzi il DTC associato.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Per alcuni malfunzionamenti, l'ECM adotta la logica di rilevamento in 3 cicli di guida (fare riferimento a 
+<a href="javascript: xref('AITAP70A1101003003')">Logica di rilevamento in 3 cicli di guida</a>
+) per evitare eventuali errori. 
+<br/> 
+
+Con questa logica, la MIL si accende a seguito del rilevamento del medesimo guasto per 3 cicli di guida consecutivi.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Quando viene rilevato un guasto, le condizioni operative del motore e del veicolo esistenti in quel momento vengono congelate nella memoria dell'ECM. (Per i dettagli, fare riferimento alla descrizione in 
+<a href="javascript: xref('AITAP70A1101003007')">Cancellazione dei dati congelati:</a>
+.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Tuttavia, il dialogo mediante presa DLC (3) può avvenire anche senza utilizzare lo strumento di diagnosi SUZUKI (2), ma utilizzando strumento di diagnosi generico OBD di comunicazione CAN. (È possibile accedere alle informazioni diagnostiche mediante uno strumento di diagnosi).
+<br/> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><img src="assets/image/IAP70A/IAP70A110001.jpg" width="328px" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70A110001.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="servinfosub" id="AITAP70A1101003001"> 
+&#13;<div class="title">
+Ciclo di riscaldamento
+</div> 
+&#13;<div class="ptxt">
+Con "ciclo di riscaldamento" si intende mantenere il motore in funzione dopo l'avviamento fino a che la temperatura del liquido di raffreddamento raggiunge almeno i 22 °C (40 °F) o la temperatura minima di 71 °C (160 °F).
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AITAP70A1101003002"> 
+&#13;<div class="title">
+Ciclo di guida
+</div> 
+&#13;<div class="ptxt">
+Un "ciclo di guida" inizia con l'avviamento del motore e termina con il suo spegnimento.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AITAP70A1101003003"> 
+&#13;<div class="title">
+Logica di rilevamento in 3 cicli di guida
+</div> 
+&#13;<div class="ptxt">
+Il malfunzionamento rilevato in occasione del primo ciclo di guida viene memorizzato nella ECM (sotto forma di DTC sospeso) e, in questo caso, la spia MIL non si accende ancora. L'ECM fa accendere la spia MIL quando rileva per la terza volta il medesimo malfunzionamento nei successivi due cicli di guida.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AITAP70A1101003004"> 
+&#13;<div class="title">
+DTC sospesi
+</div> 
+&#13;<div class="ptxt">
+Con "DTC sospesi" si intendono quei DTC ai quali viene applicata la "Logica di rilevamento in 3 cicli di guida". Se viene rilevato un DTC di questo tipo e viene memorizzato provvisoriamente durante il primo dei tre cicli consecutivi di guida, il DTC viene denominato "DTC sospeso".
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AITAP70A1101003005"> 
+&#13;<div class="title">
+Dati congelati
+</div> 
+&#13;<div class="ptxt">
+La ECM memorizza i dati sulle condizioni operative del motore e del veicolo esistenti nel momento in cui ha rilevato un guasto. Questi dati vengono definiti "Dati congelati".
+</div> 
+&#13;<div class="ptxt">
+Pertanto analizzando i dati congelati è possibile sapere quali erano le condizioni del motore e del veicolo (per esempio se il motore era in temperatura o meno, se il veicolo era in marcia o fermo, se la miscela era magra o ricca) nel momento in cui è stato rilevato il guasto. Inoltre, l'ECM ha anche la funzione di memorizzare i dati congelati relativi a tre diversi guasti nell'ordine cronologico di rilevamento. Utilizzando questa funzione, è possibile conoscere l’ordine in cui sono stati rilevati i malfunzionamenti. Il suo uso è utile quando si ricontrolla o si diagnostica un guasto.
+</div> 
+&#13;<div class="ptxt">
+Per dettagli relativi ai dati congelati che possono essere letti dall'ECM, fare riferimento alla tabella sottostante.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="82%"><col width="100%"/> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:2px;"> 
+
+DTC
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Impianto di alimentazione
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Carico calcolato
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+ECT
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Fattore di regolazione a breve termine della miscela
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Fattore di regolazione a lungo termine della miscela
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAP
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Regime motore
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Velocità del veicolo
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Anticipo accensione
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Temperatura aria aspirata
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAF
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Posizione assoluta 1 della valvola a farfalla*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Ciclo di lavoro spurgo canister EVAP
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Tempo dall'avviamento del motore
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Livello del carburante nel serbatoio
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Pressione barometrica
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Tensione batteria
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Posizione relativa della valvola a farfalla**
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Posizione assoluta 2 della valvola a farfalla*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Posizione assoluta 1 del pedale acceleratore *
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Posizione assoluta 2 del pedale acceleratore *
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:2px;"> 
+
+Posizione programmata della valvola a farfalla
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+I dati congelati accompagnati da asterisco (*) indicano il rapporto tensione di uscita - tensione di alimentazione del sensore preso in considerazione.
+<br/> 
+
+Quando la tensione di alimentazione è pari a 5,0 V e la tensione di uscita è 4,0 V, i dati congelati sono visualizzati come segue.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Per i sistemi in cui la tensione di uscita è proporzionale a quella di entrata, viene visualizzato 80% (= la percentuale della tensione di riferimento massima in ingresso).
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Per i sistemi in cui la tensione di uscita è inversamente proporzionale a quella di entrata, viene visualizzato 20% (= 100% meno la percentuale della tensione di riferimento massima in ingresso).
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Per quanto riguarda la posizione relativa della valvola a farfalla con gli asterischi (**) in tabella, essa indica il valore calcolato con la formula ((tensione di uscita - tensione di uscita in posizione di farfalla chiusa) / tensione di alimentazione).
+<br/> 
+
+Quando la tensione di alimentazione è pari a 5,0 V e la tensione di uscita in posizione di farfalla chiusa è 1,0 V, i dati congelati sono visualizzati come segue.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Con farfalla chiusa (tensione di uscita = 1,0 V), visualizza 0%.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Con farfalla completamente aperta (tensione di uscita = 4,0 V), visualizza 60%.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="ptxt">
+Tuttavia, per i sistemi in cui la tensione di uscita è inversamente proporzionale a quella di entrata, viene visualizzato 100% meno la formula di cui sopra.
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+&#13;<div class="title">
+Esempio di dati congelati
+</div> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="321px" width="238px"><param name="movie" value="assets/image/I9R90A/I9R90A111029.swf"/><param name="quality" value="high"/><embed src="assets/image/I9R90A/I9R90A111029.swf" quality="high" type="application/x-shockwave-flash" height="321px" width="238px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9R90A/I9R90A111029.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="topic" id="AITAP70A1101003006"> 
+&#13;<div class="title">
+Priorità dei dati congelati
+</div> 
+&#13;<div class="ptxt">
+Sono 4 i riquadri che la ECM utilizza per salvare i dati congelati.
+</div> 
+&#13;<div class="ptxt">
+Il riquadro 1 è un riquadro speciale in cui i dati congelati relativi ai guasti che influiscono negativamente sulle emissioni allo scarico hanno priorità su quelli relativi ad altri malfunzionamenti (generici). Se, quando il riquadro 1 sta conservando un dato relativo ad un guasto generico (di priorità "2" come indicato nella tabella sotto), si verifica un guasto che influisce sulle emissioni, i dati attualmente memorizzati vengono sostituiti da quelli relativi all'ultimo guasto rilevato (dati con priorità "1" come da tabella sotto).
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="11%"/><col width="89%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Priorità
+ 
+</th> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Dati congelati nel riquadro 1
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+1
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Dati relativi a uno dei seguenti malfunzionamenti: Mancata accensione (P0300 – P0304), Miscela troppo magra (P0171) e Miscela troppo ricca (P0172)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+2
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Dati relativi a malfunzionamenti diversi da quelli sopra.
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="ptxt">
+Ai riquadri da 2 a 4 sono assegnati i malfunzionamenti generici. Memorizzano singolarmente i dati congelati per 3 diversi malfunzionamenti generici in base all'ordine di rilevamento (ossia il riquadro 2 memorizza i dati relativi al primo guasto rilevato mentre il riquadro 4 i dati sull'ultimo). Al contrario dei dati del riquadro 1, i dati congelati di questi 3 riquadri non vengono aggiornati, pertanto le informazioni sui malfunzionamenti rilevati successivamente non vengono memorizzati.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="159px" width="600px"><param name="movie" value="assets/image/I7Y50A/I7Y50A110039I.swf"/><param name="quality" value="high"/><embed src="assets/image/I7Y50A/I7Y50A110039I.swf" quality="high" type="application/x-shockwave-flash" height="159px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7Y50A/I7Y50A110039I.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="ptxt">
+—: Nessun dato congelato
+</div> 
+</div> 
+&#13;<div class="topic" id="AITAP70A1101003007"> 
+&#13;<div class="title">
+Cancellazione dei dati congelati:
+</div> 
+&#13;<div class="ptxt">
+Cancellando un DTC, vengono cancellati anche i dati congelati relativi al guasto rappresentato dal DTC stesso.
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AITAP70A1101003008"> 
+&#13;<div class="title">
+Verifica stato di approntamento del sistema
+</div> 
+&#13;<div class="ptxt">
+La verifica stato di approntamento del sistema viene eseguita al fine di confermare che ciascuno dei sistemi relativi alle emissioni allo scarico soddisfa le condizioni che consentono alla ECM di rilevare un guasto quando si verifica e di impostare il corrispondente DTC.
+</div> 
+&#13;<div class="ptxt">
+La verifica viene svolta monitorando le voci specifiche (componenti) per mezzo dello strumento di diagnosi (strumento di diagnosi SUZUKI o strumento di diagnosi generico OBD di comunicazione CAN). Quando la verifica indica che le condizioni stabilite a priori per il sistema da testare sono soddisfatte, la ECM esegue la diagnosi di bordo del sistema, cambia lo stato della verifica stato di approntamento del sistema da "Incompleto" a "Completo" e fa visualizzare lo stato "Completo" sullo strumento di diagnosi.
+</div> 
+&#13;<div class="ptxt">
+Lo stato "Completo" permane fino a quando non viene eseguita la cancellazione dei DTC con lo strumento di diagnosi.
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Lo stato della verifica stato di approntamento del sistema potrebbe passare da "Completo" a "Incompleto" se viene eseguita una delle seguenti operazioni di servizio.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Distacco del cavo negativo (-) della batteria
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Distacco dei connettori dell'ECM
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Rimozione del cavo di massa dell'ECM
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Le voci (componenti) indicate nella tabella sotto sono controllate dalla verifica stato di approntamento del sistema per confermare che il sistema è pronto a rilevare i DTC elencati accanto a ciascuna di esse.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Lo stato "Completo" o "Incompleto", identificato attraverso la verifica stato di approntamento del sistema, NON indica l'esito "Normale" o "Anormale" della diagnosi di bordo.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AITAP70A1101003009"> 
+&#13;<div class="title">
+Tabella elemento di monitoraggio della verifica stato di approntamento del sistema
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="35%"/><col width="22%"/><col width="21%"/><col width="22%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Elemento di monitoraggio
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="3" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+DTC relativo all'elemento di monitoraggio
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Marmitta catalitica
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0420
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Sonda lambda
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0133
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P2270
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+P2271
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Riscaldatore sonda lambda
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+P0135
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div>

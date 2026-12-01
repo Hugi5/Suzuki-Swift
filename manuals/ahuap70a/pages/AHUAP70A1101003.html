@@ -1,0 +1,538 @@
+&#13;<div class="servinfo" id="AHUAP70A1101003">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Az OBD rendszer leírása
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHUAP70A1101003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+A járműben az ECM az alábbi feladatokat látja el.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ha a gyújtáskapcsolót ON helyzetbe fordítja és a motor áll, a MIL (1) kigyullad, így jelezve a MIL (1) áramkörének működőképes állapotát.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ha az ECM járó motor mellett olyan hibát érzékel, amely hátrányosan befolyásolja a jármű károsanyag-kibocsátását, bekapcsolja vagy villogtatja a műszercsoportban elhelyezett hibajelző lámpát (1) (villogás csak akkor jelentkezik, ha a készülék a katalizátort veszélyeztető gyújtáskihagyást észlel), és a hibás területre vonatkozó információt a memóriában tárolja.
+<br/> 
+
+(Ha az ECM az első működési ciklusban (lásd 
+<a href="javascript: xref('AHUAP70A1101003002')">Működési ciklus</a>
+ ) észleli hibát, ám a következő 2 egymást követő működési ciklusban nem észlelhető a hiba, az ECM nem aktiválja a MIL (1) lámpát, viszont a kapcsolódó DTC a memóriájába kerül.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Bizonyos meghibásodások esetében az ECM 3 működési ciklusos észlelési logikát alkalmaz (lásd: 
+<a href="javascript: xref('AHUAP70A1101003003')">3 működési ciklusos észlelési logika</a>
+ ), hogy megakadályozza a hibás észlelést. 
+<br/> 
+
+Ezzel a logikával a MIL lámpa bekapcsol, ha ugyanaz a meghibásodás 3 egymást követő menetciklusban bekövetkezik.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Hiba észlelése esetén az ekkor fennálló motor- és menetviszonyok abban a pillanatban környezeti paraméter adatok formájában kerülnek tárolásra az ECM memóriájában. (Részletes információkat lásd: 
+<a href="javascript: xref('AHUAP70A1101003007')">Környezeti adatok törlése:</a>
+.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+A DLC (3) útján történő kommunikációra nemcsak a SUZUKI vizsgálókészülék (2) használható, hanem CAN kommunikációs OBD általános vizsgálókészülék is. (A diagnosztikai adatok vizsgálókészülék használatával érhetők el.)
+<br/> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><img src="assets/image/IAP70A/IAP70A110001.jpg" width="328px" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70A110001.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70A1101003001"> 
+&#13;<div class="title">
+Bemelegítési ciklus
+</div> 
+&#13;<div class="ptxt">
+A „bemelegítési ciklus” a motor azon üzemi időszakát jelenti, ami alatt a hűtőfolyadék legalább 22 °C-kal (40 °F) felmelegszik, illetve eléri a 71 °C-os (160 °F) minimális hőmérsékletet.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70A1101003002"> 
+&#13;<div class="title">
+Működési ciklus
+</div> 
+&#13;<div class="ptxt">
+A „működési ciklus” a motor elindításától a motor leállításáig tartó időszak.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70A1101003003"> 
+&#13;<div class="title">
+3 működési ciklusos észlelési logika
+</div> 
+&#13;<div class="ptxt">
+Az első működési ciklusban észlelt hibás működés az ECM memóriájában tárolódik (feltételes DTC formájában), de a MIL ekkor még nem gyullad ki. Az ECM felkapcsolja a MIL lámpát, ha harmadszor is ugyanazt az üzemzavart észleli egymás után következő két működési ciklusban.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70A1101003004"> 
+&#13;<div class="title">
+Feltételes DTC
+</div> 
+&#13;<div class="ptxt">
+A „Feltételes DTC” olyan DTC-k esetében fontos, amelyekre „3 működési ciklusos észlelési logika” érvényes. Ha ilyen DTC észlelésre kerül és ideiglenesen eltárolódik a három egymást követő működési ciklus első ciklusában, a DTC neve „feltételes DTC”.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70A1101003005"> 
+&#13;<div class="title">
+Tárolt paraméterkörnyezeti adatok
+</div> 
+&#13;<div class="ptxt">
+Az ECM a memóriájában tárolja a motor- és menetviszonyokat a működési hiba észlelésének pillanatában. Ezen adatok neve „Tárolt paraméterkörnyezet”.
+</div> 
+&#13;<div class="ptxt">
+A tárolt paraméterkörnyezeti adatok ellenőrzésével megismerhetők a hibás működéskor fennálló motor- és menetviszony-adatok (pl. meleg volt-e a motor vagy nem, a jármű haladt-e vagy állt, a levegő/üzemanyag keverék szegény vagy dús volt-e). Ezenfelül az ECM képes arra, hogy három különböző hibás működés befagyasztott adatait tárolja abban a sorrendben, ahogyan azok jelentkeztek. E funkció segítségével megállapítható az észlelt működési hibák sorrendje. Ez hasznos lehet az ismételt ellenőrzésnél vagy a hibák diagnosztizálásánál.
+</div> 
+&#13;<div class="ptxt">
+Az ECM-ből kiolvasható tárolt paraméter-környezeti adatok részleteit lásd az alábbi táblázatban.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="50%"><col width="100%"/> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:2px;"> 
+
+DTC
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Fuel System
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Calculated Load
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+ECT
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Short Term Fuel Trim
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Long Term Fuel Trim
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAP
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Engine Speed
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Vehicle Speed
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Ignition Advance
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Intake Air Temperature
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAF
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute TP 1*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+EVAP Canist Prg Duty
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Time After Engine Start
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Fuel Tank Level
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Barometric Pres
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Battery Voltage
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Relative TP**
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute TP 2*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute APP 1 *
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Absolute APP 2 *
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:2px;"> 
+
+Target Throt Pos
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+A csillaggal (*) jelölt tárolt paraméter-környezeti adatok jelölik az adott érzékelő kimenő feszültsége és tápfeszültsége közötti arányt.
+<br/> 
+
+Ha a tápfeszültség 5,0 V és a kimenő feszültség 4,0 V, a környezeti paraméter adat az alábbi módon jelenik meg.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Azon rendszereknél, ahol a kimenet egyenesen arányos a bemeneti feszültséggel, 80%-ot jelenít meg (= a maximális bemeneti referencia feszültség százaléka).
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Azon rendszereknél, ahol a kimenet fordítottan arányos a bemeneti feszültséggel, 20%-ot jelenít meg (=100% mínusz a maximális bemeneti referencia feszültség százaléka).
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+A fenti táblázatban két csillaggal (**) jelölt relatív TP a következő képlettel számított értéket jelöli: ((kimenő feszültség - kimenő feszültség a fojtószelep zárt helyzetében) / tápfeszültség).
+<br/> 
+
+Ha a tápfeszültség 5,0 V és a kimenő feszültség zárt fojtószelep helyzetben 1,0 V, a környezeti paraméter adat az alábbi módon jelenik meg.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+A fojtószelep zárt helyzetében (kimenő feszültség = 1,0 V) 0%-ot mutat.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Szélesre nyitott fojtószelep helyzetben (kimenő feszültség = 4,0 V) 60%-ot mutat.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="ptxt">
+Azonban olyan rendszerek esetén, ahol a kimenet fordítottan arányos a bemeneti feszültséggel, a kijelzőn a 100% mínusz a fenti képlet eredménye látható.
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+&#13;<div class="title">
+Tárolt paraméterkörnyezet (példa)
+</div> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="321px" width="238px"><param name="movie" value="assets/image/I9R90A/I9R90A111029.swf"/><param name="quality" value="high"/><embed src="assets/image/I9R90A/I9R90A111029.swf" quality="high" type="application/x-shockwave-flash" height="321px" width="238px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9R90A/I9R90A111029.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="topic" id="AHUAP70A1101003006"> 
+&#13;<div class="title">
+A tárolt paraméterkörnyezeti adatok prioritása:
+</div> 
+&#13;<div class="ptxt">
+Az ECM négy tárhellyel rendelkezik a tárolt paraméterkörnyezeti adatok tárolására.
+</div> 
+&#13;<div class="ptxt">
+Az 1. tárhely egy speciális tárhely, amelyben a károsanyag-kibocsátást érintő működési hibák tárolt paraméter-környezete elsőbbséget élvez a más (általános) üzemzavarok adataival szemben. Ha bármilyen, a károsanyag-kibocsátással kapcsolatos működési hiba kerül észlelésre, miközben az 1. tárhely általános működési hibákkal kapcsolatos adatokat tárol (a következő táblázatban „2”-es prioritású adatok), az aktuálisan tárolt adatokat helyét az újonnan észlelt üzemzavar adatai (a következő táblázatban „1”-es prioritású adatok) veszik át.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="11%"/><col width="89%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Prioritás
+ 
+</th> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Paraméterkörnyezeti adatok az 1. tárhelyen
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+1
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+A következő működési hibák bármelyikét érintő adatok: Gyújtási hiba (P0300 – P0304), a keverék túl szegény (P0171) és a keverék túl dús (P0172)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+2
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+A fentiektől eltérő működési hibákat érintő adatok.
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="ptxt">
+A 2. - 4. tárhelyek az általános üzemzavarok számára vannak fenntartva. A tárhelyek külön tárolják 3 általános meghibásodás tárolt paraméter-környezetének adatait, előfordulásuk sorrendjében (azaz a 2. tárhely az elsőként észlelt üzemzavar adatait, a 4. tárhely pedig az utolsóként észlelt üzemzavar adatait tárolja). Az 1. tárhellyel ellentétben az ezen a 3 tárhelyen tárolt adatok nem frissülnek, vagyis a később észlelt üzemzavarok tárolt paraméter-környezetét a rendszer nem tárolja el.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="159px" width="600px"><param name="movie" value="assets/image/I7Y50A/I7Y50A110039H.swf"/><param name="quality" value="high"/><embed src="assets/image/I7Y50A/I7Y50A110039H.swf" quality="high" type="application/x-shockwave-flash" height="159px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7Y50A/I7Y50A110039H.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="ptxt">
+—: Nincs befagyasztott adat
+</div> 
+</div> 
+&#13;<div class="topic" id="AHUAP70A1101003007"> 
+&#13;<div class="title">
+Környezeti adatok törlése:
+</div> 
+&#13;<div class="ptxt">
+A DTC törlésével az érintett üzemzavarhoz tartozó tárolt paraméter-környezet is törlésre kerül.
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70A1101003008"> 
+&#13;<div class="title">
+Rendszer készenléti teszt
+</div> 
+&#13;<div class="ptxt">
+A rendszer készenléti teszt annak ellenőrzésére szolgál, hogy károsanyag-kibocsátással kapcsolatos rendszerek megfelelnek-e azoknak a feltételeknek, amelyek ahhoz szükségesek, hogy az ECM észlelje az esetleges üzemzavarokat, és kiadja a megfelelő DTC-t.
+</div> 
+&#13;<div class="ptxt">
+A teszt bizonyos elemek (komponensek) vizsgálatával történik, vizsgálókészülék (SUZUKI vizsgálókészülék vagy CAN kommunikációs OBD általános vizsgálókészülék) használatával. Ha a teszt eredményez az, hogy a tesztelt rendszerre előzetesen megállapított feltételek teljesülnek, az ECM fedélzeti diagnosztikát végez a rendszeren, a rendszer készenléti teszt státuszát „Befejezetlen”-ről „Befejezett”-re állítja, és a „Befejezett” státuszt megjeleníti a vizsgálókészüléken.
+</div> 
+&#13;<div class="ptxt">
+A „Complete” állapot addig marad meg, amíg a vizsgálókészülékkel végzett DTC törlési művelet tart.
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ha a következő szervizműveletek egyikét elvégzi, előfordulhat, hogy a rendszer készenléti teszt állapota „Complete”-ről „Incomplete”-re változik.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Az akkumulátor negatív (–) kábelének leválasztása
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Leválasztja az ECM csatlakozóit
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+ECM testkábelének eltávolítása
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Az alábbi táblázatban jelzett elemek (alkatrészek) a rendszer készenléti teszt során ellenőrzésre kerülnek, annak megállapítására, hogy készen állnak-e az egyes felügyelt elemek mellett felsorolt DTC észlelésére.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+A rendszer készenléti teszt keretében megállapított „Complete” vagy „Incomplete” állapot NEM egyezik meg a fedélzeti diagnosztika „Normal” és „Abnormal” eredményével.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AHUAP70A1101003009"> 
+&#13;<div class="title">
+Rendszer készenléti teszt táblázat figyelt elemei
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="35%"/><col width="22%"/><col width="21%"/><col width="22%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Figyelt elem
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="3" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Figyelt elemmel kapcsolatos DTC
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Katalizátor
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0420
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Lambdaszonda
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0133
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P2270
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+P2271
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Lamdbaszonda fűtés
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+P0135
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div>

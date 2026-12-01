@@ -1,0 +1,148 @@
+&#13;<div class="servinfo" id="AHRAP70A7221002">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Opis kontrola HVAC sustava
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHRAP70A7221002','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AHRAP70A7221002001"> 
+&#13;<div class="title">
+Kontrola temperature
+</div> 
+&#13;<div class="ptxt">
+Upravljački modul HVAC sustava izračunava položaj kontrolnih vrata za ciljanu temperaturu na osnovi signala prekidača temperature, senzora temperature zraka unutrašnjosti, senzora temperature zraka u okolini i senzora sunčevog svjetla i kontrolira aktuator kontrole temperature tako da aktualni položaj vrata kontrole temperature odgovara ciljanom položaju.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A7221002002"> 
+&#13;<div class="title">
+Kontrola brzine ventilatora
+</div> 
+&#13;<div class="ptxt">
+Upravljački modul HVAC sustava izračunava ciljanu brzinu ventilatora puhala na osnovi signala prekidača temperature, senzora temperature zraka unutrašnjosti, senzora temperature zraka u okolini, ECT senzora i senzora sunčevog svjetla, uspoređuje izmjerenu brzinu s aktualnom brzinom ventilatora puhala koja se unosi u kontroler motora puhala za namještanje aktualne brzine motora puhala prema ciljanoj razini.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A7221002003"> 
+&#13;<div class="title">
+Kontrola protoka zraka
+</div> 
+&#13;<div class="ptxt">
+Upravljački modul HVAC sustava izračunava ciljani položaj vrata kontrole temperature na osnovi signala prekidača temperature, senzora temperature zraka unutrašnjosti, senzora temperature zraka u okolini, ECT senzora i senzora sunčevog svjetla. Korištenjem tako dobivenog položaja vrata kontrole temperature, dalje računa ciljani položaj vrata kontrole protoka zraka i kontrolira aktuator kontrole protoka zraka tako da aktualni položaj vrata kontrole protoka zraka postane ciljani položaj.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A7221002004"> 
+&#13;<div class="title">
+Kontrola položaja usisa zraka
+</div> 
+&#13;<div class="ptxt">
+Upravljački modul HVAC sustava određuje položaj vrata kontrole usisa zraka na osnovi signala prekidača temperature, senzora temperature zraka unutrašnjosti, senzora temperature zraka u okolini i senzora sunčevog svjetla te odabire bilo koji od sljedećih položaja kontrolirajući položaj vrata kontrole usisa zraka.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Položaj za SVJEŽI ZRAK (FRE)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Položaj za RECIRKULACIJU (REC)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Položaj za MIJEŠANJE ZRAKA (MIX)
+<br/> 
+ 
+</div> 
+</div> 
+ 
+&#13;<div class="servinfosub" id="AHRAP70A7221002005"> 
+&#13;<div class="title">
+Kontrola releja kompresora klima uređaja
+</div> 
+&#13;<div class="ptxt">
+Upravljački modul HVAC sustava ECM-u putem BCM-a šalje signal za uključivanje prekidača klima uređaja kad stanje vozila zadovoljava dolje opisane uvjete.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Klima uređaj je uključen
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Temperatura isparivača veća je od specificirane vrijednosti
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Nije detektiran kvar senzora temperature isparivača
+<br/> 
+ 
+</div> 
+&#13;<div class="ptxt">
+Komunikacija s ECM-om i BCM-om odvija se putem CAN-a (mreže sustava kontrolera). (Za više detalja o CAN komunikaciji pogledajte upute u 
+<a href="javascript: xref('AHRAP70AA801001')">Opis sustava komunikacije</a>
+).
+</div> 
+&#13;<div class="ptxt">
+ECM uključuje relej kompresora klima uređaja kada stanje vozila zadovoljava dolje opisane uvjete.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Prima se signal za uključivanje prekidača klima uređaja
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Tlak rashladnog sredstva klima uređaja je unutar propisanog raspona
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Brzina vrtnje motora je unutar propisanog raspona
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Temperatura rashladne tekućine motora niža je od specificirane vrijednosti
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Otvaranje zaklopke manje je od specificirane vrijednosti
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Vozilo nije ni u stanju pokretanja, niti u stanju brzog ubrzavanja
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Nije učen kvar ECT senzora
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Nije učen kvar senzora tlaka rashladnog sredstva klima uređaja
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A7221002006"> 
+&#13;<div class="title">
+Kontrola releja ventilatora hlađenja hladnjaka
+</div> 
+&#13;<div class="ptxt">
+ECM uključuje relej ventilatora hlađenja hladnjaka istodobno kada uključuje i relej kompresora klima uređaja.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A7221002007"> 
+&#13;<div class="title">
+Konstrukcija HVAC sustava
+</div> 
+&#13;<div class="ptxt">
+Pogledajte pod naslovom “Konstrukcija HVAC sustava” u poglavlju 
+<a href="javascript: xref('AHRAP70A7211001')">Opis HVAC sustava:Ručni tip</a>
+.
+</div> 
+</div> 
+</div>

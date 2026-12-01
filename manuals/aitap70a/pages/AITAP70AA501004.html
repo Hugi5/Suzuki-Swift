@@ -1,0 +1,189 @@
+&#13;<div class="servinfo" id="AITAP70AA501004">&#13;<div class="scnbr">10E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descrizione della funzione di avviamento del motore senza chiave
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AITAP70AA501004','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AITAP70AA501004001"> 
+&#13;<div class="title">
+Funzione di commutazione della modalità di accensione
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+	Quando l'interruttore motore viene premuto con telecomando all'interno dell'abitacolo e pedale della frizione rilasciato, la centralina sistema di avviamento senza chiave confronta il codice ID inviato dal telecomando con il codice ID registrato nella sua memoria. Se questi codici ID corrispondono, la centralina sistema di avviamento senza chiave comanda l'eccitazione/diseccitazione dei relè ACC, IG1 e IG2, in funzione dell'operazione che l'interruttore motore deve compiere per far passare la modalità di accensione nelle varie condizioni "OFF" → "ACC" → "ON" (motore fermo) → "OFF". Quando la modalità di accensione si trova su "ACC", la spia ACC si accende sul quadro strumenti. Quando è selezionata la modalità "ON" (motore fermo), la spia ON si accende sul quadro strumenti.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+	La tabella riportata di seguito illustra come la modalità di accensione varia in base all'operazione dell'interruttore motore. Una freccia indica il passaggio mediante doppia pressione dell'interruttore motore.
+<br/> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Tranne in caso di emergenza, non arrestare mai il motore durante la marcia.
+</div> 
+</div></div> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="301px" width="599px"><param name="movie" value="assets/image/IAP70A/IAP70AA50001I.swf"/><param name="quality" value="high"/><embed src="assets/image/IAP70A/IAP70AA50001I.swf" quality="high" type="application/x-shockwave-flash" height="301px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70AA50001I.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="4%"/><col width="47%"/><col width="4%"/><col width="44%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Cambio sempre possibile
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+[C]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Cambio solo quando il veicolo è fermo
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[B]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Cambio solo quando il codice ID inviato dal telecomando corrisponde
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+[D]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Durante la marcia (cambio quando l'interruttore motore viene mantenuto premuto a lungo)
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AITAP70AA501004002"> 
+&#13;<div class="title">
+Funzione di avviamento del motore
+</div> 
+&#13;<div class="ptxt">
+Il metodo di avviamento del motore è il seguente.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Premendo il pedale della frizione, la centralina sistema di avviamento senza chiave (1) invia il segnale di richiesta al quadro strumenti (2) via linea di comunicazione CAN per far accendere l'indicatore PUSH sul quadro medesimo.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Premendo l'interruttore motore (3) avendo con sé il telecomando (4), il segnale interruttore motore viene inviato alla centralina sistema di avviamento senza chiave.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+La centralina sistema di avviamento senza chiave attiva l'antenna interna intermedia (5) per inviare il segnale di richiesta al telecomando.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Il telecomando riceve il segnale di richiesta, quindi invia il codice ID alla centralina sistema di avviamento senza chiave tramite il ricevitore (6).
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+La centralina sistema di avviamento senza chiave confronta il codice ID inviato dal telecomando con il codice ID registrato nella centralina sistema di avviamento senza chiave. Se i codici ID corrispondono, la centralina sistema di avviamento senza chiave invia un segnale di richiesta sblocco bloccasterzo al gruppo bloccasterzo (7). Contemporaneamente, invia il segnale di avviamento motore alla ECM (8) ed eccita il relè di controllo motorino di avviamento al fine di attivare il motorino medesimo (9). In questo modo, il volante si sblocca e il motore può essere avviato.
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="304px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60AA50004.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50004.swf" quality="high" type="application/x-shockwave-flash" height="304px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50004.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="83%" align="center"><col width="9%"/><col width="91%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Percorso del segnale da "1" a "5" - passi da 1) a 5)
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AITAP70AA501004003"> 
+&#13;<div class="title">
+Raggio d'azione
+</div> 
+&#13;<div class="ptxt">
+Il motore può essere avviato quando il telecomando si trova all'interno dell'area di rilevamento (1) dell'antenna interna intermedia.
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+La funzione di avviamento del motore senza chiave può non essere attiva quando il telecomando si trova sul cruscotto, in uno dei cassetti portaoggetti, intorno al vano piedi lati guida e passeggero, in una tasca delle porte o nel bagagliaio.
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="230px" width="368px"><param name="movie" value="assets/image/I9P60A/I9P60AA50005.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50005.swf" quality="high" type="application/x-shockwave-flash" height="230px" width="368px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50005.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="46%" align="center"><col width="16%"/><col width="84%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Antenna interna intermedia
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AITAP70AA501004004"> 
+&#13;<div class="title">
+Avviamento motore impossibile
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Se il telecomando non si trova all'interno dell'abitacolo oppure, all'interno del veicolo ve n'è uno non registrato, la centralina sistema di avviamento senza chiave invia il segnale di richiesta spia immobilizzatore, il segnale di richiesta spia PUSH e il segnale di richiesta cicalino al quadro strumenti via linea di comunicazione CAN per avvisare il conducente. Contemporaneamente, diseccita i relè ACC, IG1, IG2 e di controllo motorino di avviamento al fine di impedire la variazione della modalità di accensione e l'attivazione del motorino di avviamento.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Se la batteria del telecomando è scarica o in presenza di anomalia del sistema, l'avviamento del motore avviene posizionando il telecomando sull'interruttore motore, quale operazione di emergenza. 
+<a class="titleoff" href="javascript: xref('AITAP70AA321003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+<br/> 
+ 
+</div> 
+</div> 
+</div>

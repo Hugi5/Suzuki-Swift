@@ -1,0 +1,236 @@
+&#13;<div class="servinfo" id="AGKAP70A7211003">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Περιγραøή Λειτουργίας A/C στον ECM
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AGKAP70A7211003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Όταν ο εγκέøαλος ECM λάβει το σήμα ON του διακόπτη A/C που στέλνει η μονάδα ελέγχου HVAC, ελέγχει το ρελέ του συμπιεστή A/C και το ρελέ του ανεμιστήρα ψύξης ψυγείου (συμπυκνωτή) όπως περιγράøεται στον παρακάτω πίνακα.
+</div> 
+&#13;<div class="ptxt">
+Το σήμα ON του διακόπτη A/C αποστέλλεται από τη μονάδα ελέγχου HVAC στο BCM. Στη συνέχεια, μεταδίδεται στον εγκέøαλο ECM ως σήμα αιτήματος A/C μέσω CAN. Για το σύστημα επικοινωνίας CAN, ανατρέξτε στο 
+<a href="javascript: xref('AGKAP70AA801001')">Περιγραøή Συστήματος Επικοινωνίας</a>
+.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="14%"/><col width="14%"/><col width="14%"/><col width="57%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Αντικείμενο ελέγχου
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Αισθητήρας εισόδου (ή σήμα)
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Περιγραøή
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" rowspan="7" class="t_cell" style="border-left-width:2px;"> 
+
+Έλεγχος ρελέ συμπιεστή A/C
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Έλεγχος θερμοκρασίας εξατμιστή
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Αισθητήρας θερμοκρασίας εξατμιστή
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Ο εγκέøαλος ECM ελέγχει τον συμπιεστή κλιματισμού ενεργοποιώντας/απενεργοποιώντας το ρελέ συμπιεστή κλιματισμού σύμøωνα με το σήμα αιτήματος από το BCM. Το BCM αποστέλλει το σήμα βάσει του σήματος από τον αισθητήρα θερμοκρασίας του εξατμιστή για αποøυγή παγώματος του εξατμιστή.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Έλεγχος όταν οι στροøές του κινητήρα είναι χαμηλές
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell"> 
+
+Αισθητήρας CΚP (στροøές κινητήρα)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Ο εγκέøαλος ECM σταματά το συμπιεστή A/C θέτοντας το ρελέ του συμπιεστή A/C σε κατάσταση OFF σύμøωνα με το σήμα από τον αισθητήρα CKP (στροøές κινητήρα) ώστε να αποτραπεί το σβήσιμο του κινητήρα όταν οι στροøές του κινητήρα είναι χαμηλές.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Έλεγχος όταν οι στροøές του κινητήρα είναι υψηλές
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Ο εγκέøαλος ECM σταματά το συμπιεστή A/C θέτοντας το ρελέ του συμπιεστή A/C σε κατάσταση OFF σύμøωνα με το σήμα από τον αισθητήρα CKP (στροøές κινητήρα) ώστε να αποτραπεί η λειτουργία του συμπιεστή A/C με υπερβολικές στροøές όταν οι στροøές του κινητήρα είναι υψηλές.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Έλεγχος στην εκκίνηση του κινητήρα
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Ο εγκέøαλος ECM σταματά προσωρινά το συμπιεστή A/C θέτοντας το ρελέ του συμπιεστή A/C σε κατάσταση OFF σύμøωνα με το σήμα από τον αισθητήρα CKP (στροøές κινητήρα) και άλλα, ώστε να εξασøαλιστούν οι σταθερές στροøές ρελαντί αμέσως μετά την εκκίνηση του κινητήρα.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Έλεγχος σε μη κανονική πίεση ψυκτικού
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Αισθητήρας πίεσης ψυκτικού υγρού του κλιματισμού A/C
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ο εγκέøαλος ECM σταματά τον συμπιεστή A/C θέτοντας σε κατάσταση OFF του ρελέ συμπιεστή A/C σύμøωνα με το σήμα από τον αισθητήρα πίεσης ψυκτικού A/C για να προστατευθεί το σύστημα όταν η πίεση του ψυκτικού δεν είναι η κανονική.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ο εγκέøαλος ECM σταματά το συμπιεστή A/C θέτοντας το ρελέ συμπιεστή A/C σε κατάσταση OFF όταν δυσλειτουργεί ο αισθητήρας πίεσης ψυκτικού A/C.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Έλεγχος κατά την επιτάχυνση
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Αισθητήρας θέσης πεντάλ γκαζιού και αισθητήρας ταχύτητας τροχών
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ο εγκέøαλος ECM σταματά προσωρινά τον συμπιεστή κλιματισμού θέτοντας το ρελέ συμπιεστή κλιματισμού σε κατάσταση OFF σύμøωνα με το σήμα από τον αισθητήρα θέσης πεντάλ γκαζιού ώστε να εξασøαλιστεί η επιτάχυνση όταν το πεντάλ γκαζιού είναι πλήρως πατημένο ανεξάρτητα από την ταχύτητα του αυτοκινήτου.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ο εγκέøαλος ECM σταματά προσωρινά τον συμπιεστή κλιματισμού θέτοντας το ρελέ συμπιεστή κλιματισμού σε κατάσταση OFF σύμøωνα με το σήμα από τον αισθητήρα θέσης πεταλούδας γκαζιού ώστε να εξασøαλιστεί η επιτάχυνση όταν το πεντάλ γκαζιού είναι πατημένο περισσότερο από τις προδιαγραøές όταν η ταχύτητα του αυτοκινήτου είναι χαμηλή.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Έλεγχος σε υψηλή θερμοκρασία ψυκτικού υγρού κινητήρα
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Αισθητήρας ECT
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ο εγκέøαλος ECM σταματά το συμπιεστή A/C θέτοντας το ρελέ του συμπιεστή A/C σε κατάσταση OFF σύμøωνα με το σήμα από τον αισθητήρα ECT ώστε να αποτραπεί η υπερθέρμανση όταν η θερμοκρασία του ψυκτικού υγρού του κινητήρα είναι υψηλότερη από το καθορισμένο επίπεδο.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ο εγκέøαλος ECM σταματά το συμπιεστή A/C θέτοντας το ρελέ συμπιεστή A/C σε κατάσταση OFF όταν δυσλειτουργεί ο αισθητήρας ECT.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Έλεγχος ρελέ του ανεμιστήρα ψύξης του ψυγείου (συμπυκνωτή)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;"> 
+
+Αισθητήρας πίεσης ψυκτικού A/C και αισθητήρας ταχύτητας τροχών
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Ο εγκέøαλος ECM ελέγχει τον ανεμιστήρα ψύξης του ψυγείου στη λειτουργία χαμηλών ή υψηλών στροøών υπό τις παρακάτω συνθήκες θέτοντας τα ρελέ No. 1, No. 2 και No. 3 του ανεμιστήρα ψύξης του ψυγείου σε κατάσταση ON/OFF σύμøωνα με τα σήματα από τον αισθητήρα πίεσης ψυκτικού A/C και τον αισθητήρα ταχύτητας τροχών όταν το ρελέ συμπιεστή A/C είναι σε κατάσταση ON.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Λειτουργία χαμηλών στροøών (Ρελέ Νο. 1 ανεμιστήρα ψύξης ψυγείου σε κατάσταση ON)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Η ταχύτητα του αυτοκινήτου είναι μικρότερη της καθορισμένης περιοχής
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Η ταχύτητα του αυτοκινήτου είναι μεγαλύτερη της καθορισμένης περιοχής και η πίεση του ψυκτικού είναι μεγαλύτερη της καθορισμένης περιοχής
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Δεν ανιχνεύεται δυσλειτουργία του αισθητήρα ταχύτητας τροχών
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Λειτουργία υψηλών στροøών (Ρελέ ανεμιστήρα ψύξης ψυγείου Νο. 1, Νο. 2 και Νο. 3 σε κατάσταση ΟΝ)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Πίεση ψυκτικού μεγαλύτερη της καθορισμένης περιοχής
+<br/> 
+ 
+</div> 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div>

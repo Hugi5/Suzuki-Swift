@@ -1,0 +1,1241 @@
+&#13;<div class="servinfo" id="AENCP70AA804004">&#13;<div class="scnbr">10H</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Troubleshooting for Communication Bus Off
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AENCP70AA804004','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Be sure to perform 
+<a href="javascript: xref('AENCP70AA804001')">CAN Communication Check</a>
+ before performing this flow.
+</div> 
+</div></div> 
+&#13;<div class="servinfosub" id="AENCP70AA804004001"> 
+&#13;<div class="title">
+Circuit Diagram
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="519px" width="600px"><param name="movie" value="assets/image/ICP70A/ICP70AA80004.swf"/><param name="quality" value="high"/><embed src="assets/image/ICP70A/ICP70AA80004.swf" quality="high" type="application/x-shockwave-flash" height="519px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/ICP70A/ICP70AA80004.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="341px" width="600px"><param name="movie" value="assets/image/ICP70A/ICP70AA80005.swf"/><param name="quality" value="high"/><embed src="assets/image/ICP70A/ICP70AA80005.swf" quality="high" type="application/x-shockwave-flash" height="341px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/ICP70A/ICP70AA80005.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="8%"/><col width="36%"/><col width="3%"/><col width="36%"/><col width="4%"/><col width="13%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Ignition switch model
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+DLC
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+9.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+ECM
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[B]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Keyless push start model
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+SDM
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+10.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+TCM (CVT model)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[C]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+M/T model
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+P/S control module
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+CAN driver
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[D]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+CVT model
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+5.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Keyless start control module (keyless push start model)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+J/C (G308)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[a] to [k]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+CAN communication line (linked with diagnosis flows [a] to [k] of “Diagnosis Flow Selection Table”)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+6.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+HVAC control module (auto A/C model)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+J/C (G309)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[l]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Connector view
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+7.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+BCM
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+ 
+  
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+ 
+  
+ </td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+1.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Combination meter
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+8.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+ABS control module
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ 
+  
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ 
+  
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENCP70AA804004002"> 
+&#13;<div class="title">
+Diagnosis Procedure
+</div> 
+&#13;<div class="ptxt">
+When “CAN Communication Bus Off” is detected in any control modules, or when it is not possible to communicate with all control modules / sensor with CAN using SUZUKI scan tool, check the following procedure.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Connect oscilloscope or SUZUKI scan tool to DLC when ignition is “OFF”.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Using oscilloscope or oscilloscope function of SUZUKI scan tool, observe waveform in the following condition when ignition is “ON”.
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="18%"/><col width="18%"/><col width="64%"/> 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Channel
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Probe
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Terminal No.
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" rowspan="2" class="t_cell" style="border-left-width:2px;"> 
+
+1
+ 
+</td> 
+&#13;<td valign="top" align="center" class="t_cell"> 
+
++
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+G211-11 
+<a class="titleoff" href="javascript: xref('AENCP70AA802001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="center" class="t_cell"> 
+
+–
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Ground
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" rowspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+2
+ 
+</td> 
+&#13;<td valign="top" align="center" class="t_cell"> 
+
++
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+G211-3 
+<a class="titleoff" href="javascript: xref('AENCP70AA802001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+–
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Ground
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div></div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Compare observed signal waveform and waveforms given as “Reference Waveform:”. Find the most similar signal waveform and identify the system in trouble and cause of trouble. 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Perform troubleshooting. 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004006')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENCP70AA804004003"> 
+&#13;<div class="title">
+Reference Waveform
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+The tables below show waveforms observed with oscilloscope function of SUZUKI scan tool. They are provided as reference examples.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Waveforms in “Examples of abnormal waveforms” are selected examples of CAN communication waveforms seen when an abnormality occurs. However, these waveform may not be exactly the same in appearance as observed waveforms. Therefore, to identify an abnormality, select the waveform that is most similar to the observed waveform from 
+<a href="javascript: xref('AENCP70AA804004005')">Examples of abnormal waveforms</a>
+.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AENCP70AA804004004"> 
+&#13;<div class="title">
+Normal waveform
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="4%"/><col width="29%"/><col width="4%"/><col width="37%"/><col width="25%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="4" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Normal waveform
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Description
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="4" class="t_cell" style="border-left-width:2px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="301px" width="499px"><param name="movie" value="assets/image/I7N301/I7N301A81005.swf"/><param name="quality" value="high"/><embed src="assets/image/I7N301/I7N301A81005.swf" quality="high" type="application/x-shockwave-flash" height="301px" width="499px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7N301/I7N301A81005.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" rowspan="4" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Reference voltage of both CAN High signal and CAN Low signal is 2.5 V. Waveform of CAN High signal is 2.5 – 3.5 V and that of CAN Low signal is 2.5 – 1.5 V.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Ground level of each channel
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+[D]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Waveform of channel 1 (CAN High signal)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[B]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Volt/div of each channel
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+[E]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Waveform of channel 2 (CAN Low signal)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[C]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Time/div of each channel
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ 
+  
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+ 
+  
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+&#13;<div class="topic" id="AENCP70AA804004005"> 
+&#13;<div class="title">
+Examples of abnormal waveforms
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="19%"/><col width="28%"/><col width="29%"/><col width="24%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" rowspan="2" class="t_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:2px;"> 
+
+Possible cause
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;"> 
+
+Characteristic waveform
+ 
+</th> 
+&#13;<th valign="top" align="center" rowspan="2" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;"> 
+
+Description
+ 
+</th> 
+</tr> 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell"> 
+
+CAN High signal
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell"> 
+
+CAN Low signal
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Shorted to ground
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="329" width="206"><param name="movie" value="assets/image/I7N301/I7N301A81007.swf"/><param name="quality" value="high"/><embed src="assets/image/I7N301/I7N301A81007.swf" quality="high" type="application/x-shockwave-flash" height="329" width="206"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7N301/I7N301A81007.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="329" width="210"><param name="movie" value="assets/image/I7N301/I7N301A81008.swf"/><param name="quality" value="high"/><embed src="assets/image/I7N301/I7N301A81008.swf" quality="high" type="application/x-shockwave-flash" height="329" width="210"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7N301/I7N301A81008.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+ 
+<span class="bold">
+In case CAN High signal wire is shorted to ground circuit
+</span> 
+<br/> 
+
+Both of CAN High signal and CAN Low signal are fixed to GND level (0 V)
+<br/> 
+ 
+<span class="bold">
+In case CAN Low signal wire is shorted to ground circuit
+</span> 
+<br/> 
+
+Reference level of both CAN High signal and CAN Low signal is GND level (0 V) and CAN High signal waveform oscillates irregularly.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+CAN High signal: Between 0 V and 3 V
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+CAN Low signal: Fixed to 0 V
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Opened
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><img src="assets/image/I8G001/I8G001A80004.jpg" width="206" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I8G001/I8G001A80004.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><img src="assets/image/I8G001/I8G001A80005.jpg" width="210" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I8G001/I8G001A80005.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+ 
+<span class="bold">
+In case CAN High signal wire is opened
+</span> 
+<br/> 
+
+Reference voltage of both CAN High signal and CAN Low signal is 2.5 V and these waveforms oscillate irregularly.
+<br/> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+CAN High signal: Between 3.5 V and 1.0 V
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+CAN Low signal: Between 2.5 V and 1.0 V
+<br/> 
+ 
+</div> 
+ 
+<span class="bold">
+In case CAN Low signal wire is opened
+</span> 
+<br/> 
+
+Reference voltage both of CAN High signal and CAN Low signal is 2.5 V and these waveforms oscillate irregularly.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+CAN High signal: Between 2.5 V and 4.0 V
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+CAN Low signal: Between 1.5 V and 4.0 V
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Shorted to power supply circuit (12 V)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><img src="assets/image/I8G001/I8G001A80006.jpg" width="206" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I8G001/I8G001A80006.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="272" width="210"><param name="movie" value="assets/image/I7N301/I7N301A81011.swf"/><param name="quality" value="high"/><embed src="assets/image/I7N301/I7N301A81011.swf" quality="high" type="application/x-shockwave-flash" height="272" width="210"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7N301/I7N301A81011.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+ 
+<span class="bold">
+In case CAN High signal wire is shorted to power supply circuit (12 V)
+</span> 
+<br/> 
+
+CAN High signal is fixed to 12 V and CAN Low signal oscillates irregularly between 12 V and 2 V.
+<br/> 
+ 
+<span class="bold">
+In case CAN Low signal wire is shorted to power supply circuit (12 V)
+</span> 
+<br/> 
+
+Both of CAN High signal and CAN Low signal are fixed to 12 V.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Shorted to power supply circuit (5 V)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><img src="assets/image/I8G001/I8G001A80007.jpg" width="206" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I8G001/I8G001A80007.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="380" width="210"><param name="movie" value="assets/image/I8T201/I8T201A80010.swf"/><param name="quality" value="high"/><embed src="assets/image/I8T201/I8T201A80010.swf" quality="high" type="application/x-shockwave-flash" height="380" width="210"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I8T201/I8T201A80010.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+ 
+<span class="bold">
+In case CAN High signal wire is shorted to power supply circuit (5 V)
+</span> 
+<br/> 
+
+Reference voltage of both CAN High signal and CAN Low signal is 5.0 V and these waveforms oscillate irregularly.
+<br/> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+CAN High signal: Between 5.5 V and 4.5 V
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+CAN Low signal: Between 5.0 V and 1.5 V
+<br/> 
+ 
+</div> 
+ 
+<span class="bold">
+In case CAN Low signal wire is shorted to power supply circuit (5 V)
+</span> 
+<br/> 
+
+Reference voltage is 5 V and phase is the same for both CAN High signal and CAN Low signal, and waveforms oscillate irregularly between 5 V and 2.5 V.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+CAN High signal and CAN Low signal wire are shorted each other
+ 
+</td> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="271" width="416"><param name="movie" value="assets/image/I7N301/I7N301A81014.swf"/><param name="quality" value="high"/><embed src="assets/image/I7N301/I7N301A81014.swf" quality="high" type="application/x-shockwave-flash" height="271" width="416"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7N301/I7N301A81014.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Both of CAN High signal and CAN Low signal are fixed to near 2.5 V.
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENCP70AA804004006"> 
+&#13;<div class="title">
+Troubleshooting
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Before diagnosing trouble, be sure to check equipment of vehicle being serviced as well as control modules and sensor connected to CAN communication line.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Before using scan tool, read its “Operator’s (Instruction) Manual” to know how to use it.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+When performing “Communication Bus Check” using SUZUKI scan tool in this troubleshooting, refer to 
+<a href="javascript: xref('AENCP70AA804004021')">Judgment of Communication Bus Check</a>
+.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="AENCP70AA804004007">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="AENCP70AA804004008">1</td>&#13;<td class="testaction">&#13;<div class="title">
+CAN communication circuit check
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Disconnect negative (–) cable at battery.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Disconnect connectors from all the control modules and sensor communicating by CAN. 
+<a class="titleoff" href="javascript: xref('AENCP70AA802001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Check for proper connection to each CAN communication circuit at all control module / sensor (communicating by CAN) connectors and DLC.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+If connections are OK, check the following points of each CAN communication circuit based on results found in Steps 2) of 
+<a href="javascript: xref('AENCP70AA804004002')">Diagnosis Procedure</a>
+.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Open circuit
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Short to power circuit
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Short to ground circuit
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Short to CAN communication wire with each other
+<br/> 
+ 
+</div></div>&#13;<div class="question">
+Is it in good condition?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Go to Step 2.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Repair or replace defective wire harness.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AENCP70AA804004009">2</td>&#13;<td class="testaction">&#13;<div class="title">
+ECM terminating resistance check
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Connect “E01” connector to ECM.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Measure resistance between “E24-2” and “E24-16” terminals of ABS control module connector.
+</div>&#13;<div class="question">
+Is resistance 114 – 134 Ω?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Go to Step 3.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Replace ECM and recheck DTC. 
+<a class="titleoff" href="javascript: xref('AENCP70A1306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AENCP70AA804004010">3</td>&#13;<td class="testaction">&#13;<div class="title">
+Combination meter terminating resistance check
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Connect connector to combination meter.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Measure resistance between “G211-11” and “G211-3” terminals of DLC.
+</div>&#13;<div class="question">
+Is resistance 114 – 134 Ω?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Go to Step 4.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Replace combination meter and recheck DTC. 
+<a class="titleoff" href="javascript: xref('AENCP70A9306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AENCP70AA804004011">4</td>&#13;<td class="testaction">&#13;<div class="title">
+Combination meter, P/S control module, BCM, TCM (CVT model), ABS control module, ECM and keyless start control module (keyless push start model) communication check
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Connect connectors to P/S control module, BCM, TCM (CVT model), ABS control module and keyless start control module (keyless push start model).
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Connect negative (–) cable at battery.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Set ignition “ON”.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Select “Communication Bus Check” under “Bus Check” menu of SUZUKI scan tool.
+</div>&#13;<div class="test1"><span class="test1num">5)</span>
+Check that CAN communication is in normal condition for combination meter, P/S control module, BCM, TCM (CVT model), ABS control module, ECM and keyless start control module (keyless push start model). 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004021')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Is communication normal?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Perform “Communication Check” according to connected control modules / sensor. 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004018')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Go to Step 5.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AENCP70AA804004012">5</td>&#13;<td class="testaction">&#13;<div class="title">
+P/S control module communication check
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Set ignition “OFF”.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Disconnect P/S control module connector “G50”.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Connect the following terminals of P/S control module connector using service wires.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Between “G50-4” and “G50-5” terminals
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Between “G50-7” and “G50-6” terminals
+<br/> 
+ 
+</div></div>&#13;<div class="test1"><span class="test1num">4)</span>
+Set ignition “ON”.
+</div>&#13;<div class="test1"><span class="test1num">5)</span>
+Select “Communication Bus Check” under “Bus Check” menu of SUZUKI scan tool.
+</div>&#13;<div class="test1"><span class="test1num">6)</span>
+Check that CAN communication is in normal condition for combination meter, BCM, TCM (CVT model), ABS control module, ECM and keyless start control module (keyless push start model). 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004021')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Is communication normal?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Replace P/S control module and recheck DTC. 
+<a class="titleoff" href="javascript: xref('AENCP70A6306011')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Go to Step 6.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AENCP70AA804004013">6</td>&#13;<td class="testaction">&#13;<div class="title">
+BCM communication check
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Set ignition “OFF”.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Disconnect service wires from P/S control module connector, and then connect connector to P/S control module.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Disconnect the following connectors from BCM.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ignition switch model: “G04” and “E04” connectors
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Keyless push start model: “G05” and “E05” connectors
+<br/> 
+ 
+</div></div>&#13;<div class="test1"><span class="test1num">4)</span>
+Connect the following terminals of BCM connectors using service wires.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ignition switch model:
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Between “G04-2” and “E04-5” terminals
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Between “G04-18” and “E04-12” terminals
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Keyless push start model:
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Between “G05-2” and “E05-6” terminals
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Between “G05-1” and “E05-7” terminals
+<br/> 
+ 
+</div> 
+</div></div>&#13;<div class="test1"><span class="test1num">5)</span>
+Set ignition “ON”.
+</div>&#13;<div class="test1"><span class="test1num">6)</span>
+Select “Communication Bus Check” under “Bus Check” menu of SUZUKI scan tool.
+</div>&#13;<div class="test1"><span class="test1num">7)</span>
+Check that CAN communication is in normal condition for combination meter, P/S control module, TCM (CVT model), ABS control module, ECM and keyless start control module (keyless push start model). 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004021')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Is communication normal?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Replace BCM and recheck DTC. 
+<a class="titleoff" href="javascript: xref('AENCP70AA206004')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="paragroup"> 
+&#13;<div class="ptxt">
+CVT model: Go to Step 7.
+</div> 
+&#13;<div class="ptxt">
+M/T model: Go to Step 8.
+</div> 
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AENCP70AA804004014">7</td>&#13;<td class="testaction">&#13;<div class="title">
+TCM communication check
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Set ignition “OFF”.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Disconnect service wires from BCM connectors, and then connect connectors to BCM.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Disconnect TCM connector “E19”.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Connect the following terminals of TCM connector using service wires.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Between “E19-11” and “E19-22” terminals
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Between “E19-12” and “E19-13” terminals
+<br/> 
+ 
+</div></div>&#13;<div class="test1"><span class="test1num">5)</span>
+Set ignition “ON”.
+</div>&#13;<div class="test1"><span class="test1num">6)</span>
+Select “Communication Bus Check” under “Bus Check” menu of SUZUKI scan tool.
+</div>&#13;<div class="test1"><span class="test1num">7)</span>
+Check that CAN communication is in normal condition for combination meter, P/S control module, BCM, ABS control module, ECM and keyless start control module (keyless push start model). 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004021')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Is communication normal?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Replace TCM and recheck DTC. 
+<a class="titleoff" href="javascript: xref('AENCP70A5506004')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Go to Step 8.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AENCP70AA804004015">8</td>&#13;<td class="testaction">&#13;<div class="title">
+ABS control module communication check
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Set ignition “OFF”.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Disconnect service wires from BCM or TCM connectors, and then connect connectors to BCM or TCM.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Disconnect ABS control module connector.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Connect the following terminals of ABS control module connector using service wires.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Between “E24-1” and “E24-2” terminals
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Between “E24-15” and “E24-16” terminals
+<br/> 
+ 
+</div></div>&#13;<div class="test1"><span class="test1num">5)</span>
+Set ignition “ON”.
+</div>&#13;<div class="test1"><span class="test1num">6)</span>
+Select “Communication Bus Check” under “Bus Check” menu of SUZUKI scan tool.
+</div>&#13;<div class="test1"><span class="test1num">7)</span>
+Check that CAN communication is in normal condition for combination meter, P/S control module, BCM, TCM (CVT model), ECM and keyless start control module (keyless push start model). 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004021')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Is communication normal?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Replace ABS control module and recheck DTC. 
+<a class="titleoff" href="javascript: xref('AENCP70A4506004')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Go to Step 9.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AENCP70AA804004016">9</td>&#13;<td class="testaction">&#13;<div class="title">
+Combination meter communication check
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Set ignition “OFF”.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Disconnect service wires from ABS control module connector, and then connect connector to ABS control module.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Replace combination meter. 
+<a class="titleoff" href="javascript: xref('AENCP70A9306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Set ignition “ON”.
+</div>&#13;<div class="test1"><span class="test1num">5)</span>
+Select “Communication Bus Check” under “Bus Check” menu of SUZUKI scan tool.
+</div>&#13;<div class="test1"><span class="test1num">6)</span>
+Check that CAN communication is in normal condition for combination meter, P/S control module, BCM, TCM (CVT model), ABS control module, ECM and keyless start control module (keyless push start model). 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004021')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Is communication normal?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+End. (Combination meter was faulty.)
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="paragroup"> 
+&#13;<div class="ptxt">
+Ignition switch model: Replace ECM and recheck DTC. 
+<a class="titleoff" href="javascript: xref('AENCP70A1306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+&#13;<div class="ptxt">
+Keyless push start model: Go to Step 10.
+</div> 
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="AENCP70AA804004017">10</td>&#13;<td class="testaction">&#13;<div class="title">
+ECM communication check
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Set ignition “OFF”.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Replace ECM. 
+<a class="titleoff" href="javascript: xref('AENCP70A1306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Set ignition “ON”.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Select “Communication Bus Check” under “Bus Check” menu of SUZUKI scan tool.
+</div>&#13;<div class="test1"><span class="test1num">5)</span>
+Check that CAN communication is in normal condition for combination meter, P/S control module, BCM, TCM (CVT model), ABS control module, ECM and keyless start control module. 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004021')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Is communication normal?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+End. (ECM was faulty.)
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Replace keyless start control module and recheck DTC. 
+<a class="titleoff" href="javascript: xref('AENCP70AA506004')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr></table> 
+</div> 
+&#13;<div class="servinfosub" id="AENCP70AA804004018"> 
+&#13;<div class="title">
+Communication Check
+</div> 
+&#13;<div class="topic" id="AENCP70AA804004019"> 
+&#13;<div class="title">
+SDM
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Set ignition “OFF”.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Connect “G11” connector to SDM.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Set ignition “ON”.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Select “Communication Bus Check” under “Bus Check” menu of SUZUKI scan tool.
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Confirm the CAN communication that control modules, sensor and SDM which have been already connected are in normal condition. 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004021')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+If any malfunction is found, replace SDM and recheck DTC. 
+<a class="titleoff" href="javascript: xref('AENCP70A8206003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</div> 
+&#13;<div class="topic" id="AENCP70AA804004020"> 
+&#13;<div class="title">
+HVAC control module (auto A/C model)
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Set ignition “OFF”.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Connect connector to HVAC control module.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Set ignition “ON”.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Select “Communication Bus Check” under “Bus Check” menu of SUZUKI scan tool.
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Confirm the CAN communication that control modules, sensor and HVAC control module which have been already connected are in normal condition. 
+<a class="titleoff" href="javascript: xref('AENCP70AA804004021')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+If any malfunction is found, replace HVAC control module and recheck DTC. 
+<a class="titleoff" href="javascript: xref('AENCP70A7226011')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AENCP70AA804004021"> 
+&#13;<div class="title">
+Judgment of Communication Bus Check 
+</div> 
+&#13;<div class="ptxt">
+When performing “Communication Bus Check” using SUZUKI scan tool, refer to the following table for judgment.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="21%"/><col width="79%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Judgment
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Display of Communication Bus Check
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Normal
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+All connected control modules / sensor (communicating by CAN) are displayed and its back ground color is “White”.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Above state remains unchanged while monitoring for longer than 1 minute.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Abnormal
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Even one of connected control modules / sensor (communicating by CAN) is not displayed.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Background color for names of control modules / sensor (communicating by CAN) is displayed in “Gray” or “Light blue”.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Background color for names of control modules / sensor (communicating by CAN) is changed to “Gray” (the numbers of control modules / sensor decrease) or “Light blue” (the numbers of control modules / sensor increase).
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+“Communication Bus Check” cannot be executed.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div>

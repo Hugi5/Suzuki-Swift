@@ -1,0 +1,31 @@
+&#13;<div class="servinfo" id="ASPAP70BA321003">&#13;<div class="scnbr">10C</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Descripción del procedimiento de arranque del motor
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASPAP70BA321003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Si la pila del mando a distancia está agotada, hay un problema en el sistema o se ha desactivado el sistema de arranque por pulsación sin llave, el procedimiento de arranque del motor es el siguiente.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Cuando se pisa el pedal del embrague, el módulo de control de arranque sin llave emite una señal de la luz indicadora PUSH a través de la comunicación CAN.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Pulse el interruptor del motor.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+El módulo de control de arranque sin llave envía una señal de la luz indicadora PUSH y del inmovilizador a través de la comunicación CAN.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Coloque el mando a distancia en el interruptor del motor durante unos 2 segundos mientras la luz indicadora PUSH del juego de instrumentos parpadea.
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+El módulo de control de arranque sin llave lee el código del transpondedor del mando a distancia mediante la antena de bobina del inmovilizador equipada en el interruptor del motor.
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+El relé de control del motor de arranque pasa a la posición ON y el motor de arranque se pone en marcha, se emite una solicitud de desbloqueo de la dirección a la unidad de bloqueo de la dirección mediante la comunicación en serie y se envía un mensaje al ECM para que el motor solo se pueda arrancar cuando el código del transpondedor se corresponda con el código registrado.
+</div> 
+&#13;<div class="s1"><span class="s1num">7)</span>
+Si el código del transpondedor no se corresponde con el código registrado, el módulo de control de arranque sin llave no activa el relé de control del motor de arranque e impide el funcionamiento de dicho motor.
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="444px" width="600px"><param name="movie" value="assets/image/I9P60A/I9P60AA32001S.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA32001S.swf" quality="high" type="application/x-shockwave-flash" height="444px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA32001S.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div></div> 
+</div>

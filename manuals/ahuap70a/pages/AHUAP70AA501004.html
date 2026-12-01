@@ -1,0 +1,189 @@
+&#13;<div class="servinfo" id="AHUAP70AA501004">&#13;<div class="scnbr">10E</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Kulcsnélküli motorindítási funkció leírása
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHUAP70AA501004','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AHUAP70AA501004001"> 
+&#13;<div class="title">
+Gyújtási üzemmód kapcsolási funkció
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+	Ha a motorindító gombot megnyomja, amikor a távirányító az utastérben van, és a tengelykapcsoló pedált felengedi, a kulcsnélküli indítás vezérlőmodul összehasonlítja a távirányítótól kapott azonosító kódot a kulcsnélküli indítás vezérlőmodulban regisztrált azonosító kóddal. Ha az azonosító kódok egyeznek, a kulcsnélküli indítás vezérlőmodul vezérli az ACC, IG1 és IG2 relék be-/kikapcsolását a motorindító kapcsoló működésének megfelelően, amikor a gyújtási módot a következők szerint kapcsolja: “OFF” → “ACC” → “ON” (álló motor) → “OFF”. Ha a gyújtási üzemmód „ACC”, kigyullad az ACC visszajelző lámpa a műszeregységen. „ON” üzemmódban (álló motor mellett) az ON visszajelző lámpa kigyullad a műszeregységen.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+	Az alábbi táblázat bemutatja a gyújtási mód átmenetét a motorindító kapcsoló működtetésének megfelelően. Egyetlen nyíl jelzi az átmenetet, ha egyszer nyomja meg a motorindító kapcsolót.
+<br/> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Vészhelyzet kivételével ne állítsa le a motort haladás közben.
+</div> 
+</div></div> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="301px" width="599px"><param name="movie" value="assets/image/IAP70A/IAP70AA50001H.swf"/><param name="quality" value="high"/><embed src="assets/image/IAP70A/IAP70AA50001H.swf" quality="high" type="application/x-shockwave-flash" height="301px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70AA50001H.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%" align="center"><col width="4%"/><col width="47%"/><col width="4%"/><col width="44%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Mindig vált
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+[C]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Csak akkor vált, ha a jármű áll.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[B]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Csak akkor vált, ha a távirányítótól érkező azonosító kód egyezik
+ 
+</td> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+[D]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Haladás közben (akkor vált, amikor a motorindító kapcsolót hosszan lenyomja)
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70AA501004002"> 
+&#13;<div class="title">
+Motorindítási funkció
+</div> 
+&#13;<div class="ptxt">
+A motor elindításának módja a következő.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+A tengelykapcsoló benyomott állapotában a kulcsnélküli indítás vezérlőmodulja (1) a műszeregység PUSH visszajelző lámpájának aktiválására vonatkozó parancsjelet küld CAN kommunikáció útján a műszeregységhez (2).
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Ha a vezető megnyomja a motorindító kapcsolót (3), miközben a távirányító (4) nála van, a a motorindító kapcsoló jele a kulcsnélküli vezérlőmodulhoz továbbítódik.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+A kulcsnélküli indítás vezérlőmodul aktiválja a középső belső antennát (5), hogy parancsjelet küldjön a távirányítónak.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+A távirányító megkapja a parancsjelet és azonosító kódot küld a kulcsnélküli indítás vezérlőmodulnak a kulcsnélküli ajtónyitó rendszer vevőjén (6) keresztül.
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+A kulcsnélküli indításvezérlő modul összehasonlítja a távirányító által elküldött azonosító kódot a kulcsnélküli indításvezérlő modulban regisztrált azonosító kóddal. Ha az azonosító kód egyezik, a kulcsnélküli indítás vezérlőmodul leadja a kormányzár kioldás parancsjelet a kormányzár egységnek (7). Ugyanakkor motorindítási jelet küld az ECM-nek (8) és bekapcsolja az indítómotor vezérlőrelét, aktiválva az indítómotort (9). Ez lehetővé teszi a kormányzár kioldását és a motor elindítását.
+&#13;<div class="fig" style="margin-left:-25px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="304px" width="599px"><param name="movie" value="assets/image/I9P60A/I9P60AA50004.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50004.swf" quality="high" type="application/x-shockwave-flash" height="304px" width="599px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50004.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="83%" align="center"><col width="9%"/><col width="91%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Jelfolyam "1"-től "5"-ig az 1) - 5) lépéshez kapcsolódóan.
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AHUAP70AA501004003"> 
+&#13;<div class="title">
+Működési terület
+</div> 
+&#13;<div class="ptxt">
+A motor akkor indítható el, ha a távirányító a középső belső antenna észlelési területén (1) belül van.
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Lehetséges, hogy a kulcsnélküli motorindítás funkció nem működik, ha a távirányító a műszerfalon, a tárolórekeszek egyikében, a vezető- vagy utasoldali lábtér környékén, az ajtózsebben, a csomagtérben stb. található.
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="230px" width="368px"><param name="movie" value="assets/image/I9P60A/I9P60AA50005.swf"/><param name="quality" value="high"/><embed src="assets/image/I9P60A/I9P60AA50005.swf" quality="high" type="application/x-shockwave-flash" height="230px" width="368px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9P60A/I9P60AA50005.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+&#13;<div class="callout"> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="46%" align="center"><col width="16%"/><col width="84%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="ct_cell" style="border-top-width:2px;border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="ct_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+
+Középső belső antenna
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHUAP70AA501004004"> 
+&#13;<div class="title">
+A motort nem lehet elindítani
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Ha a távirányító nincs az utastérben, illetve csak nem regisztrált távirányító található az utastérben, a kulcsnélküli indítás vezérlőmodulja indításgátló visszajelző lámpa parancsjelet, PUSH visszajelző lámpa parancsjelet és figyelmeztető csipogó parancsjelet küld a műszeregységnek CAN kommunikáció segítségével, ezzel figyelmeztetve a vezetőt. Ugyanakkor kikapcsolja az ACC, IG1, IG 2 és indítómotor vezérlőreléket, letiltva a gyújtási mód átkapcsolását és az indítómotor aktiválását.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Ha a távirányító eleme lemerült, vagy a rendszer meghibásodott, biztonsági megoldásként a motor elindítható a távirányító motorindítóra helyezésével. 
+<a class="titleoff" href="javascript: xref('AHUAP70AA321003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+<br/> 
+ 
+</div> 
+</div> 
+</div>

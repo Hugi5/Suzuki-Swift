@@ -1,0 +1,253 @@
+&#13;<div class="servinfo" id="AENCP70A7211003">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+A/C Operation Description at ECM
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AENCP70A7211003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Upon receiving A/C switch ON signal from HVAC control unit, ECM controls A/C compressor relay and radiator (condenser) cooling fan relay as described in the table below.
+</div> 
+&#13;<div class="ptxt">
+The A/C switch ON signal is sent from the HVAC control unit to BCM. Then it is transmitted to ECM as A/C request signal through CAN. For CAN communication system, refer to 
+<a href="javascript: xref('AENCP70AA801001')">Communication System Description</a>
+.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="14%"/><col width="14%"/><col width="14%"/><col width="57%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Control item
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Input sensor (or signal)
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Description
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" rowspan="8" class="t_cell" style="border-left-width:2px;"> 
+
+A/C Compressor relay control
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Evaporator temperature control
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Evaporator temperature sensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM controls A/C compressor by turning A/C compressor relay ON/OFF according to request signal from BCM. BCM sends the signal based on the signal from evaporator temperature sensor to prevent evaporator from being frozen.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control during low engine speed
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell"> 
+
+CKP sensor (engine rpm)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM stops A/C compressor by turning A/C compressor relay OFF according to signal from CKP sensor (engine rpm) so as to prevent engine from stalling while engine speed is low.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control during high engine speed
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM stops A/C compressor by turning A/C compressor relay OFF according to signal from CKP sensor (engine rpm) so as to prevent A/C compressor from over-revolution while engine speed is high.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control at engine start
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM stops A/C compressor temporarily by turning A/C compressor relay OFF according to signals from CKP sensor (engine rpm) and others so as to ensure stable engine idling speed immediately after engine start.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control at abnormal refrigerant pressure
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+A/C refrigerant pressure sensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+ECM stops A/C compressor by turning A/C compressor relay OFF according to signal from A/C refrigerant pressure sensor so as to protect system when refrigerant pressure is abnormal.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM stops A/C compressor by turning A/C compressor relay OFF when A/C refrigerant pressure sensor malfunctions.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control during acceleration
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Accelerator pedal position sensor and wheel speed sensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+ECM stops A/C compressor temporarily by turning A/C compressor relay OFF according to signal from accelerator pedal position sensor so as to ensure acceleration while accelerator pedal is fully depressed regardless of vehicle speed.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM stops A/C compressor temporarily by turning A/C compressor relay OFF according to signal from throttle position sensor so as to ensure acceleration when accelerator pedal is depressed more than specification while vehicle speed is low.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control at high engine coolant temperature
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+ECT sensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+ECM stops A/C compressor by turning A/C compressor relay OFF according to signal from ECT sensor so as to prevent overheating when engine coolant temperature is higher than specified level.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM stops A/C compressor by turning A/C compressor relay OFF when ECT sensor malfunctions.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Control atshortage ofbrake boostervacuum (CVTmodel)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Brake boosterswitch
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM stops A/C compressor by turning A/C compressor relay OFFaccording to signal from brake booster switch so as to preventshortage of brake booster vacuum.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Radiator (condenser) cooling fan relay control
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;"> 
+
+A/C refrigerant pressure sensor and wheel speed sensor
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+ECM drives radiator cooling fan in low or high speed mode under following conditions by turning radiator cooling fan relays No.1, No.2 and No.3 ON/OFF according to signals from A/C refrigerant pressure sensor and wheel speed sensor when A/C compressor relay is ON.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Low speed mode (Radiator cooling fan relay No.1 ON)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Vehicle speed is less than specified range
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Vehicle speed is more than specified range and refrigerant pressure more than specified range
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Wheel speed sensor malfunction is not detected
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+High speed mode (Radiator cooling fan relays No.1, No.2 and No.3 ON)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Refrigerant pressure more than specified range
+<br/> 
+ 
+</div> 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div>

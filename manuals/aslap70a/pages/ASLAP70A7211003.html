@@ -1,0 +1,236 @@
+&#13;<div class="servinfo" id="ASLAP70A7211003">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Popis činnosti klimatizácie v ECM
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASLAP70A7211003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+Keď ECM prijme signál na zapnutie spínača klimatizácie z riadiacej jednotky HVAC, zreguluje relé kompresora klimatizácie a relé ventilátora chladiča (kondenzátora) podľa tabuľky uvedenej nižšie.
+</div> 
+&#13;<div class="ptxt">
+Signál zapnutia spínača klimatizácie je odoslaný z riadiacej jednotky HVAC do BCM. Potom sa prenesie do ECM ako požiadavka na signál klimatizácie cez CAN. Komunikačný systém CAN je popísaný v časti 
+<a href="javascript: xref('ASLAP70AA801001')">Popis komunikačného systému</a>
+.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="14%"/><col width="14%"/><col width="14%"/><col width="57%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Regulovaná položka
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Vstupný snímač (alebo signál)
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Popis
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" rowspan="7" class="t_cell" style="border-left-width:2px;"> 
+
+Regulácia relé kompresora klimatizácie
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regulácia teploty výparníka
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Snímač teploty výparníka
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM riadi kompresor klimatizácie zapnutím/vypnutím relé kompresora klimatizácie podľa požiadavky na signál z BCM. BCM odošle signál na základe signálu snímača teploty výparníka, aby predišiel zamrznutiu výparníka.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regulácia počas nízkych otáčok motora
+ 
+</td> 
+&#13;<td valign="top" align="left" rowspan="3" class="t_cell"> 
+
+Snímač CKP (otáčok motora)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM zastaví kompresor klimatizácie otočením relé kompresora klimatizácie do polohy OFF podľa signálu zo snímača CKP (otáčok motora), aby sa zabránilo preťaženiu motora pri jeho nízkych otáčkach.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regulácia počas vysokých otáčok motora
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM zastaví kompresor klimatizácie otočením relé kompresora klimatizácie do polohy OFF podľa signálu zo snímača CKP (otáčok motora), aby sa zabránilo pretočeniu motora pri jeho vysokých otáčkach.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regulácia pri štarte motora
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+ECM zastaví kompresor klimatizácie otočením relé kompresora klimatizácie do polohy OFF podľa signálu zo snímača CKP (otáčok motora) a ostatných snímačov tak, aby sa okamžite po štarte motora zaistili stabilné voľnobežné otáčky motora.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regulácia pri nezvyčajnom tlaku chladiacej zmesi
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Snímač tlaku chladiacej zmesi klimatizácie
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+ECM zastaví kompresor klimatizácie otočením relé kompresora klimatizácie do polohy OFF podľa signálu zo snímača tlaku chladiacej zmesi klimatizácie tak, aby sa pri nezvyčajnom tlaku chladiacej zmesi ochránil celý systém.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM zastaví kompresor klimatizácie otočením relé kompresora klimatizácie do polohy OFF, ak nastane porucha snímača tlaku chladiacej zmesi klimatizácie.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regulácia počas zrýchľovania
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Snímač polohy plynového pedálu a snímač otáčok kolesa
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+ECM zastaví kompresor klimatizácie dočasne otočením relé kompresora klimatizácie do polohy OFF na základe signálu zo snímača polohy plynového pedálu, aby sa tak zaistila akcelerácia, ak je škrtiaca klapka úplne otvorená bez ohľadu na rýchlosť vozidla.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM zastaví kompresor klimatizácie dočasne otočením relé kompresora klimatizácie do polohy OFF na základe signálu zo snímača polohy škrtiacej klapky, aby sa tak zaistila akcelerácia, keď je škrtiaca klapka otvorená viac, ako je predpis, pri nízkej rýchlosti vozidla.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Regulácia pri vysokej teplote chladiacej kvapaliny motora
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+
+Snímač teploty chladiacej kvapaliny
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+ECM zastaví kompresor klimatizácie otočením relé kompresora klimatizácie do polohy OFF podľa signálu zo snímača ECT, aby sa zabránilo prehriatiu motora, keď je teplota chladiacej kvapaliny motora vyššia, ako je predpis.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+ECM zastaví kompresor klimatizácie otočením relé kompresora klimatizácie do polohy OFF, ak nastane porucha snímača ECT.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Regulácia relé ventilátora chladiča (kondenzátora)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;"> 
+
+Snímač tlaku chladiacej zmesi klimatizácie a snímač otáčok kolesa
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+ECM poháňa ventilátor chladiča v nízkom alebo vysokom režime na základe nasledovných podmienok, a to otočením relé ventilátora chladiča č. 1, č. 2 a č. 3 do polohy ON/OFF na základe signálov zo snímača tlaku chladiacej zmesi klimatizácie a snímača otáčok kolesa, keď je relé kompresora klimatizácie v polohe ON.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Režim nízkej rýchlosti (relé ventilátora chladiča č. 1 v polohe ON)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Rýchlosť vozidla je nižšia ako predpis
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Rýchlosť vozidla je vyššia ako predpis a tlak chladiacej zmesi je vyšší ako predpis
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Nezistila sa porucha snímača otáčok kolesa
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Režim vysokej rýchlosti (relé ventilátora chladiča č. 1, č. 2 a č. 3 v polohe ON)
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Tlak chladiacej zmesi nad predpísaný rozsah
+<br/> 
+ 
+</div> 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div>

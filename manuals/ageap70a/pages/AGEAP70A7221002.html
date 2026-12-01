@@ -1,0 +1,148 @@
+&#13;<div class="servinfo" id="AGEAP70A7221002">&#13;<div class="scnbr">7B</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Beschreibung der HVAC-Steuerung
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AGEAP70A7221002','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="servinfosub" id="AGEAP70A7221002001"> 
+&#13;<div class="title">
+Temperaturregelung
+</div> 
+&#13;<div class="ptxt">
+Das HVAC-Steuermodul errechnet die Ziel-Temperaturregelungsklappen-Position, basierend auf Signalen des Temperaturreglers, des Innentemperatursensors, des Außentemperatursensors und des Solarsensors und steuert das Stellglied für Temperaturregelung so, dass die aktuelle Temperaturregelungsklappen-Position an die gewünschte Position angepasst wird.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70A7221002002"> 
+&#13;<div class="title">
+Lüfterdrehzahlsteuerung
+</div> 
+&#13;<div class="ptxt">
+Das HVAC-Steuermodul errechnet die Soll-Gebläsedrehzahl, basierend auf Signalen des Temperaturreglers, des Innentemperatursensors, des Außentemperatursensors, des ECT-Sensors und des Solarsensors, vergleicht diese mit der aktuellen Gebläsestärke im Gebläsemotorregler und steuert die Gebläsestärke so, dass sie an die gewünschte Stärke angepasst wird.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70A7221002003"> 
+&#13;<div class="title">
+Luftstromregelung
+</div> 
+&#13;<div class="ptxt">
+Das HVAC-Steuermodul errechnet die Ziel-Temperaturreglerklappen-Position, basierend auf Signalen des Temperaturreglers, des Innentemperatursensors, des Außentemperatursensors, des ECT-Sensors und des Solarsensors. Unter Verwendung der Ziel-Temperaturregelungsklappen-Position berechnet das Modul dann die Ziel-Luftstromregelklappen-Position und steuert das Stellglied für Luftstromreglung, so dass die Zielposition der Klappen erreicht wird.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70A7221002004"> 
+&#13;<div class="title">
+Luftzufuhr-Positionssteuerung
+</div> 
+&#13;<div class="ptxt">
+Das HVAC-Steuermodul erfasst die Position der Luftansaugregelklappe anhand der Signale vom Temperaturregler, Innentemperatursensor, Außentemperatursensor und Solarsensor und regelt die Position der Luftansaugregelklappe, um eine der folgenden Stellungen zu wählen.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+FRISCHLUFT-Stellung (FRE)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+UMLUFT-Stellung (REC)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+MISCH-Stellung (MIX)
+<br/> 
+ 
+</div> 
+</div> 
+ 
+&#13;<div class="servinfosub" id="AGEAP70A7221002005"> 
+&#13;<div class="title">
+Steuerung des A/C-Kompressorrelais
+</div> 
+&#13;<div class="ptxt">
+Das HVAC-Steuermodul gibt das Einschaltsignal für den A/C-Schalter über das BCM an das ECM aus, wenn der Fahrzeugzustand die folgenden Bedingungen erfüllt.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+A/C-Schalter ist eingeschaltet
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Verdampfertemperatur liegt über dem Sollwert
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Es wird keine Störung im Verdampfer-Temperatursensor erfasst
+<br/> 
+ 
+</div> 
+&#13;<div class="ptxt">
+Die Kommunikation von ECM und BCM erfolgt über das CAN (Netzwerk für digitale Datenübertragung). (Genaue Angaben zur CAN-Kommunikation siehe 
+<a href="javascript: xref('AGEAP70AA801001')">Beschreibung des Kommunikationssystems</a>
+).
+</div> 
+&#13;<div class="ptxt">
+Das ECM schaltet das A/C-Kompressorrelais ein, wenn der Fahrzeugzustand die folgenden Bedingungen erfüllt.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Das Einschaltsignal für den A/C-Schalter geht ein
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Der A/C-Kältemitteldruck liegt im Sollbereich
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Die Motordrehzahl liegt im Sollbereich
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Die Motorkühlmitteltemperatur liegt unter dem Sollwert
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Die Drosselklappenöffnung liegt unter dem Sollwert
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Das Fahrzeug wird weder gestartet noch stark beschleunigt
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Es wird keine Störung des ECT-Sensors erfasst
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Es wird keine Störung des Drucksensors für A/C-Kältemittel erfasst
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70A7221002006"> 
+&#13;<div class="title">
+Kühlerlüfterrelaissteuerung
+</div> 
+&#13;<div class="ptxt">
+Das ECM schaltet das Kühlerlüfterrelais und das A/C-Kompressorrelais gleichzeitig ein.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AGEAP70A7221002007"> 
+&#13;<div class="title">
+Aufbau des HVAC-Systems
+</div> 
+&#13;<div class="ptxt">
+Siehe "Aufbau des HVAC-Systems" in 
+<a href="javascript: xref('AGEAP70A7211001')">Beschreibung des HVAC-Systems:Manuelle Ausführung</a>
+.
+</div> 
+</div> 
+</div>

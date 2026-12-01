@@ -1,0 +1,1189 @@
+&#13;<div class="servinfo" id="ASLAP70AA804004">&#13;<div class="scnbr">10H</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Riešenie problémov v prípade vypnutia komunikačnej zbernice
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('ASLAP70AA804004','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="ptxt">
+Nezabudnite vykonať 
+<a href="javascript: xref('ASLAP70AA804001')">Kontrola komunikácie CAN</a>
+ pred začatím diagnostiky.
+</div> 
+</div></div> 
+&#13;<div class="servinfosub" id="ASLAP70AA804004001"> 
+&#13;<div class="title">
+Schéma obvodu
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="538px" width="600px"><param name="movie" value="assets/image/IAP70A/IAP70AA80002.swf"/><param name="quality" value="high"/><embed src="assets/image/IAP70A/IAP70AA80002.swf" quality="high" type="application/x-shockwave-flash" height="538px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70AA80002.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="409px" width="600px"><param name="movie" value="assets/image/IAP70A/IAP70AA80003.swf"/><param name="quality" value="high"/><embed src="assets/image/IAP70A/IAP70AA80003.swf" quality="high" type="application/x-shockwave-flash" height="409px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70AA80003.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="7%"/><col width="38%"/><col width="4%"/><col width="29%"/><col width="4%"/><col width="17%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-top-width:2px;border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+Model so spínačom zapaľovania
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+3.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-top-width:2px;border-left-width:0px;"> 
+
+SDM
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-top-width:2px;border-right-width:0px;"> 
+
+9.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:0px;"> 
+
+Riadiaca jednotka ESP<sup class="sup">®</sup> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[B]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Model s bezkľúčovým štartovaním
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+4.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Riadiaca jednotka posilňovača riadenia
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+10.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+ECM
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[a] k [j]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Vedenie komunikácie CAN (vedenie s diagnostickým prietokom [a] až [j] podľa “Diagnosis Flow Selection Table”)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+5.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Riadiaca jednotka bezkľúčového štartovania (model s bezkľúčovým štartovaním)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+11.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+Ovládač CAN
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[k]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Pohľad konektora
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+6.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Snímač uhla natočenia volantu
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+12.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+J/C (G308)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+1.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Združený merač
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+7.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Riadiaca jednotka ohrevu, vetrania a klimatizácie (modely s klimatizáciou)
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+13.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-left-width:0px;"> 
+
+J/C (G309)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+2.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+DLC
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+
+8.
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+BCM
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:0px;"> 
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+ 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70AA804004002"> 
+&#13;<div class="title">
+Postup diagnostiky
+</div> 
+&#13;<div class="ptxt">
+Keď je detekované “CAN Communication Bus Off” v ktorejkoľvek riadiacej jednotke, alebo ak nie je možná komunikácia so všetkými riadiacimi jednotkami/snímačom s CAN pomocou skenovacieho nástroja SUZUKI, skontrolujte nasledovné.
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Spínač zapaľovania prepnite do polohy OFF (vyp.) a pripojte osciloskop alebo skenovacie zariadenie SUZUKI.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Pomocou osciloskopu alebo funkcie osciloskopu skenovacieho zariadenia SUZUKI, pozorujte krivku na nasledovné stavy so spínačom zapaľovania v polohe ON.
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="18%"/><col width="18%"/><col width="64%"/> 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Kanál
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;"> 
+
+Sonda
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Č. svorky
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" rowspan="2" class="t_cell" style="border-left-width:2px;"> 
+
+1
+ 
+</td> 
+&#13;<td valign="top" align="center" class="t_cell"> 
+
++
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+G211-11 
+<a class="titleoff" href="javascript: xref('ASLAP70AA802001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="center" class="t_cell"> 
+
+–
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Uzemnenie
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" rowspan="2" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+2
+ 
+</td> 
+&#13;<td valign="top" align="center" class="t_cell"> 
+
++
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+G211-3 
+<a class="titleoff" href="javascript: xref('ASLAP70AA802001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+–
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Uzemnenie
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div></div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Porovnajte zistený priebeh signálu s priebehom uvedeným v časti Refereknčná krivka. Nájdite najpodobnejšiu krivku a identifikujte poruchový systém a príčinu poruchy. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Vykonajte riešenie problémov. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004006')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</div> 
+ 
+&#13;<div class="servinfosub" id="ASLAP70AA804004003"> 
+&#13;<div class="title">
+Referenčná krivka
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Nižšie uvedená tabuľka zobrazuje krivky zistené funkciou osciloskopu skenovacieho nástroja SUZUKI. Sú poskytnuté ako referenčné príklady.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Krivky v “Príkladoch“ sú vbyrané príklady kriviek komunikácie CAN, keď sa vyskytne abnormalita. Tieto krivky však nemusia byť úplne presné ako zistené krivky. Ak chcete preto stanoviť obsah nezvyčajnosti, vyberte si krivku, ktorá je najpodobnejšia krivke spozorovanej v 
+<a href="javascript: xref('ASLAP70AA804004005')">Príklady nezvyčajných kriviek</a>
+.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="ASLAP70AA804004004"> 
+&#13;<div class="title">
+Normálna krivka
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="4%"/><col width="29%"/><col width="4%"/><col width="38%"/><col width="25%"/> 
+ 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" colspan="4" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Normálna krivka
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Popis
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" colspan="4" class="t_cell" style="border-left-width:2px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="301px" width="499px"><param name="movie" value="assets/image/I7N301/I7N301A81005.swf"/><param name="quality" value="high"/><embed src="assets/image/I7N301/I7N301A81005.swf" quality="high" type="application/x-shockwave-flash" height="301px" width="499px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7N301/I7N301A81005.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" rowspan="4" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Referenčné napätie signálu CAN High aj signálu CAN Low je 2,5 V. Krivka signálu CAN High je 2,5 - 3,5 V a signál CAN Low je 2,5 - 1,5 V.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[A]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Úroveň uzemnenia každého kanála
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+[D]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Krivka kanálu 1 (vysoký signál CAN)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-left-width:2px;"> 
+
+[B]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+VOLT/DIV každého kanála
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;"> 
+
+[E]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:0px;"> 
+
+Krivka kanálu 2 (nízky signál CAN)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;border-left-width:2px;"> 
+
+[C]:
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+
+Time/div každého kanála
+ 
+</td> 
+&#13;<td valign="top" align="right" class="t_cell" style="border-right-width:0px;border-bottom-width:2px;"> 
+ 
+  
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:0px;"> 
+ 
+  
+ </td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804004005"> 
+&#13;<div class="title">
+Príklady nezvyčajných kriviek
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="19%"/><col width="28%"/><col width="29%"/><col width="24%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" rowspan="2" class="t_cell" style="border-top-width:2px;border-bottom-width:2px;border-left-width:2px;"> 
+
+Možná príčina
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="2" class="t_cell" style="border-top-width:2px;"> 
+
+Charakteristická krivka
+ 
+</th> 
+&#13;<th valign="top" align="center" rowspan="2" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-bottom-width:2px;"> 
+
+Popis
+ 
+</th> 
+</tr> 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell"> 
+
+Vysoký signál CAN
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell"> 
+
+Nízky signál CAN
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Skrat k uzemneniu
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="275" width="206"><param name="movie" value="assets/image/I7N301/I7N301A81007.swf"/><param name="quality" value="high"/><embed src="assets/image/I7N301/I7N301A81007.swf" quality="high" type="application/x-shockwave-flash" height="275" width="206"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7N301/I7N301A81007.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="275" width="210"><param name="movie" value="assets/image/I7N301/I7N301A81008.swf"/><param name="quality" value="high"/><embed src="assets/image/I7N301/I7N301A81008.swf" quality="high" type="application/x-shockwave-flash" height="275" width="210"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7N301/I7N301A81008.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+ 
+<span class="bold">
+V prípade, že je obvod vysokého signálu CAN skratovaný k obvodu uzemnenia:
+</span> 
+<br/> 
+
+Oba signály, vysoký aj nízky, CAN sú na úrovni uzemnenia (0 V).
+<br/> 
+ 
+<span class="bold">
+V prípade, že je obvod nízkeho signálu CAN skratovaný k obvodu uzemnenia:
+</span> 
+<br/> 
+
+Referenčná hodnota vysokého, ako aj nízkeho signálu CAN je hodnota uzemnenia (0 V) a krivka vysokého signálu CAN sa mení nepravidelne.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Vysoký signál CAN: Medzi 0 V a 3 V
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Nízky signál CAN: Pevne na 0 V
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Otvorené
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><img src="assets/image/I8G001/I8G001A80004.jpg" width="206" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I8G001/I8G001A80004.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><img src="assets/image/I8G001/I8G001A80005.jpg" width="210" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I8G001/I8G001A80005.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+ 
+<span class="bold">
+V prípade, že je vodič vysokého signálu CAN prerušený
+</span> 
+<br/> 
+
+Referenčné napätie vysokého aj nízkeho signálu CAN je 2,5 V a tieto krivky sa menia nepravidelne.
+<br/> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Vysoký signál CAN: Medzi 3,5 V a 1,0 V
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Nízky signál CAN: Medzi 2,5 V a 1,0 V
+<br/> 
+ 
+</div> 
+ 
+<span class="bold">
+V prípade, že je vodič nízkeho signálu CAN prerušený
+</span> 
+<br/> 
+
+Referenčné napätie vysokého aj nízkeho signálu CAN je 2,5 V a tieto krivky sa menia nepravidelne.
+ 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Vysoký signál CAN: Medzi 2,5 V a 4,0 V
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Nízky signál CAN: Medzi 1,5 V a 4,0 V
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Skratovaný k obvodu napájania (12 V)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><img src="assets/image/I8G001/I8G001A80006.jpg" width="206" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I8G001/I8G001A80006.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="275" width="210"><param name="movie" value="assets/image/I7N301/I7N301A81011.swf"/><param name="quality" value="high"/><embed src="assets/image/I7N301/I7N301A81011.swf" quality="high" type="application/x-shockwave-flash" height="275" width="210"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7N301/I7N301A81011.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+ 
+<span class="bold">
+V prípade, že je obvod vysokého signálu CAN skratovaný k obvodu napájania (12 V)
+</span> 
+<br/> 
+
+Vysoký signál CAN je pevný na 12 V a nízky signál CAN sa mení nepravidelne medzi 12 V a 2 V.
+<br/> 
+ 
+<span class="bold">
+V prípade, že je obvod nízkeho signálu CAN skratovaný k obvodu napájania (12 V)
+</span> 
+<br/> 
+
+Oba signály, vysoký aj nízky, CAN sú na úrovni 12 V.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Skratovaný k obvodu napájania (5 V)
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><img src="assets/image/I8G001/I8G001A80007.jpg" width="206" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I8G001/I8G001A80007.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="275" width="210"><param name="movie" value="assets/image/I8T201/I8T201A80010.swf"/><param name="quality" value="high"/><embed src="assets/image/I8T201/I8T201A80010.swf" quality="high" type="application/x-shockwave-flash" height="275" width="210"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I8T201/I8T201A80010.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+ 
+<span class="bold">
+V prípade, že je obvod vysokého signálu CAN skratovaný k obvodu napájania (5 V)
+</span> 
+<br/> 
+
+Referenčné napätie vysokého aj nízkeho signálu CAN je 5,0 V a tieto krivky sa menia nepravidelne.
+<br/> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Vysoký signál CAN: Medzi 5,5 V a 4,5 V
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Nízky signál CAN: Medzi 5,0 V a 1,5 V
+<br/> 
+ 
+</div> 
+ 
+<span class="bold">
+V prípade, že je obvod nízkeho signálu CAN skratovaný k obvodu napájania (5 V)
+</span> 
+<br/> 
+
+Referenčné napätie (5) je 5 V a tej istej fázy, ako je vysoký aj nízky signál CAN a ich krivky sa menia nepravidelne od 5 V do 2,5 V.
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+V prípade, že sú obvody vysokého signálu CAN a nízkeho signálu CAN skratované navzájom
+ 
+</td> 
+&#13;<td valign="top" align="left" colspan="2" class="t_cell" style="border-bottom-width:2px;"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="275" width="416"><param name="movie" value="assets/image/I7N301/I7N301A81014.swf"/><param name="quality" value="high"/><embed src="assets/image/I7N301/I7N301A81014.swf" quality="high" type="application/x-shockwave-flash" height="275" width="416"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7N301/I7N301A81014.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+ </td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Oba signály, vysoký aj nízky, CAN sú na úrovni takmer 2,5 V.
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70AA804004006"> 
+&#13;<div class="title">
+Riešenie problémov
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Pred diagnostikou problému sa uistite, že ste skontrolovali zariadenie vozidla v servise, rovnako aj riadiace jednotky a snímač pripojené k vedeniu komunikácie CAN.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Pred použitím skenovacieho nástroja SUZUKI si pozorne prečítajte prevádzkový manuál, aby ste vedeli, ako ho používať.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Pri vykonávaní „Kontrola komunikačnej zbernice“ pomocou skenovacieho nástroja Suzuki v tomto riešení problémov, obráťte sa na 
+<a href="javascript: xref('ASLAP70AA804004024')">Kontrola posúdenia komunikačnej zbernice</a>
+ .
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<table width="98%" class="diagtest" cellspacing="0px" id="ASLAP70AA804004007">&#13;<tr><th width="50px">Step</th><th width="45%">Action</th><th width="25%">Yes</th><th width="25%">No</th></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804004008">1</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikačného obvodu CAN
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Na akumulátore odpojte kábel záporného (-) pólu.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte konektory zo všetkých nasledovných riadiacich jednotiek a snímača komunikujúcich cez CAN. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA802001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte, či je pripojenie svorky na každom vedení CAN všetkých konektorov riadiacich jednotiek (komunikujúcich cez CAN), snímača a DLC správne.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Ak sú pripojenia v poriadku, skontrolujte nasledovné body každého obvodu komunikácie CAN na základe výsledkov nájdených v kroku 2) v 
+<a href="javascript: xref('ASLAP70AA804004002')">Postup diagnostiky</a>
+ .
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Obvod prerušený
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Skrat k obvodu napájania
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Skratované k uzemneniu
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Skratovaný k vodiču komunikácie CAN
+<br/> 
+ 
+</div></div>&#13;<div class="question">
+Je v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Prejdite na krok 2.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Opravte alebo vymeňte poškodený káblový zväzok.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804004009">2</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola ukončovacieho odporu ECM
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Pripojte konektor „E01“ k riadiacej jednotke motora.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odmerajte napätie medzi svorkami “E24-2” a “E24-16” konektora riadiacej jednotky ESP<sup class="sup">®</sup>.
+</div>&#13;<div class="question">
+Je odpor 114 - 134 Ω?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Prejdite na krok 3.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vymeňte ECM a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A1306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804004010">3</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola ukončujúceho odporu združeného merača
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Pripojte konektor k združenému meraču.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odmerajte odpor medzi svorkami DLC “G211-11” a “G211-3”.
+</div>&#13;<div class="question">
+Je odpor 114 - 134 Ω?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Prejdite na krok 4.
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vymeňte združený merač a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A9306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804004012">4</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikácie združeného merača, riadiacej jednotky P/S, BCM, riadiacej jednotky ESP®, ECM a riadiacej jednotky bezkľúčového štartovania.
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Pripojte konektory k riadiacej jednotke P/S, BCM, riadiacej jednotke ESP<sup class="sup">®</sup> a riadiacej jednotke bezkľúčového štartovania (model s bezkľúčovým štartovaním).
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Pripojte kábel záporného (-) pólu k akumulátoru.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Nastavte zapaľovanie na „ON (ZAP)“.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Na skenovacom nástroji SUZUKI vyberte režim Kontrola komunikácie zbernice v časti Kontrola zbernice.
+</div>&#13;<div class="test1"><span class="test1num">5)</span>
+Skontrolujte, či je komunikácia normálna pre združený merač, riadiacu jednotku P/S, BCM, riadiacu jednotku ESP<sup class="sup">®</sup>, ECM a riadiacu jednotku bezkľúčového štartovania (model s bezkľúčovým štartovaním). 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004024')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Je komunikácia v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vykonajte “Kontrolu komunikácie” podľa pripojenej riadiacej jednotky/snímača. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004019')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Prejdite na krok 5.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804004013">5</td>&#13;<td class="testaction">&#13;<div class="title">
+KOntrola komunikácie riadiacej jednotky posilňovača riadenia
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Nastavte zapaľovanie na „OFF (VYP)“.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte prípojku riadiacej jednotky posilňovača riadenia „G50“.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Skontrolujte nasleovné koncovky riadiacej jednotky P/S pomocou servisných vodičov.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+medzi koncovkami „G50-4“ a „G50-5“
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+medzi koncovkami „G50-7“ a „G50-6“
+<br/> 
+ 
+</div></div>&#13;<div class="test1"><span class="test1num">4)</span>
+Nastavte zapaľovanie na „ON (ZAP)“.
+</div>&#13;<div class="test1"><span class="test1num">5)</span>
+Na skenovacom nástroji SUZUKI vyberte režim Kontrola komunikácie zbernice v časti Kontrola zbernice.
+</div>&#13;<div class="test1"><span class="test1num">6)</span>
+Skontrolujte, či je komunikácia normálna pre združený merač, BCM, riadiacu jednotku ESP<sup class="sup">®</sup>, ECM a riadiacu jednotku bezkľúčového štartovania (model s bezkľúčovým štartovaním). 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004024')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Je komunikácia v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vymeňte riadiacu jednotku P/S a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A6306011')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Prejdite na krok 6.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804004014">6</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikácie BCM
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Nastavte zapaľovanie na „OFF (VYP)“.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte servisné vodiče od konektora riadiacej jednotky P/S a odpojte riadiacu jednotku P/S.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Odpojte nasledovné konektory od BCM.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Model so spínačom zapaľovania: konektory “G04” a “E04”
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Model s bezkľúčovým štartovaním: konektory “G05” a “E05”
+<br/> 
+ 
+</div></div>&#13;<div class="test1"><span class="test1num">4)</span>
+Pripojte nasledovné svorky konektorov BCM pomocou servisných vodičov.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Model so spínačom zapaľovania:
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+medzi svorkami “G04-2” a “E04-5”
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+medzi svorkami “G04-18” a “E04-12”
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Model s bezkľúčovým štartovaním:
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+medzi svorkami “G05-2” a “E05-6”
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+medzi svorkami “G05-1” a “E05-7”
+<br/> 
+ 
+</div> 
+</div></div>&#13;<div class="test1"><span class="test1num">5)</span>
+Nastavte zapaľovanie na „ON (ZAP)“.
+</div>&#13;<div class="test1"><span class="test1num">6)</span>
+Na skenovacom nástroji SUZUKI vyberte režim Kontrola komunikácie zbernice v časti Kontrola zbernice.
+</div>&#13;<div class="test1"><span class="test1num">7)</span>
+Skontrolujte, či je komunikácia normálna pre združený merač, riadiacu jednotku P/S, riadiacu jednotku ESP<sup class="sup">®</sup>, ECM a riadiacu jednotku bezkľúčového štartovania (model s bezkľúčovým štartovaním). 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004024')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Je komunikácia v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vymeňte BCM a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA206003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Prejdite na krok 7.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804004016">7</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikácie riadiacej jednotky ESP®
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Nastavte zapaľovanie na „OFF (VYP)“.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojre servisné vodiče od konektorov BCM a potom pripojte konektory k BCM.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Odpojte konektor riadiacej jednotky ESP<sup class="sup">®</sup>.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Skontrolujte nasleovné koncovky riadiacej jednotky ESP<sup class="sup">®</sup> pomocou servisných vodičov.
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+medzi svorkami “E24-1” a “E24-2”
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+medzi svorkami “E24-15” a “E24-16”
+<br/> 
+ 
+</div></div>&#13;<div class="test1"><span class="test1num">5)</span>
+Nastavte zapaľovanie na „ON (ZAP)“.
+</div>&#13;<div class="test1"><span class="test1num">6)</span>
+Na skenovacom nástroji SUZUKI vyberte režim Kontrola komunikácie zbernice v časti Kontrola zbernice.
+</div>&#13;<div class="test1"><span class="test1num">7)</span>
+Skontrolujte, či je komunikácia normálna pre združený merač, riadiacu jednotku P/S, BCM, ECM a riadiacu jednotku bezkľúčového štartovania (model s bezkľúčovým štartovaním). 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004024')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Je komunikácia v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Vymeňte riadiacu jednotku ESP<sup class="sup">®</sup> a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A4606005')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Prejdite na krok 8.
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804004017">8</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikácie združeného merača
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Nastavte zapaľovanie na „OFF (VYP)“.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Odpojte servisné vodiče od konektora riadiacej jednotky ESP<sup class="sup">®</sup> a potom pripojte konektor riadiacej jednotky ESP<sup class="sup">®</sup>.
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Vymeňte združený prístroj. 
+<a class="titleoff" href="javascript: xref('ASLAP70A9306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Nastavte zapaľovanie na „ON (ZAP)“.
+</div>&#13;<div class="test1"><span class="test1num">5)</span>
+Na skenovacom nástroji SUZUKI vyberte režim Kontrola komunikácie zbernice v časti Kontrola zbernice.
+</div>&#13;<div class="test1"><span class="test1num">6)</span>
+Skontrolujte, či je komunikácia normálna pre riadiacu jednotku P/S, BCM, riadiacu jednotku ESP<sup class="sup">®</sup>, ECM a riadiacu jednotku bezkľúčového štartovania (model s bezkľúčovým štartovaním). 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004024')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Je komunikácia v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Koniec. (porucha združeného merača.)
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="paragroup"> 
+&#13;<div class="ptxt">
+Model so spínačom zapaľovania: Vymeňte ECM a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A1306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+&#13;<div class="ptxt">
+Model s bezkľúčovým štartovaním: Prejdite na krok 9.
+</div> 
+</div> 
+</td></tr>&#13;<tr>&#13;<td class="teststepnum" id="ASLAP70AA804004018">9</td>&#13;<td class="testaction">&#13;<div class="title">
+Kontrola komunikácie ECM
+</div>&#13;<div class="test1"><span class="test1num">1)</span>
+Nastavte zapaľovanie na „OFF (VYP)“.
+</div>&#13;<div class="test1"><span class="test1num">2)</span>
+Vymeňte ECM. 
+<a class="titleoff" href="javascript: xref('ASLAP70A1306001')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="test1"><span class="test1num">3)</span>
+Nastavte zapaľovanie na „ON (ZAP)“.
+</div>&#13;<div class="test1"><span class="test1num">4)</span>
+Na skenovacom nástroji SUZUKI vyberte režim Kontrola komunikácie zbernice v časti Kontrola zbernice.
+</div>&#13;<div class="test1"><span class="test1num">5)</span>
+Skontrolujte, či je komunikácia normálna pre združený merač, riadiacu jednotku P/S, BCM, riadiacu jednotku ESP<sup class="sup">®</sup>, ECM a riadiacu jednotku bezkľúčového štartovania (model s bezkľúčovým štartovaním). 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004024')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div>&#13;<div class="question">
+Je komunikácia v poriadku?
+</div></td>&#13;<td class="testyes"> 
+&#13;<div class="ptxt">
+Koniec. (porucha ECM.)
+</div> 
+</td>&#13;<td class="testno"> 
+&#13;<div class="ptxt">
+Vymeňte riadiacu jednotku bezkľúčového štartovania a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA506003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</td></tr></table> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70AA804004019"> 
+&#13;<div class="title">
+Kontrola komunikácie
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804004020"> 
+&#13;<div class="title">
+Snímač uhla natočenia volantu
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Nastavte zapaľovanie na „OFF (VYP)“.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Pripojte konektor k snímaču uhla natočenia volantu.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Nastavte zapaľovanie na „ON (ZAP)“.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Na skenovacom nástroji SUZUKI vyberte režim Kontrola komunikácie zbernice v časti Kontrola zbernice.
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Potvrďte, či komunikácia CAN už pripojená k riadiacim jednotkám, snímaču a snímaču uhla natočenia volantu funguje normálne. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004024')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+Ak nájdete poruchu, vymeňte snímač uhla natočenia volantu a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A4606016')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804004021"> 
+&#13;<div class="title">
+SDM
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Nastavte zapaľovanie na „OFF (VYP)“.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Pripojte prípojku G11 k SDM.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Nastavte zapaľovanie na „ON (ZAP)“.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Na skenovacom nástroji SUZUKI vyberte režim Kontrola komunikácie zbernice v časti Kontrola zbernice.
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Potvrďte komunikáciu CAN, že riadiace jednotky, snímač a SDM už boli pripojené, alebo sú v normálnom stave. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004024')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+Ak nájdete poruchu, vyymeňte SDM a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A8206003')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</div> 
+&#13;<div class="topic" id="ASLAP70AA804004022"> 
+&#13;<div class="title">
+Riadiaca jednotka ohrevu, vetrania a klimatizácie (modely s klimatizáciou)
+</div> 
+&#13;<div class="s1"><span class="s1num">1)</span>
+Nastavte zapaľovanie na „OFF (VYP)“.
+</div> 
+&#13;<div class="s1"><span class="s1num">2)</span>
+Pripojte konektor k riadiacej jednotke HVAC.
+</div> 
+&#13;<div class="s1"><span class="s1num">3)</span>
+Nastavte zapaľovanie na „ON (ZAP)“.
+</div> 
+&#13;<div class="s1"><span class="s1num">4)</span>
+Na skenovacom nástroji SUZUKI vyberte režim Kontrola komunikácie zbernice v časti Kontrola zbernice.
+</div> 
+&#13;<div class="s1"><span class="s1num">5)</span>
+Potvrďte komunikáciu CAN, že riadiace jednotky, snímač a riadiaca jednotka HVAC už boli pripojené, alebo sú v normálnom stave. 
+<a class="titleoff" href="javascript: xref('ASLAP70AA804004024')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+&#13;<div class="s1"><span class="s1num">6)</span>
+Ak nájdete poruchu, vymeňte riadiacu jednotku HVAC a opätovne skontrolujte DTC. 
+<a class="titleoff" href="javascript: xref('ASLAP70A7226010')"><img src="assets/icon/intxreftitleoff.png" alt="icon"/> </a> 
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="ASLAP70AA804004024"> 
+&#13;<div class="title">
+Kontrola posúdenia komunikačnej zbernice 
+</div> 
+&#13;<div class="ptxt">
+Pri vykonávaní Kontrola zbernice komunikácie pomocou skenovacieho zariadenia Suzuki sa obráťte na nasledovnú tabuľku kvôli posúdeniu.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="21%"/><col width="79%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Posúdenie
+ 
+</th> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Zobrazenie kontroly komunikačnej zbernice
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-left-width:2px;"> 
+
+Normálny
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+• Všetky pripojené riadiace jednotky/snímače (ktoré komunikujú cez CAN) sú zobrazené a farba ich pozadia je "biela".
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Vyššie uvedený stav zostane nezmenený, ak je monitorovanie dlhšie ako 1 minúta.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Nenormálny
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Minimálne jedna z pripojených riadiacich jednotiek/snímačov (ktoré komunikujú cez CAN) sa nezobrazuje.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Farba pozadia minimálne jednej pripojenej komunikačnej jednotky/snímača (ktoré komunikujú cez CAN) sa zobrazí ako “sivá” alebo “svetlomodrá”.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Farba pozadia riadiacich jednotiek snímačov (komunikujúcich pomocou CAN) sa zmení na sivú (čísla riadiacich jednotiek / snímačov sa znižujú) alebo svetlomodrá (čísla riadiacich jednotiek snímačov sa zvyšujú).
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Nie je možné vykonať Kontrolu komunikačnej zbernice.
+<br/> 
+ 
+</div> 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div>

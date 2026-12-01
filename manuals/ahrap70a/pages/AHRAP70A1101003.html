@@ -1,0 +1,538 @@
+&#13;<div class="servinfo" id="AHRAP70A1101003">&#13;<div class="scnbr">1A</div>&#13; 
+&#13;<div class="title"><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="left">
+Opis sustava ugrađene dijagnostike
+</td><td align="right" style="padding:0px 3px 0px 6px;" valign="middle" width="3%"><div class="btnPrecautions" onclick="showPrexns('AHRAP70A1101003','')"><img src="assets/icon/precaution.gif" width="30px" height="30px" border="0" title="Precautions" id="iconPrecautions"/></div></td></tr></table></div> 
+&#13;<div class="ptxt">
+ECM u ovom vozilu ima sljedeće funkcije.
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Kada je kontakt uključen sa zaustavljenim motorom, MIL (1) se uključuje radi provjere strujnog kruga MIL-a (1).
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Kada ECM detektira kvar koji ima negativan utjecaj na emisiju vozila dok motor radi, on uključuje MIL (1) u sklopu mjerača na ploči s instrumentima ili treperenje (treperi samo kada se detektira izostanak paljenja što može prouzročiti oštećenje katalizatora) i pohranjuje područje s kvarom u njegovu memoriju.
+<br/> 
+
+(Ako ECM detektira kvar samo u prvom ciklusu vožnje (pogledajte 
+<a href="javascript: xref('AHRAP70A1101003002')">Ciklus vožnje</a>
+), ali ne detektira isti kvar u iduća dva uzastopna ciklusa vožnje, ECM ne uključuje MIL (1) iako zadržava povezani DTC u svojoj memoriji.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Za određene neispravnosti, ECM preuzima logiku detekcije 3 ciklusa vožnje (pogledajte 
+<a href="javascript: xref('AHRAP70A1101003003')">Logika detekcije u 3 ciklusa vožnje</a>
+) kako bi spriječio neispravno detektiranje. 
+<br/> 
+
+Prema ovoj logici, MIL se uključuje kada se isti kvar pojavi u 3 uzastopna ciklusa vožnje.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Kada se detektira kvar, trenutačno stanje motora i uvjeti vožnje pohranjuju se u memoriju ECM-a kao podaci snimke stanja. (Detalje potražite u opisu pod naslovom 
+<a href="javascript: xref('AHRAP70A1101003007')">Brisanje podataka snimke stanja:</a>
+.)
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Komunicirati se može putem DLC-a (3) koristeći ne samo SUZUKI alat za skeniranje (2), nego i OBD generički alat za skeniranje koji koristi CAN komunikaciju. (Dijagnostičkim informacijama može se pristupiti upotrebom pomoću za skeniranje.)
+<br/> 
+ 
+</div> 
+&#13;<div class="fig"> 
+<div style=""><img src="assets/image/IAP70A/IAP70A110001.jpg" width="328px" alt="img"/></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/IAP70A/IAP70A110001.jpg','jpg')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A1101003001"> 
+&#13;<div class="title">
+Ciklus zagrijavanja
+</div> 
+&#13;<div class="ptxt">
+Ciklus zagrijavanja nastavak je rada motora nakon pokretanja motora dok temperatura rashladne tekućine ne poraste za najmanje 22 °C (40 °F) ili dosegne minimalnu temperaturu od 71 °C (160 °F).
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A1101003002"> 
+&#13;<div class="title">
+Ciklus vožnje
+</div> 
+&#13;<div class="ptxt">
+"Ciklus vožnje" vrijeme je od pokretanja motora do sljedećeg isključivanja motora.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A1101003003"> 
+&#13;<div class="title">
+Logika detekcije u 3 ciklusa vožnje
+</div> 
+&#13;<div class="ptxt">
+Detektirani kvar u prvom ciklusu vožnje pohranjuje se u memoriju ECM-a (u obliku DTC-a na čekanju), ali MIL u tom trenutku ne svijetli. ECM aktivira MIL da zasvijetli pri trećoj detekciji istog kvara u sljedeća dva ciklusa vožnje.
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A1101003004"> 
+&#13;<div class="title">
+DTC na čekanju
+</div> 
+&#13;<div class="ptxt">
+"DTC na čekanju" odnosi se na one DTC-ove na koje se primjenjuje "logika detekcije u 3 ciklusa vožnje". Ako je ovakav DTC detektiran i privremeno pohranjen tijekom prvog od tri uzastopna ciklusa vožnje, nazivamo ga "DTC na čekanju".
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A1101003005"> 
+&#13;<div class="title">
+Podaci snimke stanja
+</div> 
+&#13;<div class="ptxt">
+ECM u svoju memoriju pohranjuje stanje motora i uvjete vožnje u trenutku detekcije kvara. Ovi podaci nazivaju se "Podaci snimke stanja".
+</div> 
+&#13;<div class="ptxt">
+Stoga je pregledom podataka snimke stanja moguće znati stanje motora i uvjete vožnje (npr. je li motor topao ili ne, je li se vozilo kretalo ili je mirovalo, je li mješavina zrak/gorivo bila siromašna ili bogata) u trenutku detekcije kvara. Također, ECM ima funkciju pohranjivanja podataka snimke stanja za tri različita kvara redom kako se detektiraju. Korištenjem ove funkcije moguće je znati redoslijed detektiranja tih kvarova. Ovo je korisno prilikom ponovnog provjeravanja ili dijagnosticiranja problema.
+</div> 
+&#13;<div class="ptxt">
+Detalje o podacima snimke stanja koji se mogu iščitati iz ECM-a potražite u dolje navedenoj tablici.
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="69%"><col width="100%"/> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-top-width:2px;border-right-width:2px;border-left-width:2px;"> 
+
+DTC
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Sustav goriva
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Izračunato opterećenje
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+ECT
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Kratkoročno namještanje smjese goriva
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Dugoročno namještanje smjese goriva
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAP
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Brzina vrtnje motora
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Brzina vozila
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Kut pretpaljenja
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Temperatura usisanog zraka
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+MAF
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Apsolutni TP 1*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Radni ciklus pražnjenja EVAP spremnika
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Vrijeme nakon pokretanja motora
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Razina u spremniku goriva
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Barometarski tlak
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Napon akumulatora
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Relativni TP**
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Apsolutni TP 2*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Apsolutni APP 1*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-left-width:2px;"> 
+
+Apsolutni APP 2*
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;border-left-width:2px;"> 
+
+Ciljani položaj zaklopke
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Podaci snimke stanja sa zvjezdicom (*) označavaju omjer između napona napajanja i izlaznog napona pripadajućeg senzora.
+<br/> 
+
+Kada napon napajanja iznosi 5,0 V, a izlazni napon 4,0 V, podaci snimke stanja prikazuju se kako slijedi:
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Za sustave čiji je izlazni napon proporcionalan ulaznom, prikazuje se 80 % (postotak maksimalnog referentnog ulaznog napona).
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Za sustave čiji je izlazni napon obrnuto proporcionalan ulaznom, prikazuje se 20 % (100 % minus postotak maksimalnog referentnog ulaznog napona).
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Za relativni TP sa zvjezdicama (**) u gornjoj tablici, on označava formulom izračunatu vrijednost ((izlazni napon - izlazni napon pri zatvorenom položaju zaklopke)/napon napajanja).
+<br/> 
+
+Kada napon napajanja iznosi 5,0 V i izlazni napon pri zatvorenom položaju zaklopke iznosi 1,0 V, podaci snimke stanja prikazuju se kako slijedi.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Pri zatvorenom položaju zaklopke (izlazni napon = 1,0 V) prikazuje 0 %.
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Pri sasvim otvorenom položaju zaklopke (izlazni napon 4,0 V), prikazuje 60 %.
+<br/> 
+ 
+</div> 
+</div> 
+&#13;<div class="ptxt">
+Međutim, za sustave čiji je izlazni napon obrnuto proporcionalan ulaznom, prikazuje 100 % minus gore navedena formula.
+</div> 
+</div></div> 
+&#13;<div class="fig"> 
+&#13;<div class="title">
+Podaci snimke stanja (na primjer)
+</div> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="321px" width="238px"><param name="movie" value="assets/image/I9R90A/I9R90A111029.swf"/><param name="quality" value="high"/><embed src="assets/image/I9R90A/I9R90A111029.swf" quality="high" type="application/x-shockwave-flash" height="321px" width="238px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I9R90A/I9R90A111029.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="topic" id="AHRAP70A1101003006"> 
+&#13;<div class="title">
+Prioritet podataka snimke stanja:
+</div> 
+&#13;<div class="ptxt">
+ECM ima 4 snimke u kojima se mogu pohraniti podaci snimke stanja.
+</div> 
+&#13;<div class="ptxt">
+Snimka 1 posebna je snimka u kojoj podaci snimke stanja o kvarovima koji utječu na emisiju imaju prednost nad podacima koji se odnose na ostale (opće) kvarove. Ako je detektiran bilo koji kvar koji utječe na emisiju dok Snimka 1 drži podatke povezane s općim kvarovima (podaci prioriteta "2" u sljedećoj tablici), tada se trenutno pohranjeni podaci zamjenjuju podacima koji se tiču novodetektiranog kvara (podaci prioriteta "1" prikazanih u sljedećoj tablici).
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="11%"/><col width="89%"/> 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Prioritet
+ 
+</th> 
+&#13;<th valign="middle" align="center" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+Podaci snimke stanja u Snimci 1
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+1
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;"> 
+
+Podaci podrazumijevaju svaku od sljedećih neispravnosti: detektiran izostanak paljenja (P0300-P0304), presiromašna smjesa u sustavu (P0171) i prebogata smjesa u sustavu (P0172)
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+2
+ 
+</td> 
+&#13;<td valign="top" align="left" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+Podaci podrazumijevaju i druge neispravnosti osim gore navedenih.
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+&#13;<div class="ptxt">
+Snimke 2 do 4 dodijeljene su općim neispravnostima. One pojedinačno pohranjuju podatke snimke stanja za 3 različite opće neispravnosti redoslijedom detekcije (odnosno, Snimka 2 pohranjuje podatke za prvu detektiranu neispravnosti, a Snimka 4 pohranjuje podatke za zadnju detektiranu neispravnost). Za razliku od podataka Snimke 1, podaci u ove tri snimke nisu ažurirani, tako da podaci snimke stanja za bilo koju naknadno detektiranu neispravnost nisu nigdje pohranjeni.
+</div> 
+&#13;<div class="fig"> 
+<div style=""><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" height="159px" width="600px"><param name="movie" value="assets/image/I7Y50A/I7Y50A110039Q.swf"/><param name="quality" value="high"/><embed src="assets/image/I7Y50A/I7Y50A110039Q.swf" quality="high" type="application/x-shockwave-flash" height="159px" width="600px"/></object></div><div style="text-align: center;"><a href="javascript: expandImage('assets/image/I7Y50A/I7Y50A110039Q.swf','swf')"><img class="expandicon" src="assets/icon/zoom.gif" width="30px" title="Expand image" border="0"/></a></div> 
+</div> 
+&#13;<div class="ptxt">
+—: Nema podataka snimke stanja
+</div> 
+</div> 
+&#13;<div class="topic" id="AHRAP70A1101003007"> 
+&#13;<div class="title">
+Brisanje podataka snimke stanja:
+</div> 
+&#13;<div class="ptxt">
+Kada je DTC izbrisan, također je izbrisan i podatak snimke stanja neispravnosti označen ovim DTC-om.
+</div> 
+</div> 
+</div> 
+&#13;<div class="servinfosub" id="AHRAP70A1101003008"> 
+&#13;<div class="title">
+Test spremnosti sustava
+</div> 
+&#13;<div class="ptxt">
+Test spremnosti sustava izvodi se u svrhu potvrđivanja da svaki sustav povezan sa emisijom ispuha zadovoljava stanja koja dozvoljavaju ECM-u da detektira neispravnost ako se ona javi i postavi odgovarajući DTC.
+</div> 
+&#13;<div class="ptxt">
+Test se izvodi promatranjem određenih stavki (komponenti) pomoću alata za skeniranje (SUZUKI alat za skeniranje ili OBD generički alat za skeniranje koji koristi CAN komunikaciju). Kada test prikaže da su ispunjeni unaprijed utvrđeni uvjeti za testirani sustav, ECM izvodi dijagnostiku sustava, mijenja status testa spremnosti sustava iz "Nedovršeno" u "Dovršeno" i aktivira prikaz statusa "Dovršeno" na alatu za skeniranje.
+</div> 
+&#13;<div class="ptxt">
+Status "Dovršeno" održava se dok se alatom za skeniranje ne obavi brisanje DTC-a.
+</div> 
+&#13;<div class="note">NOTE:&#13;<div style="margin-left:16px;"> 
+&#13;<div class="list"> 
+<span class="listnum">•</span> 
+
+Status testa spremnosti sustava može se promijeniti iz "Dovršeno" u "Nedovršeno" ako se izvede bilo koji od sljedećih servisnih radova.
+<br/> 
+ 
+&#13;<div class="list"> 
+<span class="listnum">—</span> 
+
+Odspajanje negativnog kabela (–) s akumulatora
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Odspajanje ECM konektora
+<br/> 
+ 
+<span class="listnum">—</span> 
+
+Uklanjanje kabela uzemljenja ECM-a
+<br/> 
+ 
+</div> 
+<span class="listnum">•</span> 
+
+Stavke (komponente) označene u sljedećoj tablici nadziru se u testu spremnosti sustava kako bi se potvrdila spremnost za detektiranje DTC-a koji su navedeni pored svake nadzirane stavke.
+<br/> 
+ 
+<span class="listnum">•</span> 
+
+Status "Dovršen" ili "Nedovršen" identificiran kroz sustav testa spremnosti NE znači "Normalan" ili "Abnormalan" rezultat dijagnostike.
+<br/> 
+ 
+</div> 
+</div></div> 
+&#13;<div class="topic" id="AHRAP70A1101003009"> 
+&#13;<div class="title">
+Nadzirana stavka u tablici testa spremnosti sustava
+</div> 
+&#13;<div class="table"> 
+&#13;<table class="frame" cellspacing="0" cellpadding="3" width="99%"><col width="35%"/><col width="22%"/><col width="21%"/><col width="22%"/> 
+ 
+ 
+ 
+ 
+ 
+&#13;<tr> 
+&#13;<th valign="top" align="center" class="t_cell" style="border-top-width:2px;border-left-width:2px;"> 
+
+Nadzirana stavka
+ 
+</th> 
+&#13;<th valign="top" align="center" colspan="3" class="t_cell" style="border-top-width:2px;border-right-width:2px;"> 
+
+DTC vezan uz nadziranu stavku
+ 
+</th> 
+</tr> 
+ 
+ 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Katalizator
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0420
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-left-width:2px;"> 
+
+Senzor O2
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P0133
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell"> 
+
+P2270
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;"> 
+
+P2271
+ 
+</td> 
+</tr> 
+&#13;<tr> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;border-left-width:2px;"> 
+
+Grijač O2 senzora
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+P0135
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+&#13;<td valign="middle" align="center" class="t_cell" style="border-right-width:2px;border-bottom-width:2px;"> 
+
+—
+ 
+</td> 
+</tr> 
+ 
+</table> 
+</div> 
+</div> 
+</div> 
+</div>
