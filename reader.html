@@ -102,7 +102,7 @@ function updateModels(lang, preferredId) {
   if (list.length) loadM(mSel.value);
 }
 async function loadM(id) {
-  curM = id; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZD413" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412"; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZD413" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412";
+  curM = id; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZH412" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412"; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZH412" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412";
   history.replaceState(null, "", `?m=${id}`);
   curToc = await (await fetch(`manuals/${id}/toc.json`)).json();
   render(document.getElementById("qBox").value);
