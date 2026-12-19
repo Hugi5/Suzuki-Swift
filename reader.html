@@ -48,7 +48,7 @@
   <select id="mSel"></select>
   <input type="search" id="qBox" placeholder="Search procedures or DTC (e.g. P0300, Brake)...">
   <input type="text" id="vinBox" placeholder="VIN or PartSouq Car URL">
-  <button id="partsBtn" onclick="openParts()">OEM Parts <span id="partsBadge" style="background:#0f172a;padding:2px 6px;border-radius:4px;margin-left:5px;font-family:monospace;">AZG412</span></button>
+  <button id="partsBtn" onclick="openParts()">OEM Parts <span id="partsBadge" style="background:#0f172a;padding:2px 6px;border-radius:4px;margin-left:5px;font-family:monospace;">AZG412</span></button> <a href="torque-3d.html" id="btn3d" style="margin-left:6px;padding:5px 10px;border-radius:6px;background:#0284c7;color:#fff;font-size:12px;font-weight:700;text-decoration:none;display:inline-block;">3D Torque Map →</a>
 </header>
 <div class="wrap">
   <aside>
@@ -73,7 +73,7 @@ function setMode(mode, btn) {
   curMode = mode;
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   if (btn) btn.classList.add("active");
-  render(document.getElementById("qBox").value);
+  render(document.getElementById("qBox").value); const jumpT = new URLSearchParams(location.search).get("t"); if (jumpT) loadT(jumpT);
 }
 async function init() {
   allManuals = await (await fetch("manuals.json")).json();
@@ -103,9 +103,9 @@ function updateModels(lang, preferredId) {
 }
 async function loadM(id) {
   curM = id; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZH412" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412"; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZH412" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412";
-  history.replaceState(null, "", `?m=${id}`);
-  curToc = await (await fetch(`manuals/${id}/toc.json`)).json();
-  render(document.getElementById("qBox").value);
+  const startT = new URLSearchParams(location.search).get("t"); history.replaceState(null, "", `?m=${id}` + (startT ? `&t=${startT}` : ""));
+  const b3Init=document.getElementById("btn3d");if(b3Init)b3Init.href=`torque-3d.html?m=${id}`;curToc = await (await fetch(`manuals/${id}/toc.json`)).json();
+  render(document.getElementById("qBox").value); const jumpT = new URLSearchParams(location.search).get("t"); if (jumpT) loadT(jumpT);
 }
 function render(q) {
   const sb = document.getElementById("sb");
@@ -139,7 +139,7 @@ async function loadT(tid, btn) {
   const cleanId = tid.split("#").at(0);
   document.querySelectorAll(".tbtn.active").forEach(x => x.classList.remove("active"));
   const targetBtn = btn || document.querySelector(`.tbtn[data-id="${cleanId}"]`);
-  if (targetBtn) {
+  if (targetBtn) { const b3=document.getElementById("btn3d"); if(b3) b3.href=`torque-3d.html?m=${curM}&t=${cleanId}&q=`+encodeURIComponent(targetBtn.textContent.split(" ")[0]);
     targetBtn.classList.add("active");
     if (targetBtn.parentElement) targetBtn.parentElement.open = true;
   }
@@ -217,3 +217,7 @@ init();
 </script>
 </body>
 </html>
+
+
+
+

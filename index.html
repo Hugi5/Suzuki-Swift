@@ -15,11 +15,11 @@
   .lang-box { margin-bottom: 24px; font-size: 13px; font-weight: 700; color: #334155; display: flex; align-items: center; justify-content: center; gap: 10px; }
   select { padding: 7px 14px; border: 2px solid #1d4ed8; border-radius: 6px; background: #fff; color: #1e3a8a; font-weight: 700; font-size: 13.5px; cursor: pointer; }
   .btn-list { display: flex; flex-direction: column; gap: 14px; }
-  a.sz-btn { display: block; padding: 14px 20px; border-radius: 6px; text-decoration: none; color: #fff; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15.5px; letter-spacing: 0.6px; border: 1px solid #1e40af; box-shadow: 0 3px 6px rgba(29,78,216,0.25); background: repeating-linear-gradient(to bottom, #3b6ef6 0px, #3b6ef6 3px, #2b5ce6 3px, #2b5ce6 6px); transition: transform .12s, filter .12s; }
+  a.sz-btn { display: block; padding: 14px 20px; border-radius: 6px; text-decoration: none; color: #fff; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15.5px; letter-spacing: 0.6px; border: 1px solid #1e40af; box-shadow: 0 3px 6px rgba(29,78,216,0.25); background: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at center, #0369a1 0%, #082f49 100%); background-size: 28px 28px, 28px 28px, 100% 100%; border-color: #0284c7; transition: transform .12s, filter .12s; }
   a.sz-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
   a.sz-btn small { display: block; font-family: Arial, sans-serif; font-size: 11.5px; font-weight: 600; opacity: 0.92; margin-top: 3px; letter-spacing: 0.3px; }
   @media (max-width: 520px) { .model { font-size: 62px; } .subtitle { font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; font-size: 34px; font-weight: 900; font-style: italic; letter-spacing: 1.5px; margin: 0; color: #00368f; } }
-</style>
+.exp-wrap { position: relative; margin-top: 38px; padding-top: 10px; display: flex; justify-content: center; align-items: center; } .exp-wrap::before { content: ""; position: absolute; left: -18%; right: -18%; top: 55%; height: 3px; background: linear-gradient(to right, transparent 0%, rgba(2,132,199,0.85) 25%, #38bdf8 50%, rgba(2,132,199,0.85) 75%, transparent 100%); box-shadow: 0 0 8px rgba(56,189,248,0.45); z-index: 0; pointer-events: none; } .exp-wrap a.sz-btn { position: relative; z-index: 1; width: 100%; font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; font-style: italic; letter-spacing: 1px; box-shadow: 0 4px 14px rgba(2,132,199,0.35); }</style>
 </head>
 <body>
 <div class="wrap">
@@ -35,7 +35,7 @@
       .st1 {
         fill: #00368f;
       }
-    </style>
+    .exp-wrap { position: relative; margin-top: 38px; padding-top: 10px; display: flex; justify-content: center; align-items: center; } .exp-wrap::before { content: ""; position: absolute; left: -18%; right: -18%; top: 55%; height: 3px; background: linear-gradient(to right, transparent 0%, rgba(2,132,199,0.85) 25%, #38bdf8 50%, rgba(2,132,199,0.85) 75%, transparent 100%); box-shadow: 0 0 8px rgba(56,189,248,0.45); z-index: 0; pointer-events: none; } .exp-wrap a.sz-btn { position: relative; z-index: 1; width: 100%; font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; font-style: italic; letter-spacing: 1px; box-shadow: 0 4px 14px rgba(2,132,199,0.35); }</style>
   </defs>
   <rect class="st1" x="138.06364" y="5.95997" width="5.93637" height="16.03085"/>
   <polygon class="st1" points="128.43102 21.99082 122.26057 16.12233 122.26057 21.99082 116.31824 21.99082 116.31824 5.95997 122.26057 5.95997 122.26057 11.65301 128.89495 5.95997 136.67496 5.95997 127.53718 13.76804 136.39792 21.99082 128.43102 21.99082"/>
@@ -100,7 +100,7 @@ function draw(lang) {
     a.className = "sz-btn";
     a.href = "reader.html?m=" + m.id;
     a.innerHTML = info.title + "<small>" + info.sub + badge + " &bull; " + m.count + " Sections</small>";
-    grid.appendChild(a);
+    grid.appendChild(a); if (code === "cp70a") { const wrap = document.createElement("div"); wrap.className = "exp-wrap"; const t3d = document.createElement("a"); t3d.className = "sz-btn"; t3d.href = "torque-3d.html?m=aenap70a"; t3d.innerHTML = "EXPERIMENTAL 3D TORQUE MAP<small>Interactive 3D Swift ZC72S &bull; 194 Factory Torque Specs</small>"; wrap.appendChild(t3d); grid.appendChild(wrap); }
   });
 }
 start();
@@ -125,6 +125,13 @@ start();
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
 
 
 

@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2011 Suzuki Swift ZC72S (AZG412) — 3D Torque Map</title>
+  <script>window.ModelViewerElement = { meshoptDecoderLocation: 'assets/meshopt_decoder.js' };</script>
+  <script type="module" src="assets/model-viewer.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    header { background: #1e293b; padding: 6px 12px; border-bottom: 1px solid #334155; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; z-index: 10; width: 100%; }
+    header h1 { font-size: 14px; font-weight: 700; color: #38bdf8; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    button { background: #334155; color: #e2e8f0; border: 2px solid #475569; padding: 4px 9px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 700; }
+    button.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button.btn-susp { background: rgba(16,185,129,0.22); border-color: #10b981; color: #6ee7b7; }
+    button.btn-susp.active { background: #10b981; border-color: #a7f3d0; color: #052e16; }
+    button.btn-brake { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #fca5a5; }
+    button.btn-brake.active { background: #ef4444; border-color: #fecaca; color: #450a0a; }
+    button.btn-oil { background: rgba(139,92,246,0.22); border-color: #8b5cf6; color: #c4b5fd; }
+    button.btn-oil.active { background: #8b5cf6; border-color: #ddd6fe; color: #2e1065; }
+    #main-area { display: flex; flex: 1; overflow: hidden; }
+    #sidebar { width: 270px; min-width: 270px; background: #111827; border-right: 1px solid #334155; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; } #tq-search { position: sticky; top: 0; z-index: 5; }
+    #sidebar h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin: 6px 0 2px; padding-bottom: 3px; border-bottom: 1px solid #1e293b; }
+    .sec-susp { color: #6ee7b7; } .sec-brake { color: #fca5a5; } .sec-oil { color: #c4b5fd; }
+    .spec-card { background: #1e293b; border-left: 4px solid #38bdf8; border-radius: 6px; padding: 7px 9px; cursor: pointer; }
+    .spec-card:hover, .spec-card.active { background: #283548; }
+    .spec-card.susp { border-left-color: #10b981; } .spec-card.brake { border-left-color: #ef4444; } .spec-card.oil { border-left-color: #8b5cf6; }
+    .spec-card .t { font-size: 12px; font-weight: 700; color: #f8fafc; }
+    .spec-card .v { font-size: 13px; font-weight: 800; color: #fbbf24; margin: 1px 0; }
+    .spec-card .n { font-size: 10.5px; color: #94a3b8; line-height: 1.3; }
+    #viewer-wrap { position: relative; flex: 1; width: 100%; }
+    model-viewer { width: 100%; height: 100%; background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%); --ar-button-display: none; }
+    model-viewer::part(default-ar-button) { display: none !important; }
+    .hotspot { display: block; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; background: #0284c7; box-shadow: 0 2px 8px rgba(0,0,0,0.75); cursor: pointer; transition: transform 0.15s; }
+    .hotspot:hover, .hotspot.selected { transform: scale(1.35); z-index: 20; }
+    .hotspot.susp { background: #10b981; } .hotspot.brake { background: #ef4444; } .hotspot.oil { background: #8b5cf6; } .hotspot.hidden, .hotspot:not([data-visible]) { opacity: 0; pointer-events: none; }
+    .annotation { position: absolute; background: rgba(15,23,42,0.96); color: #f8fafc; border: 2px solid #38bdf8; border-radius: 8px; padding: 8px 11px; font-size: 12px; width: 225px; pointer-events: none; transform: translate(-50%, calc(-100% - 14px)); box-shadow: 0 10px 25px rgba(0,0,0,0.75); display: none; z-index: 30; }
+    .hotspot.selected .annotation { display: block; }
+    .annotation strong { display: block; font-size: 13px; margin-bottom: 2px; }
+    .annotation .spec { font-size: 14px; font-weight: 800; color: #fbbf24; margin-bottom: 3px; }
+    .annotation .note { color: #cbd5e1; font-size: 11px; line-height: 1.35; }
+    .annotation a { pointer-events: auto; }
+    .hotspot.susp .annotation { border-color: #10b981; background: rgba(6,78,59,0.96); } .hotspot.susp .annotation strong { color: #6ee7b7; }
+    .hotspot.brake .annotation { border-color: #ef4444; background: rgba(127,29,29,0.96); } .hotspot.brake .annotation strong { color: #fca5a5; }
+    .hotspot.oil .annotation { border-color: #8b5cf6; background: rgba(76,29,149,0.96); } .hotspot.oil .annotation strong { color: #c4b5fd; }
+    #info-bar { background: #1e293b; border-top: 1px solid #334155; padding: 8px 14px; font-size: 12px; color: #94a3b8; display: flex; justify-content: space-between; align-items: center; }
+      details.sec-group { background: #0f172a; border: 1px solid #1e293b; border-radius: 5px; margin-bottom: 2px; }
+    details.sec-group summary { padding: 5px 8px; font-size: 11px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; color: #e2e8f0; }
+    details.sec-group summary::-webkit-details-marker { display: none; }
+    details.sec-group summary .cnt { background: #1e293b; color: #94a3b8; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    details.sec-group .grp-body { padding: 4px 6px 6px; display: flex; flex-direction: column; gap: 5px; }</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a id="back-manual-btn" href="reader.html?m=aenap70a" style="padding:4px 10px;border-radius:6px;background:#334155;border:1px solid #475569;color:#38bdf8;font-size:12px;font-weight:700;text-decoration:none;">← Back to Manual</a>
+    <h1>Suzuki Swift ZC72S (AZG412) — 3D Torque Map</h1>
+  </div>
+  <div class="controls">
+    <button class="active" onclick="filterPins('all', this)">All (14)</button>
+    <button class="btn-susp" onclick="filterPins('susp', this)">Front Susp (2B)</button>
+    <button class="btn-brake" onclick="filterPins('brake', this)">Brakes (4B/4C)</button>
+    <button class="btn-oil" onclick="filterPins('oil', this)">Oil &amp; Wheels</button>
+    <select id="bg-sel" onchange="setBg(this.value)" style="background:#334155;color:#e2e8f0;border:2px solid #475569;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;"><option value="grid" selected>BG: Blueprint</option><option value="dark">BG: Dark Garage</option><option value="studio">BG: Bright Studio</option></select> <button id="coord-btn" onclick="toggleCoordPicker()">Coords: OFF</button>
+  </div>
+</header>
+<div id="main-area">
+  <aside id="sidebar"><input id="tq-search" type="text" placeholder="Search 194 manual specs..." style="width:100%;padding:7px 9px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:12px;margin-bottom:4px;outline:none;"></aside>
+  <div id="viewer-wrap"><model-viewer id="swift-viewer" src="swift-zc72s.glb" alt="2011 Suzuki Swift ZC72S 3D Model" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1.1" camera-orbit="-35deg 75deg 2.45m" max-camera-orbit="auto 180deg auto" min-camera-orbit="auto 0deg auto"></model-viewer></div>
+</div>
+<div id="info-bar"><span id="status-text">Drag to orbit • Scroll/Pinch to zoom • Tap any pin for AZG412 factory torque</span></div>
+<script>
+  const uP = new URLSearchParams(location.search);
+  const retM = uP.get("m") || "aenap70a", retT = uP.get("t");
+  document.getElementById("back-manual-btn").href = "reader.html?m=" + encodeURIComponent(retM) + (retT ? "&t=" + encodeURIComponent(retT) : "");
+  if (uP.get("q")) document.getElementById("tq-search").value = uP.get("q");
+  const viewer = document.getElementById("swift-viewer"), sb = document.getElementById("sidebar");
+  let pickMode = false;
+  function flipCar(under) {
+    const o = viewer.getCameraOrbit(), fov = viewer.getFieldOfView();
+    viewer.cameraOrbit = "-35deg " + (under ? 162 : 75) + "deg " + o.radius + "m";
+    viewer.fieldOfView = fov + "deg";
+  }
+  const specs = [
+    { id: "arm-front", cat: "susp",  pos: "-0.46m -0.26m 0.34m",  norm: "0m 0m 1m",  title: "Lower Arm Front Bush Bolt",  torque: "95 N·m (70.0 lbf-ft)", note: "Sec 2B: Torque ON THE GROUND at curb weight after bouncing suspension." },
+    { id: "arm-rear",  cat: "susp",  pos: "-0.28m -0.26m 0.33m",  norm: "0m 0m 1m",  title: "Lower Arm Rear Bush Bolt",   torque: "95 N·m (70.0 lbf-ft)", note: "Sec 2B: Torque ON THE GROUND at curb weight after bouncing suspension." },
+    { id: "ball-joint",cat: "susp",  pos: "-0.55m -0.24m 0.43m",  norm: "0m 0m 1m",  title: "Suspension Arm Joint Nut",   torque: "55 N·m (40.5 lbf-ft)", note: "Sec 2B: Clean grease off taper first, torque to 55 N·m, fit retaining clip." },
+    { id: "drop-link", cat: "susp",  pos: "-0.48m -0.14m 0.41m",  norm: "0m 0m 1m",  title: "Stabilizer (Drop) Link Nuts",torque: "50 N·m (37.0 lbf-ft)", note: "Sec 2B: Hold center hex/flat while tightening so boot doesn't twist." },
+    { id: "hose-strut",cat: "susp",  pos: "-0.46m -0.06m 0.40m",  norm: "0m 0m 1m",  title: "Brake Hose Mounting Bolt",   torque: "26 N·m (19.5 lbf-ft)", note: "Sec 2B: Secures flex hose bracket to front strut." },
+    { id: "f-carrier", cat: "brake", pos: "-0.62m -0.19m 0.44m",  norm: "0m 0m 1m",  title: "Front Caliper Carrier Bolts",torque: "85 N·m (63.0 lbf-ft)", note: "Sec 4B: Do not twist flexible brake hose on install." },
+    { id: "f-pin",     cat: "brake", pos: "-0.65m -0.14m 0.45m",  norm: "0m 0m 1m",  title: "Front Caliper Pin Bolts",    torque: "26 N·m (19.5 lbf-ft)", note: "Sec 4B: Slide/guide pin bolts." },
+    { id: "f-hose",    cat: "brake", pos: "-0.57m -0.13m 0.44m",  norm: "0m 0m 1m",  title: "Front Flex Hose Joint Bolt", torque: "23 N·m (17.0 lbf-ft)", note: "Sec 4B: Banjo bolt at caliper (use new copper washers if opened)." },
+    { id: "bleeder",   cat: "brake", pos: "-0.61m -0.09m 0.45m",  norm: "0m 0m 1m",  title: "Brake Bleeder Plug (10 mm)", torque: "8.3 N·m (6.5 lbf-ft)", note: "Sec 4B: Snug gently and refit rubber dust cap." },
+    { id: "r-carrier", cat: "brake", pos: "0.62m -0.18m 0.38m",   norm: "0m 0m 1m",  title: "Rear Caliper Carrier Bolts", torque: "60 N·m (44.5 lbf-ft)", note: "Sec 4C: Wind rear piston clockwise in 1/4–1/2 turns; align pad pin." },
+    { id: "r-pin",     cat: "brake", pos: "0.64m -0.14m 0.38m",   norm: "0m 0m 1m",  title: "Rear Caliper Pin Bolts",     torque: "26 N·m (19.5 lbf-ft)", note: "Sec 4C: Rear guide/slider pin bolts." },
+    { id: "wheel-lug", cat: "oil",   pos: "0.59m -0.18m 0.45m",   norm: "0m 0m 1m",  title: "Wheel Bolts (All 4)",    torque: "85 N·m (63.0 lbf-ft)", note: "Tighten in star pattern on ground." },
+    { id: "oil-plug",  cat: "oil",   pos: "-0.52m -0.32m 0.00m",  norm: "0m -1m 0m", title: "Sump Oil Drain Plug (K12B)", torque: "35 N·m (26.0 lbf-ft)", note: "~3.1L 0W-20 or 5W-30 full synthetic with new crush washer." },
+    { id: "oil-filter",cat: "oil",   pos: "-0.70m -0.24m 0.12m",  norm: "-1m 0m 0m", title: "Spin-On Oil Filter",         torque: "14 N·m (3/4 turn)",    note: "Oil rubber gasket first; tighten 3/4 turn after contact." }
+  ];
+  specs.forEach(s => {
+    const btn = document.createElement("button"); btn.className = "hotspot " + s.cat; btn.slot = "hotspot-" + s.id; btn.dataset.visibilityAttribute = "visible"; btn.dataset.position = s.pos; btn.dataset.normal = s.norm; btn.dataset.cat = s.cat;
+    btn.innerHTML = `<div class="annotation"><strong>${s.title}</strong><div class="spec">${s.torque}</div><div class="note">${s.note}</div></div>`;
+    btn.addEventListener("click", (e) => { e.stopPropagation(); document.querySelectorAll(".hotspot,.spec-card").forEach(x => x.classList.remove("selected", "active")); btn.classList.add("selected"); });
+    viewer.appendChild(btn);
+    let qBox = sb.querySelector("#quick-grp"); if (!qBox) { const qDet = document.createElement("details"); qDet.className = "sec-group"; qDet.open = false; qDet.innerHTML = `<summary style="color:#38bdf8;"><span>★ Quick Service Pins</span><span class="cnt">14</span></summary><div class="grp-body" id="quick-grp"></div>`; sb.appendChild(qDet); qBox = qDet.querySelector("#quick-grp"); } if (!qBox.querySelector(".hdr-" + s.cat)) { const h = document.createElement("h2"); h.className = "hdr-" + s.cat + " sec-" + s.cat; h.textContent = s.cat === "susp" ? "Front Suspension (Sec 2B)" : s.cat === "brake" ? "Brakes Front & Rear (4B/4C)" : "Engine Oil & Wheels"; qBox.appendChild(h); }
+    const card = document.createElement("div"); card.className = "spec-card " + s.cat; card.innerHTML = `<div class="t">${s.title}</div><div class="v">${s.torque}</div><div class="n">${s.note}</div>`;
+    card.onclick = () => { document.querySelectorAll(".hotspot,.spec-card").forEach(x => x.classList.remove("selected", "active")); btn.classList.add("selected"); card.classList.add("active"); flipCar(s.id === "oil-plug" || s.id === "oil-filter"); };
+    qBox.appendChild(card);
+  });
+    fetch("torques.json").then(r => r.json()).then(all => {
+    const zones = [
+      { re: /front.*brake|caliper|bleeder/i, pos: "-0.58m -0.18m 0.38m", norm: "0m 0m 1m", cat: "brake", label: "Front Brakes (Sec 4B)", under: false },
+      { re: /rear.*brake|drum|wheel cylinder|parking brake/i, pos: "0.56m -0.18m 0.38m", norm: "0m 0m 1m", cat: "brake", label: "Rear Brakes (Sec 4C)", under: false },
+      { re: /stabilizer|suspension arm|strut|knuckle|front.*hub|drive shaft/i, pos: "-0.48m -0.20m 0.34m", norm: "0m 0m 1m", cat: "susp", label: "Front Suspension (Sec 2B)", under: false },
+      { re: /rear.*axle|rear.*suspension|shock absorber|coil spring/i, pos: "0.52m -0.20m 0.34m", norm: "0m 0m 1m", cat: "susp", label: "Rear Suspension (Sec 2C)", under: false },
+      { re: /steering|tie-rod|rack|column/i, pos: "-0.42m -0.20m 0.16m", norm: "0m -1m 0m", cat: "susp", label: "Steering System (Sec 3B)", under: true },
+      { re: /oil|sump|drain|filter/i, pos: "-0.54m -0.27m 0.02m", norm: "0m -1m 0m", cat: "oil", label: "Engine Sump & Filter", under: true },
+      { re: /cylinder|camshaft|crank|valve|timing|piston|engine mechanical/i, pos: "-0.56m 0.04m 0.00m", norm: "0m 1m 0m", cat: "oil", label: "Engine Mechanical (Sec 1B)", under: false },
+      { re: /intake|throttle|manifold|fuel|injector|ignition|spark|emission/i, pos: "-0.50m 0.08m -0.12m", norm: "0m 1m 0m", cat: "oil", label: "Intake, Fuel & Ignition", under: false },
+      { re: /cooling|water pump|thermostat|radiator|hvac|a\/c|compressor/i, pos: "-0.72m 0.00m 0.08m", norm: "-1m 0m 0m", cat: "oil", label: "Cooling & A/C System", under: false },
+      { re: /starter|alternator|generator|ecm|battery|electrical/i, pos: "-0.62m 0.05m 0.18m", norm: "0m 1m 0m", cat: "oil", label: "Engine Electrical (Sec 1C)", under: false },
+      { re: /transaxle|transmission|clutch|flywheel|differential/i, pos: "-0.45m -0.24m -0.16m", norm: "0m -1m 0m", cat: "oil", label: "Transaxle & Clutch (Sec 5)", under: true },
+      { re: /exhaust|muffler|catalytic/i, pos: "0.08m -0.28m 0.00m", norm: "0m -1m 0m", cat: "oil", label: "Exhaust System (Sec 1K)", under: true },
+      { re: /wheel|tire/i, pos: "0.58m -0.18m 0.41m", norm: "0m 0m 1m", cat: "oil", label: "Wheels & Tires (Sec 2D)", under: false },
+      { re: /seat|airbag|belt|door|hood|bonnet|tailgate|bumper|body|wiper|glass/i, pos: "0.00m 0.22m 0.28m", norm: "0m 1m 0m", cat: "susp", label: "Body, Doors & Interior (Sec 8/9)", under: false }
+    ];
+    const zPins = {};
+    zones.forEach((z, i) => {
+      const b = document.createElement("button"); b.className = "hotspot " + z.cat; b.slot = "hotspot-zone-" + i; b.dataset.visibilityAttribute = "visible";
+      b.dataset.position = z.pos; b.dataset.normal = z.norm; b.dataset.cat = z.cat;
+      b.innerHTML = `<div class="annotation"><strong>${z.label}</strong><div class="spec" id="z-spec-${i}"></div><div class="note" id="z-note-${i}"></div></div>`;
+      b.addEventListener("click", (e) => { e.stopPropagation(); document.querySelectorAll(".hotspot,.spec-card").forEach(x => x.classList.remove("selected", "active")); b.classList.add("selected"); flipCar(z.under); });
+      viewer.appendChild(b); zPins[i] = b;
+    });
+    const hdr = document.createElement("h2"); hdr.className = "sec-oil"; hdr.textContent = "All Manual Chapters"; sb.appendChild(hdr);
+    const groups = {};
+    all.filter(x => !/^0[AB]\b/i.test(x.section)).forEach(item => {
+      const chap = item.section.split(">")[0].trim();
+      if (!groups[chap]) {
+        const det = document.createElement("details"); det.className = "sec-group";
+        det.innerHTML = `<summary><span>${chap}</span><span class="cnt">0</span></summary><div class="grp-body"></div>`;
+        sb.appendChild(det); groups[chap] = { det, body: det.querySelector(".grp-body"), count: 0 };
+      }
+      const txt = (item.section + " " + item.part).toLowerCase();
+      let zi = zones.findIndex(z => z.re.test(txt)); if (zi < 0) zi = 13;
+      const cat = zones[zi].cat, tid = item.file.replace(/\.html?$/i, "");
+      const card = document.createElement("div"); card.className = "spec-card " + cat + " manual-item"; card.dataset.search = txt + " " + item.nm;
+      const val = item.lbft ? item.nm + " N·m (" + item.lbft + " lbf-ft)" : item.nm + " N·m";
+      card.innerHTML = `<div class="t">${item.part}</div><div class="v">${val}</div><div class="n">${item.section}</div><a href="reader.html?m=aenap70a&t=${tid}" target="_blank" onclick="event.stopPropagation()" style="display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:#38bdf8;text-decoration:none;">Open Factory Page →</a>`;
+      card.onclick = () => {
+        document.querySelectorAll(".hotspot,.spec-card").forEach(x => x.classList.remove("selected", "active")); card.classList.add("active");
+        document.getElementById("z-spec-" + zi).textContent = item.part + ": " + val;
+        document.getElementById("z-note-" + zi).innerHTML = `${item.section}<br><a href="reader.html?m=aenap70a&t=${tid}" target="_blank" style="display:inline-block;margin-top:4px;color:#38bdf8;font-weight:700;text-decoration:none;">Open Factory Page →</a>`;
+        zPins[zi].classList.add("selected"); flipCar(zones[zi].under);
+      };
+      groups[chap].body.appendChild(card); groups[chap].count++; groups[chap].det.querySelector(".cnt").textContent = groups[chap].count;
+    });
+    const runSearch = () => {
+      const q = document.getElementById("tq-search").value.toLowerCase().trim();
+      Object.values(groups).forEach(g => {
+        let vis = 0;
+        g.body.querySelectorAll(".manual-item").forEach(el => { const m = !q || el.dataset.search.includes(q); el.style.display = m ? "block" : "none"; if (m) vis++; });
+        g.det.style.display = vis > 0 ? "block" : "none";
+        if (q && vis > 0) g.det.open = true;
+      });
+    };
+    runSearch(); document.getElementById("tq-search").addEventListener("input", runSearch);
+  });
+  viewer.addEventListener("click", (e) => { document.querySelectorAll(".hotspot").forEach(h => h.classList.remove("selected")); if (!pickMode) return; const hit = viewer.positionAndNormalFromPoint(e.clientX, e.clientY); if (hit) document.getElementById("status-text").textContent = 'Clicked 3D point: pos: "' + hit.position.x.toFixed(3) + 'm ' + hit.position.y.toFixed(3) + 'm ' + hit.position.z.toFixed(3) + 'm"'; });
+  function filterPins(cat, el) { flipCar(cat === "oil"); document.querySelectorAll(".controls button").forEach(b => { if (b.id !== "coord-btn") b.classList.remove("active"); }); el.classList.add("active"); document.querySelectorAll(".hotspot").forEach(h => { h.classList.toggle("hidden", cat !== "all" && h.dataset.cat !== cat); }); }
+  function setBg(v){const bgs={dark:"radial-gradient(circle at center, #1e293b 0%, #090d16 100%)",studio:"radial-gradient(circle at center, #ffffff 0%, #cbd5e1 100%)",grid:"linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px), radial-gradient(circle at center, #0369a1 0%, #082f49 100%)",sunset:"linear-gradient(180deg, #1e1b4b 0%, #7c2d12 58%, #18181b 60%, #09090b 100%)"};viewer.style.background=bgs[v]||bgs.dark;viewer.style.backgroundSize=v==="grid"?"28px 28px, 28px 28px, 100% 100%":"auto";viewer.exposure=v==="studio"?"0.95":"1.1";} function setBg(v){const bgs={dark:"radial-gradient(circle at center, #1e293b 0%, #090d16 100%)",studio:"radial-gradient(circle at center, #ffffff 0%, #cbd5e1 100%)",grid:"linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px), radial-gradient(circle at center, #0369a1 0%, #082f49 100%)"};viewer.style.background=bgs[v]||bgs.dark;viewer.style.backgroundSize=v==="grid"?"28px 28px, 28px 28px, 100% 100%":"auto";viewer.exposure=v==="studio"?"0.95":"1.1";} setBg("grid"); function toggleCoordPicker() { pickMode = !pickMode; const btn = document.getElementById("coord-btn"); btn.textContent = "Coords: " + (pickMode ? "ON" : "OFF"); btn.classList.toggle("active", pickMode); }
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
