@@ -102,8 +102,7 @@
   specs.forEach(s => {
     const btn = document.createElement("button"); btn.className = "hotspot " + s.cat; btn.slot = "hotspot-" + s.id; btn.dataset.visibilityAttribute = "visible"; btn.dataset.position = s.pos; btn.dataset.normal = s.norm; btn.dataset.cat = s.cat;
     btn.innerHTML = `<div class="annotation"><strong>${s.title}</strong><div class="spec">${s.torque}</div><div class="note">${s.note}</div></div>`;
-    btn.addEventListener("click", (e) => { e.stopPropagation(); document.querySelectorAll(".hotspot,.spec-card").forEach(x => x.classList.remove("selected", "active")); btn.classList.add("selected"); });
-    viewer.appendChild(btn);
+    btn.addEventListener("click", (e) => { e.stopPropagation(); document.querySelectorAll(".hotspot,.spec-card").forEach(x => x.classList.remove("selected", "active")); document.querySelectorAll("#sidebar details").forEach(d => d.open = false); btn.classList.add("selected"); const secMap = { "arm-front": "2B", "arm-rear": "2B", "ball-joint": "2B", "drop-link": "2B", "hose-strut": "2B", "f-carrier": "4B", "f-pin": "4B", "f-hose": "4B", "bleeder": "4B", "r-carrier": "4C", "r-pin": "4C", "wheel-lug": "2D", "oil-plug": "1E", "oil-filter": "1E" }; const targetDet = sb.querySelector(`details[data-code="${secMap[s.id]}"]`); if (targetDet) { targetDet.open = true; const kw = s.id.includes("filter") ? "filter" : s.id.includes("plug") ? "drain" : s.id.includes("wheel") ? "wheel" : s.title.toLowerCase().split(" ")[0]; const matchCard = [...targetDet.querySelectorAll(".spec-card")].find(c => c.dataset.search?.includes(kw)) || targetDet.querySelector(".spec-card"); if (matchCard) { matchCard.classList.add("active"); matchCard.scrollIntoView({ behavior: "smooth", block: "center" }); } } }); viewer.appendChild(btn);
     let qBox = sb.querySelector("#quick-grp"); if (!qBox) { const qDet = document.createElement("details"); qDet.className = "sec-group"; qDet.open = false; qDet.innerHTML = `<summary style="color:#38bdf8;"><span>★ Quick Service Pins</span><span class="cnt">14</span></summary><div class="grp-body" id="quick-grp"></div>`; sb.appendChild(qDet); qBox = qDet.querySelector("#quick-grp"); } if (!qBox.querySelector(".hdr-" + s.cat)) { const h = document.createElement("h2"); h.className = "hdr-" + s.cat + " sec-" + s.cat; h.textContent = s.cat === "susp" ? "Front Suspension (Sec 2B)" : s.cat === "brake" ? "Brakes Front & Rear (4B/4C)" : "Engine Oil & Wheels"; qBox.appendChild(h); }
     const card = document.createElement("div"); card.className = "spec-card " + s.cat; card.innerHTML = `<div class="t">${s.title}</div><div class="v">${s.torque}</div><div class="n">${s.note}</div>`;
     card.onclick = () => { document.querySelectorAll(".hotspot,.spec-card").forEach(x => x.classList.remove("selected", "active")); btn.classList.add("selected"); card.classList.add("active"); flipCar(s.id === "oil-plug" || s.id === "oil-filter"); };
@@ -131,7 +130,7 @@
       const b = document.createElement("button"); b.className = "hotspot " + z.cat; b.slot = "hotspot-zone-" + i; b.dataset.visibilityAttribute = "visible";
       b.dataset.position = z.pos; b.dataset.normal = z.norm; b.dataset.cat = z.cat;
       b.innerHTML = `<div class="annotation"><strong>${z.label}</strong><div class="spec" id="z-spec-${i}"></div><div class="note" id="z-note-${i}"></div></div>`;
-      b.addEventListener("click", (e) => { e.stopPropagation(); document.querySelectorAll(".hotspot,.spec-card").forEach(x => x.classList.remove("selected", "active")); b.classList.add("selected"); flipCar(z.under); });
+      b.addEventListener("click", (e) => { e.stopPropagation(); document.querySelectorAll(".hotspot,.spec-card").forEach(x => x.classList.remove("selected", "active")); b.classList.add("selected"); flipCar(z.under); const firstCard=sb.querySelector(`.manual-item[data-zone="${i}"]`); if(firstCard){ const det=firstCard.closest("details"); if(det) det.open=true; firstCard.classList.add("active"); firstCard.scrollIntoView({behavior:"smooth",block:"center"}); } });
       viewer.appendChild(b); zPins[i] = b;
     });
     const hdr = document.createElement("h2"); hdr.className = "sec-oil"; hdr.textContent = "All Manual Chapters"; sb.appendChild(hdr);
@@ -139,14 +138,14 @@
     all.filter(x => !/^0[AB]\b/i.test(x.section)).forEach(item => {
       const chap = item.section.split(">")[0].trim();
       if (!groups[chap]) {
-        const det = document.createElement("details"); det.className = "sec-group";
+        const det = document.createElement("details"); det.className = "sec-group"; det.dataset.code = chap.split("-")[0].trim().toUpperCase();
         det.innerHTML = `<summary><span>${chap}</span><span class="cnt">0</span></summary><div class="grp-body"></div>`;
         sb.appendChild(det); groups[chap] = { det, body: det.querySelector(".grp-body"), count: 0 };
       }
       const txt = (item.section + " " + item.part).toLowerCase();
       let zi = zones.findIndex(z => z.re.test(txt)); if (zi < 0) zi = 13;
       const cat = zones[zi].cat, tid = item.file.replace(/\.html?$/i, "");
-      const card = document.createElement("div"); card.className = "spec-card " + cat + " manual-item"; card.dataset.search = txt + " " + item.nm;
+      const card = document.createElement("div"); card.className = "spec-card " + cat + " manual-item"; card.dataset.zone = zi; card.dataset.zone = zi; card.dataset.search = txt + " " + item.nm;
       const val = item.lbft ? item.nm + " N·m (" + item.lbft + " lbf-ft)" : item.nm + " N·m";
       card.innerHTML = `<div class="t">${item.part}</div><div class="v">${val}</div><div class="n">${item.section}</div><a href="reader.html?m=aenap70a&t=${tid}" target="_blank" onclick="event.stopPropagation()" style="display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:#38bdf8;text-decoration:none;">Open Factory Page →</a>`;
       card.onclick = () => {
@@ -168,12 +167,15 @@
     };
     runSearch(); document.getElementById("tq-search").addEventListener("input", runSearch);
   });
-  viewer.addEventListener("click", (e) => { document.querySelectorAll(".hotspot").forEach(h => h.classList.remove("selected")); if (!pickMode) return; const hit = viewer.positionAndNormalFromPoint(e.clientX, e.clientY); if (hit) document.getElementById("status-text").textContent = 'Clicked 3D point: pos: "' + hit.position.x.toFixed(3) + 'm ' + hit.position.y.toFixed(3) + 'm ' + hit.position.z.toFixed(3) + 'm"'; });
+  sb.addEventListener("toggle", (e) => { if (e.target.tagName === "DETAILS" && e.target.open) { document.querySelectorAll("#sidebar details").forEach(d => { if (d !== e.target) d.open = false; }); } }, true); viewer.addEventListener("click", (e) => { document.querySelectorAll(".spec-card").forEach(c => c.classList.remove("active")); document.querySelectorAll("#sidebar details").forEach(d => d.open = false); document.querySelectorAll(".hotspot").forEach(h => h.classList.remove("selected")); if (!pickMode) return; const hit = viewer.positionAndNormalFromPoint(e.clientX, e.clientY); if (hit) document.getElementById("status-text").textContent = 'Clicked 3D point: pos: "' + hit.position.x.toFixed(3) + 'm ' + hit.position.y.toFixed(3) + 'm ' + hit.position.z.toFixed(3) + 'm"'; });
   function filterPins(cat, el) { flipCar(cat === "oil"); document.querySelectorAll(".controls button").forEach(b => { if (b.id !== "coord-btn") b.classList.remove("active"); }); el.classList.add("active"); document.querySelectorAll(".hotspot").forEach(h => { h.classList.toggle("hidden", cat !== "all" && h.dataset.cat !== cat); }); }
   function setBg(v){const bgs={dark:"radial-gradient(circle at center, #1e293b 0%, #090d16 100%)",studio:"radial-gradient(circle at center, #ffffff 0%, #cbd5e1 100%)",grid:"linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px), radial-gradient(circle at center, #0369a1 0%, #082f49 100%)",sunset:"linear-gradient(180deg, #1e1b4b 0%, #7c2d12 58%, #18181b 60%, #09090b 100%)"};viewer.style.background=bgs[v]||bgs.dark;viewer.style.backgroundSize=v==="grid"?"28px 28px, 28px 28px, 100% 100%":"auto";viewer.exposure=v==="studio"?"0.95":"1.1";} function setBg(v){const bgs={dark:"radial-gradient(circle at center, #1e293b 0%, #090d16 100%)",studio:"radial-gradient(circle at center, #ffffff 0%, #cbd5e1 100%)",grid:"linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px), radial-gradient(circle at center, #0369a1 0%, #082f49 100%)"};viewer.style.background=bgs[v]||bgs.dark;viewer.style.backgroundSize=v==="grid"?"28px 28px, 28px 28px, 100% 100%":"auto";viewer.exposure=v==="studio"?"0.95":"1.1";} setBg("grid"); function toggleCoordPicker() { pickMode = !pickMode; const btn = document.getElementById("coord-btn"); btn.textContent = "Coords: " + (pickMode ? "ON" : "OFF"); btn.classList.toggle("active", pickMode); }
 </script>
 </body>
 </html>
+
+
+
 
 
 
