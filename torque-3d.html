@@ -63,7 +63,7 @@
     <button class="btn-susp" onclick="filterPins('susp', this)">Front Susp (2B)</button>
     <button class="btn-brake" onclick="filterPins('brake', this)">Brakes (4B/4C)</button>
     <button class="btn-oil" onclick="filterPins('oil', this)">Oil &amp; Wheels</button>
-    <select id="bg-sel" onchange="setBg(this.value)" style="background:#334155;color:#e2e8f0;border:2px solid #475569;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;"><option value="grid" selected>BG: Blueprint</option><option value="dark">BG: Dark Garage</option><option value="studio">BG: Bright Studio</option></select> <button id="coord-btn" onclick="toggleCoordPicker()">Coords: OFF</button>
+    <select id="q-sel" onchange="viewer.src=this.value" style="background:#334155;color:#e2e8f0;border:2px solid #475569;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;"><option value="swift-zc72s.glb" selected>Model: Fast (3.4 MB)</option><option value="swift-great.glb">Model: Great (11.8 MB)</option><option value="swift-full.glb">Model: Ultra Original (41 MB)</option></select> <select id="bg-sel" onchange="setBg(this.value)" style="background:#334155;color:#e2e8f0;border:2px solid #475569;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;"><option value="grid" selected>BG: Blueprint</option><option value="dark">BG: Dark Garage</option><option value="studio">BG: Bright Studio</option></select> <button id="coord-btn" onclick="toggleCoordPicker()">Coords: OFF</button>
   </div>
 </header>
 <div id="main-area">
@@ -173,6 +173,8 @@
 </script>
 </body>
 </html>
+
+
 
 
 
