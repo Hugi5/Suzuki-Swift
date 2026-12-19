@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suzuki Swift ZC72S | Interactive Workshop</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--line:#26364d;--blue:#2875ed;--muted:#9fb0c6;--text:#edf4ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial}
+header{padding:18px 24px;background:#101b2c;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header a{color:#8dbbff;text-decoration:none;font-weight:700}h1{font-size:20px;margin:0}header span{color:var(--muted);font-size:13px}
+.layout{max-width:1500px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,.85fr);gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel h2{font-size:16px;margin:0;padding:14px 16px;border-bottom:1px solid var(--line)}
+.viewer{aspect-ratio:16/10;background:#070d17;position:relative}
+.viewer iframe{width:100%;height:100%;border:0}
+.note{padding:12px 16px;color:var(--muted);font-size:12px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;padding:12px}
+.filters button,.item{border:1px solid var(--line);background:#17263b;color:var(--text);border-radius:8px;cursor:pointer}
+.filters button{padding:8px 11px;font-weight:650}.filters button.active{background:var(--blue);border-color:var(--blue)}
+#parts{padding:0 12px 14px;display:grid;gap:8px}
+.item{padding:12px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.item:hover,.item.selected{border-color:#5596ff;background:#1a3150}
+.item strong{font-size:14px}.item small{color:var(--muted);grid-column:1}
+.value{font-size:18px;font-weight:800;white-space:nowrap}.value small{font-size:11px;display:block;text-align:right}
+.detail{margin:0 12px 14px;padding:13px;border:1px solid var(--line);border-radius:8px;background:#0d1726}
+.detail h3{margin:0 0 7px;font-size:15px}.detail p{margin:5px 0;color:var(--muted);font-size:13px}
+.detail a{color:#8dbbff}.tag{display:inline-block;font-size:11px;padding:3px 7px;border-radius:20px;background:#173c2c;color:#a6f0c2}
+footer{max-width:1500px;margin:0 auto;padding:0 20px 24px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:12px}.viewer{aspect-ratio:4/3}header{padding:14px}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Manuals</a><div><h1>SUZUKI SWIFT ZC72S / AZG412</h1><span>K12B 1.2L · Factory workshop torque reference</span></div></header>
+<div class="layout">
+<section class="panel">
+<h2>Vehicle view · Suzuki Swift 2011</h2>
+<div class="viewer">
+<iframe title="Suzuki Swift 2011 3D model" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen src="https://sketchfab.com/models/6f78f33ab96947cbbe0f935dbe17dbd0/embed?autostart=0&ui_theme=dark"></iframe>
+</div>
+<div class="note">Use the Sketchfab controls to rotate and zoom the vehicle. This embedded viewer is an initial visual reference; its geometry is not yet exposed to this page for precise 3D fastener hotspots.</div>
+</section>
+<section class="panel">
+<h2>Workshop components & torque values</h2>
+<div class="filters" id="filters"></div>
+<div id="parts"></div>
+<div class="detail" id="detail"><h3>Select a component</h3><p>Choose a category, then select a fastener to see its specification and factory manual reference.</p></div>
+</section>
+</div>
+<footer>Specifications shown here are transcribed from the English AZG412 K12B factory service manual. Asterisk-marked fasteners require the specified service procedure. Always check the full procedure before loosening or tightening a fastener.</footer>
+<script>
+const MANUAL="https://hugi5.github.io/Suzuki-Swift/reader.html?m=aenap70a";
+const groups={
+"Front suspension":{ref:"Section 2B · AENAP70A2207001",items:[
+["Strut bracket nut","90 Nm"],["Brake hose mounting bolt","26 Nm"],["Stabilizer joint nut","50 Nm"],["Strut support upper nut","50 Nm"],["Strut support lower nut","50 Nm"],["Suspension arm joint nut","55 Nm"],["Suspension arm front bushing bolt","95 Nm"],["Suspension arm rear bushing bolt","95 Nm"],["Stabilizer bar mounting bracket bolt*","30 Nm"],["Suspension frame mounting No. 1 bolt","95 Nm"],["Suspension frame mounting No. 2 bolt","95 Nm"]]},
+"Rear suspension":{ref:"Section 2C · AENAP70A2307001",items:[["Rear shock absorber upper nut","28 Nm"],["Rear shock absorber lower nut","90 Nm"],["Rear axle bolt","73 Nm"]]},
+"Brakes":{ref:"Sections 4B / 4C · AENAP70A4207001 / AENAP70A4307001",items:[["Front brake caliper pin bolt","26 Nm"],["Front brake caliper carrier bolt","85 Nm"],["Front brake flexible hose joint bolt","23 Nm"],["Front bleeder plug","8.3 Nm"],["Rear brake caliper pin bolt","26 Nm"],["Rear brake caliper carrier bolt","60 Nm"],["Rear flexible hose joint bolt","23 Nm"],["Rear bleeder plug","8.3 Nm"]]},
+"Wheels & driveshaft":{ref:"Sections 2D / 3A · AENAP70A2407001 / AENAP70A3117001",items:[["Wheel nut","85 Nm"],["Front driveshaft nut","175 Nm"]]},
+"Engine":{ref:"Section 1D · AENAP70A1407001",items:[["Cylinder head cover bolt*","3.0 → 5.0 → 7.5 Nm"],["PCV valve","2.5 Nm"],["VVT actuator bolt","60 Nm"],["Camshaft housing bolt*","11 Nm"],["Timing chain tensioner adjuster bolt","11 Nm"],["Timing chain cover plate bolt","11 Nm"],["Crankshaft pulley bolt","150 Nm"],["Engine harness ground bolt","11 Nm"],["Engine right mounting bracket bolt and nut","55 Nm"],["Engine left mounting bracket bolt and nut","55 Nm"],["Timing chain cover bolt","25 Nm"],["OCV bolt","11 Nm"],["Flywheel bolt","70 Nm"],["Timing chain guide bolt","11 Nm"],["Timing chain tensioner bolt","25 Nm"],["Cylinder head bolt*","20 → 40 Nm → +60° → +60°"],["Venturi plug","3.5 Nm"],["Connecting rod bolt*","15 Nm → +65°"],["Sensor plate bolt","11 Nm"],["Main bearing cap bolt*","20 → 40 Nm → +60°"],["Engine rear crankshaft oil seal housing bolt","11 Nm"]]},
+"Engine lubrication":{ref:"Section 1E · AENAP70A1507001",items:[["Oil pressure switch","13 Nm"],["Engine oil drain plug","35 Nm"],["Oil filter*","14 Nm"],["Oil pan baffle plate stud bolt","11 Nm"],["Oil pan baffle plate bolt","11 Nm"],["Oil pump strainer bolt*","11 Nm"],["Oil pump strainer bracket nut*","10 Nm"],["Oil pan bolt*","11 Nm"],["Transaxle bolt","55 Nm"],["Oil relief valve retainer","28 Nm"],["Oil pump rotor plate bolts","11 Nm"]]}
+};
+let current=Object.keys(groups)[0];
+const filters=document.getElementById("filters"),parts=document.getElementById("parts"),detail=document.getElementById("detail");
+function renderFilters(){filters.innerHTML="";Object.keys(groups).forEach(name=>{const b=document.createElement("button");b.textContent=name;b.className=name===current?"active":"";b.onclick=()=>{current=name;renderFilters();renderParts()};filters.appendChild(b)})}
+function renderParts(){parts.innerHTML="";groups[current].items.forEach(([name,torque])=>{const b=document.createElement("button");b.className="item";b.innerHTML='<strong></strong><span class="value"></span><small></small>';b.querySelector("strong").textContent=name;b.querySelector(".value").textContent=torque;b.querySelector("small").textContent=groups[current].ref;b.onclick=()=>{document.querySelectorAll(".item").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");detail.innerHTML="";const h=document.createElement("h3");h.textContent=name;const p=document.createElement("p");p.textContent="Factory specification: "+torque;const ref=document.createElement("p");ref.textContent=groups[current].ref;const link=document.createElement("a");link.href=MANUAL;link.target="_blank";link.rel="noopener";link.textContent="Open AZG412 workshop manual";detail.append(h,p,ref,link)};parts.appendChild(b)})}
+renderFilters();renderParts();
+</script>
+</body></html>
