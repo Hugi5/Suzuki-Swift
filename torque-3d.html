@@ -83,21 +83,21 @@
     viewer.cameraOrbit = "-35deg " + (under ? 162 : 75) + "deg " + o.radius + "m";
     viewer.fieldOfView = fov + "deg";
   }
-  const specs = [
-    { id: "arm-front", cat: "susp",  pos: "-0.46m -0.26m 0.34m",  norm: "0m 0m 1m",  title: "Lower Arm Front Bush Bolt",  torque: "95 N·m (70.0 lbf-ft)", note: "Sec 2B: Torque ON THE GROUND at curb weight after bouncing suspension." },
-    { id: "arm-rear",  cat: "susp",  pos: "-0.28m -0.26m 0.33m",  norm: "0m 0m 1m",  title: "Lower Arm Rear Bush Bolt",   torque: "95 N·m (70.0 lbf-ft)", note: "Sec 2B: Torque ON THE GROUND at curb weight after bouncing suspension." },
-    { id: "ball-joint",cat: "susp",  pos: "-0.55m -0.24m 0.43m",  norm: "0m 0m 1m",  title: "Suspension Arm Joint Nut",   torque: "55 N·m (40.5 lbf-ft)", note: "Sec 2B: Clean grease off taper first, torque to 55 N·m, fit retaining clip." },
-    { id: "drop-link", cat: "susp",  pos: "-0.48m -0.14m 0.41m",  norm: "0m 0m 1m",  title: "Stabilizer (Drop) Link Nuts",torque: "50 N·m (37.0 lbf-ft)", note: "Sec 2B: Hold center hex/flat while tightening so boot doesn't twist." },
-    { id: "hose-strut",cat: "susp",  pos: "-0.46m -0.06m 0.40m",  norm: "0m 0m 1m",  title: "Brake Hose Mounting Bolt",   torque: "26 N·m (19.5 lbf-ft)", note: "Sec 2B: Secures flex hose bracket to front strut." },
-    { id: "f-carrier", cat: "brake", pos: "-0.62m -0.19m 0.44m",  norm: "0m 0m 1m",  title: "Front Caliper Carrier Bolts",torque: "85 N·m (63.0 lbf-ft)", note: "Sec 4B: Do not twist flexible brake hose on install." },
-    { id: "f-pin",     cat: "brake", pos: "-0.65m -0.14m 0.45m",  norm: "0m 0m 1m",  title: "Front Caliper Pin Bolts",    torque: "26 N·m (19.5 lbf-ft)", note: "Sec 4B: Slide/guide pin bolts." },
-    { id: "f-hose",    cat: "brake", pos: "-0.57m -0.13m 0.44m",  norm: "0m 0m 1m",  title: "Front Flex Hose Joint Bolt", torque: "23 N·m (17.0 lbf-ft)", note: "Sec 4B: Banjo bolt at caliper (use new copper washers if opened)." },
-    { id: "bleeder",   cat: "brake", pos: "-0.61m -0.09m 0.45m",  norm: "0m 0m 1m",  title: "Brake Bleeder Plug (10 mm)", torque: "8.3 N·m (6.5 lbf-ft)", note: "Sec 4B: Snug gently and refit rubber dust cap." },
-    { id: "r-carrier", cat: "brake", pos: "0.62m -0.18m 0.38m",   norm: "0m 0m 1m",  title: "Rear Caliper Carrier Bolts", torque: "60 N·m (44.5 lbf-ft)", note: "Sec 4C: Wind rear piston clockwise in 1/4–1/2 turns; align pad pin." },
-    { id: "r-pin",     cat: "brake", pos: "0.64m -0.14m 0.38m",   norm: "0m 0m 1m",  title: "Rear Caliper Pin Bolts",     torque: "26 N·m (19.5 lbf-ft)", note: "Sec 4C: Rear guide/slider pin bolts." },
-    { id: "wheel-lug", cat: "oil",   pos: "0.59m -0.18m 0.45m",   norm: "0m 0m 1m",  title: "Wheel Bolts (All 4)",    torque: "85 N·m (63.0 lbf-ft)", note: "Tighten in star pattern on ground." },
-    { id: "oil-plug",  cat: "oil",   pos: "-0.52m -0.32m 0.00m",  norm: "0m -1m 0m", title: "Sump Oil Drain Plug (K12B)", torque: "35 N·m (26.0 lbf-ft)", note: "~3.1L 0W-20 or 5W-30 full synthetic with new crush washer." },
-    { id: "oil-filter",cat: "oil",   pos: "-0.70m -0.24m 0.12m",  norm: "-1m 0m 0m", title: "Spin-On Oil Filter",         torque: "14 N·m (3/4 turn)",    note: "Oil rubber gasket first; tighten 3/4 turn after contact." }
+    const specs = [
+    { id: "arm-front", cat: "susp",  pos: "-0.48m -0.29m 0.24m",  norm: "0m -1m 0m", title: "Lower Arm Front Bush Bolt",  torque: "95 N·m (70.0 lbf-ft)", note: "Sec 2B: Torque ON THE GROUND at curb weight after bouncing suspension." },
+    { id: "arm-rear",  cat: "susp",  pos: "-0.30m -0.29m 0.22m",  norm: "0m -1m 0m", title: "Lower Arm Rear Bush Bolt",   torque: "95 N·m (70.0 lbf-ft)", note: "Sec 2B: Torque ON THE GROUND at curb weight after bouncing suspension." },
+    { id: "ball-joint",cat: "susp",  pos: "-0.56m -0.27m 0.38m",  norm: "0m 0m 1m",  title: "Suspension Arm Joint Nut",   torque: "55 N·m (40.5 lbf-ft)", note: "Sec 2B: Clean grease off taper first, torque to 55 N·m, fit retaining clip." },
+    { id: "drop-link", cat: "susp",  pos: "-0.54m -0.23m 0.39m",  norm: "0m 0m 1m",  title: "Stabilizer (Drop) Link Nuts",torque: "50 N·m (37.0 lbf-ft)", note: "Sec 2B: Hold center hex/flat while tightening so boot doesn't twist." },
+    { id: "hose-strut",cat: "susp",  pos: "-0.55m -0.20m 0.39m",  norm: "0m 0m 1m",  title: "Brake Hose Mounting Bolt",   torque: "26 N·m (19.5 lbf-ft)", note: "Sec 2B: Secures flex hose bracket to front strut." },
+    { id: "f-carrier", cat: "brake", pos: "-0.61m -0.22m 0.40m",  norm: "0m 0m 1m",  title: "Front Caliper Carrier Bolts",torque: "85 N·m (63.0 lbf-ft)", note: "Sec 4B: Do not twist flexible brake hose on install." },
+    { id: "f-pin",     cat: "brake", pos: "-0.62m -0.25m 0.40m",  norm: "0m 0m 1m",  title: "Front Caliper Pin Bolts",    torque: "26 N·m (19.5 lbf-ft)", note: "Sec 4B: Slide/guide pin bolts." },
+    { id: "f-hose",    cat: "brake", pos: "-0.59m -0.27m 0.40m",  norm: "0m 0m 1m",  title: "Front Flex Hose Joint Bolt", torque: "23 N·m (17.0 lbf-ft)", note: "Sec 4B: Banjo bolt at caliper (use new copper washers if opened)." },
+    { id: "bleeder",   cat: "brake", pos: "-0.58m -0.21m 0.40m",  norm: "0m 0m 1m",  title: "Brake Bleeder Plug (10 mm)", torque: "8.3 N·m (6.5 lbf-ft)", note: "Sec 4B: Snug gently and refit rubber dust cap." },
+    { id: "r-carrier", cat: "brake", pos: "0.57m -0.22m 0.40m",   norm: "0m 0m 1m",  title: "Rear Caliper Carrier Bolts", torque: "60 N·m (44.5 lbf-ft)", note: "Sec 4C: Wind rear piston clockwise in 1/4–1/2 turns; align pad pin." },
+    { id: "r-pin",     cat: "brake", pos: "0.56m -0.25m 0.40m",   norm: "0m 0m 1m",  title: "Rear Caliper Pin Bolts",     torque: "26 N·m (19.5 lbf-ft)", note: "Sec 4C: Rear guide/slider pin bolts." },
+    { id: "wheel-lug", cat: "oil",   pos: "0.60m -0.24m 0.41m",   norm: "0m 0m 1m",  title: "Wheel Bolts (All 4)",        torque: "85 N·m (63.0 lbf-ft)", note: "Tighten in star pattern on ground." },
+    { id: "oil-plug",  cat: "oil",   pos: "-0.54m -0.31m 0.00m",  norm: "0m -1m 0m", title: "Sump Oil Drain Plug (K12B)", torque: "35 N·m (26.0 lbf-ft)", note: "~3.1L 0W-20 or 5W-30 full synthetic with new crush washer." },
+    { id: "oil-filter",cat: "oil",   pos: "-0.68m -0.30m 0.08m",  norm: "0m -1m 0m", title: "Spin-On Oil Filter",         torque: "14 N·m (3/4 turn)",    note: "Oil rubber gasket first; tighten 3/4 turn after contact." }
   ];
   specs.forEach(s => {
     const btn = document.createElement("button"); btn.className = "hotspot " + s.cat; btn.slot = "hotspot-" + s.id; btn.dataset.visibilityAttribute = "visible"; btn.dataset.position = s.pos; btn.dataset.normal = s.norm; btn.dataset.cat = s.cat;
@@ -173,6 +173,7 @@
 </script>
 </body>
 </html>
+
 
 
 
