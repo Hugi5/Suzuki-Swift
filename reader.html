@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Suzuki Swift Service Manual</title>
 <link rel="stylesheet" href="assets/config8/modslist.css">
-<script>window.RufflePlayer={config:{preferredRenderer:"canvas",autoplay:"on",unmuteOverlay:"hidden"}};</script>
-<script src="https://unpkg.com"></script>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; }
@@ -31,12 +29,18 @@
   .tbtn.active { background: #2563eb; color: #fff; font-weight: 600; }
   #content { max-width: 960px; margin: 0 auto; line-height: 1.5; }
   #content img, #content object, #content ruffle-player { max-width: 100%; }
+  #content .btnPrecautions { cursor: pointer; }
+  #content .btnPrecautions img { max-width: none; }
+  .diagram { display: inline-block; max-width: 100%; height: auto; object-fit: contain; }
   #modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.85); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
   #modal.open { display: flex; }
   #modalBox { background: #fff; width: 92vw; height: 88vh; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
   #modalTop { background: #0f172a; color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
   #modalClose { background: #ef4444; color: #fff; border: none; border-radius: 5px; padding: 5px 12px; cursor: pointer; font-weight: 600; }
   #modalBody { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 12px; }
+  #modalBody.list { display: block; padding: 16px 24px; }
+  #modalBody.list h3 { font-size: 14px; margin: 16px 0 6px; }
+  #modalBody.list .tbtn { font-size: 14px; padding: 8px; color: #1d4ed8; }
   @media (max-width: 768px) { .wrap { flex-direction: column; } aside { width: 100%; max-height: 40vh; border-bottom: 1px solid #cbd5e1; } }
 </style>
 </head>
@@ -68,12 +72,12 @@
   </div>
 </div>
 <script>
-let allManuals = [], curM = "", curToc = [], curMode = "all", imgMap = {};
+let allManuals = [], curM = "", curT = "", curToc = [], curMode = "all", imgMap = {}, loadSeq = 0;
 function setMode(mode, btn) {
   curMode = mode;
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   if (btn) btn.classList.add("active");
-  render(document.getElementById("qBox").value); const jumpT = new URLSearchParams(location.search).get("t"); if (jumpT) loadT(jumpT);
+  render(document.getElementById("qBox").value);
 }
 async function init() {
   allManuals = await (await fetch("manuals.json")).json();
@@ -85,10 +89,14 @@ async function init() {
   const langs = [...new Map(allManuals.map(m => [m.lang, m.langName])).entries()];
   langs.forEach(([code, name]) => lSel.add(new Option(name, code)));
   lSel.value = startManual ? startManual.lang : (langs.some(([c]) => c === "en") ? "en" : langs.at(0).at(0));
-  lSel.onchange = () => updateModels(lSel.value, null);
-  updateModels(lSel.value, startManual ? startManual.id : null);
+  lSel.onchange = () => {
+    const same = allManuals.filter(x => x.id.slice(3) === curM.slice(3));
+    const other = same.find(x => x.lang === lSel.value) || same.find(x => x.lang === "en");
+    updateModels(lSel.value, other ? other.id : null, curT, "push");
+  };
+  updateModels(lSel.value, startManual ? startManual.id : null, params.get("t"), "replace");
 }
-function updateModels(lang, preferredId) {
+function updateModels(lang, preferredId, topic, nav) {
   const mSel = document.getElementById("mSel");
   mSel.innerHTML = "";
   const list = ["ap70a", "ap70b", "bp70a", "cp70a"].map(code => {
@@ -97,15 +105,45 @@ function updateModels(lang, preferredId) {
     return nat ? { m: nat, suffix: "" } : (fb ? { m: fb, suffix: " [EN]" } : null);
   }).filter(Boolean);
   list.forEach(({ m, suffix }) => mSel.add(new Option(`${m.name}${suffix} (${m.count})`, m.id)));
-  mSel.onchange = () => loadM(mSel.value);
+  mSel.onchange = () => loadM(mSel.value, curT, "push");
   if (preferredId && list.some(x => x.m.id === preferredId)) mSel.value = preferredId;
-  if (list.length) loadM(mSel.value);
+  if (list.length) loadM(mSel.value, topic, nav);
 }
-async function loadM(id) {
-  curM = id; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZH412" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412"; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZH412" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412";
-  const startT = new URLSearchParams(location.search).get("t"); history.replaceState(null, "", `?m=${id}` + (startT ? `&t=${startT}` : ""));
-  const b3Init=document.getElementById("btn3d");if(b3Init)b3Init.href=`torque-3d.html?m=${id}`;curToc = await (await fetch(`manuals/${id}/toc.json`)).json();
-  render(document.getElementById("qBox").value); const jumpT = new URLSearchParams(location.search).get("t"); if (jumpT) loadT(jumpT);
+const MODEL_CODES = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZH412" };
+const PLACEHOLDER = "<h2>Select a procedure from the left menu.</h2>";
+// Topic ids are the manual id (8 chars) + 7 chars, optionally followed by a
+// 3-digit sub-section or "#anchor". Only the first 15 chars name a page.
+const pageId = tid => tid.split("#")[0].slice(0, 15);
+const findTopic = id => curToc.flatMap(sec => sec.topics).find(t => t.id === id);
+// nav: "push" adds a history entry, "replace" rewrites the current one, "none" leaves it alone.
+function setUrl(nav) {
+  if (nav === "none") return;
+  const url = `?m=${curM}` + (curT ? `&t=${encodeURIComponent(curT)}` : "");
+  if (nav === "push") {
+    history.replaceState({ y: document.querySelector("main").scrollTop }, "");
+    history.pushState(null, "", url);
+  } else history.replaceState(null, "", url);
+}
+async function loadM(id, topic, nav) {
+  const seq = ++loadSeq;
+  const toc = await (await fetch(`manuals/${id}/toc.json`)).json();
+  if (seq !== loadSeq) return;
+  const prevM = curM, prevTitle = topic && findTopic(pageId(topic))?.title;
+  curM = id;
+  curToc = toc;
+  document.getElementById("partsBadge").textContent = MODEL_CODES[id.slice(3).toLowerCase()] || "AZG412";
+  document.getElementById("btn3d").href = `torque-3d.html?m=${id}`;
+  render(document.getElementById("qBox").value);
+  // Keep the same procedure open when switching edition. Translations share their numbering, but
+  // other engines reuse the same number for different procedures, so there the title must match too.
+  let t = topic || "";
+  if (t && !/^Foreword/i.test(t)) t = id.toUpperCase() + t.slice(8);
+  const match = t && findTopic(pageId(t));
+  const sameModel = !prevM || t === topic || prevM.slice(3) === id.slice(3);
+  if (match && (sameModel || match.title === prevTitle)) return loadT(t, null, nav);
+  curT = "";
+  setUrl(nav);
+  document.getElementById("content").innerHTML = PLACEHOLDER;
 }
 function render(q) {
   const sb = document.getElementById("sb");
@@ -120,13 +158,13 @@ function render(q) {
     });
     if (!items.length) return;
     const d = document.createElement("details");
-    if (s) d.open = true;
+    if (s || items.some(t => t.id === pageId(curT))) d.open = true;
     const sum = document.createElement("summary");
     sum.textContent = sec.title;
     d.appendChild(sum);
     items.forEach(t => {
       const b = document.createElement("button");
-      b.className = "tbtn";
+      b.className = "tbtn" + (t.id === pageId(curT) ? " active" : "");
       b.dataset.id = t.id;
       b.textContent = t.title;
       b.onclick = () => loadT(t.id, b);
@@ -135,27 +173,91 @@ function render(q) {
     sb.appendChild(d);
   });
 }
-async function loadT(tid, btn) {
-  const cleanId = tid.split("#").at(0);
+async function loadT(tid, btn, nav = "push", scrollY = 0) {
+  const seq = ++loadSeq;
+  const cleanId = pageId(tid);
+  if (tid === curT && nav === "push") nav = "none";
+  const c = document.getElementById("content");
+  const samePage = cleanId === pageId(curT) && c.querySelector(".servinfo");
+  curT = tid;
+  setUrl(nav);
   document.querySelectorAll(".tbtn.active").forEach(x => x.classList.remove("active"));
-  const targetBtn = btn || document.querySelector(`.tbtn[data-id="${cleanId}"]`);
-  if (targetBtn) { const b3=document.getElementById("btn3d"); if(b3) b3.href=`torque-3d.html?m=${curM}&t=${cleanId}&q=`+encodeURIComponent(targetBtn.textContent.split(" ")[0]);
+  const targetBtn = btn || document.querySelector(`#sb .tbtn[data-id="${cleanId}"]`);
+  if (targetBtn) {
     targetBtn.classList.add("active");
     if (targetBtn.parentElement) targetBtn.parentElement.open = true;
   }
-  const c = document.getElementById("content");
-  c.innerHTML = "<p>Loading...</p>";
-  const res = await fetch(`manuals/${curM}/pages/${cleanId}.html`);
-  c.innerHTML = res.ok ? await res.text() : `<p>Procedure ${cleanId} not found.</p>`;
-  c.querySelectorAll("img").forEach(im => {
-    let raw = im.getAttribute("src");
-    if (!raw) return;
-    raw = raw.replace(/^manuals\/[^/]+\/symbol\//i, "assets/symbol/");
-    const fixed = imgMap[raw.toLowerCase()] || raw;
-    im.src = fixed;
+  const topic = findTopic(cleanId);
+  if (topic) document.getElementById("btn3d").href = `torque-3d.html?m=${curM}&t=${cleanId}&q=` + encodeURIComponent(topic.title.split(" ")[0]);
+  if (!samePage) {
+    c.innerHTML = "<p>Loading...</p>";
+    const res = await fetch(`manuals/${curM}/pages/${cleanId}.html`);
+    const html = res.ok ? await res.text() : `<p>Procedure ${cleanId} not found.</p>`;
+    if (seq !== loadSeq) return;
+    // Build off-document so the browser never tries to start the Flash plugin.
+    const tpl = document.createElement("template");
+    tpl.innerHTML = html;
+    tpl.content.querySelectorAll("img").forEach(im => {
+      const raw = im.getAttribute("src");
+      if (raw) im.setAttribute("src", resolveAsset(raw.replace(/^manuals\/[^/]+\/symbol\//i, "assets/symbol/")));
+    });
+    tpl.content.querySelectorAll("object").forEach(replaceFlash);
+    c.replaceChildren(tpl.content);
+    linkTocTable(c);
+  }
+  const anchor = tid.includes("#") ? tid.split("#")[1] : (tid.length > 15 ? tid : "");
+  const target = anchor && document.getElementById(anchor);
+  if (target && !scrollY) target.scrollIntoView();
+  else document.querySelector("main").scrollTop = scrollY;
+}
+const resolveAsset = src => imgMap[src.toLowerCase()] || src;
+// Most drawings also exist as a larger JPG with the same name; the rest need Ruffle.
+const jpgFor = swf => imgMap[swf.toLowerCase().replace(/\.swf$/, ".jpg")];
+function replaceFlash(obj) {
+  const src = obj.querySelector('param[name="movie"]')?.getAttribute("value") || obj.querySelector("embed")?.getAttribute("src");
+  if (!src) return;
+  const w = parseInt(obj.getAttribute("width")) || 400, h = parseInt(obj.getAttribute("height")) || 300;
+  const el = diagram(src);
+  el.classList.add("diagram");
+  el.style.width = w + "px";
+  el.style.aspectRatio = `${w} / ${h}`;
+  obj.replaceWith(el);
+}
+function diagram(src) {
+  const still = /\.swf$/i.test(src) ? jpgFor(src) : resolveAsset(src);
+  if (still) {
+    const im = document.createElement("img");
+    im.src = still;
+    im.alt = "Diagram " + still.split("/").pop();
+    return im;
+  }
+  const box = document.createElement("div");
+  mountFlash(box, resolveAsset(src));
+  return box;
+}
+let ruffleReady = null;
+function loadRuffle() {
+  return ruffleReady ||= new Promise((ok, fail) => {
+    window.RufflePlayer = { config: { publicPath: "assets/ruffle/", polyfills: false, autoplay: "on", unmuteOverlay: "hidden", splashScreen: false, contextMenu: "off" } };
+    const s = document.createElement("script");
+    s.src = "assets/ruffle/ruffle.js";
+    s.onload = () => ok(window.RufflePlayer.newest());
+    s.onerror = () => { ruffleReady = null; s.remove(); fail(new Error("Ruffle did not load")); };
+    document.head.appendChild(s);
   });
-  linkTocTable(c);
-  document.querySelector("main").scrollTop = 0;
+}
+async function mountFlash(box, src) {
+  try {
+    const ruffle = await loadRuffle();
+    if (!box.isConnected) return;
+    const player = ruffle.createPlayer();
+    player.style.cssText = "display:block;width:100%;height:100%";
+    box.appendChild(player);
+    await player.ruffle().load({ url: src });
+  } catch (e) {
+    console.error(e);
+    box.textContent = "This diagram could not be displayed (" + src.split("/").pop() + ").";
+  }
 }
 function linkTocTable(c) {
   if (!c.querySelector(".foreword table")) return;
@@ -180,21 +282,43 @@ function linkTocTable(c) {
 }
 function closeModal() {
   document.getElementById("modal").classList.remove("open");
-  document.getElementById("modalBody").innerHTML = "";
+  document.getElementById("modalBody").replaceChildren();
 }
-window.expandImage = function(rawSrc, type) {
-  const src = imgMap[rawSrc.toLowerCase()] || rawSrc;
+function openModal(title, el, isList) {
   const mb = document.getElementById("modalBody");
-  document.getElementById("modalTitle").textContent = src.split("/").pop();
+  mb.classList.toggle("list", !!isList);
+  document.getElementById("modalTitle").textContent = title;
   document.getElementById("modal").classList.add("open");
-  if ((type && type.toLowerCase() === "swf") || src.toLowerCase().endsWith(".swf")) {
-    mb.innerHTML = `<object type="application/x-shockwave-flash" data="${src}" width="100%" height="100%" style="width:100%;height:78vh;display:block;"><param name="movie" value="${src}"><embed src="${src}" width="100%" height="100%" type="application/x-shockwave-flash"></object>`;
-  } else {
-    mb.innerHTML = `<img src="${src}" alt="Diagram" style="max-width:100%;max-height:78vh;">`;
-  }
+  mb.replaceChildren(el);
+}
+window.expandImage = function(rawSrc) {
+  const el = diagram(rawSrc);
+  // Drawings are small: enlarge them to fill the viewer, keeping proportions.
+  el.style.cssText = "width:100%;height:100%;object-fit:contain";
+  openModal(rawSrc.split("/").pop(), el);
+};
+// Precautions that apply to a procedure: its own sub-section, its section, then section 00.
+// In the 7 chars after the manual id, chars 1-3 are the sub-section and char 4 is "0" for precautions.
+window.showPrexns = function(tid) {
+  const prefix = tid.slice(0, 8), code = tid.slice(8, 11), box = document.createElement("div");
+  [...new Set([code + "0", code[0] + "000", "0000"])].forEach(k => {
+    const sec = curToc.find(x => x.topics.some(t => t.id.startsWith(prefix + k)));
+    if (!sec) return;
+    const h = document.createElement("h3");
+    h.textContent = sec.title;
+    box.appendChild(h);
+    sec.topics.filter(t => t.id.startsWith(prefix + k)).forEach(t => {
+      const b = document.createElement("button");
+      b.className = "tbtn";
+      b.textContent = t.title;
+      b.onclick = () => { closeModal(); loadT(t.id); };
+      box.appendChild(b);
+    });
+  });
+  openModal("Precautions", box, true);
 };
 const vinEl = document.getElementById("vinBox");
-vinEl.value = localStorage.getItem("suzuki_vin") || "https://partsouq.com/catalogs/suzuki/vehicle/vin/tsmnzc72s00142949/c2x4e/record/exact/1319592/";
+vinEl.value = localStorage.getItem("suzuki_vin") || "";
 vinEl.oninput = () => localStorage.setItem("suzuki_vin", vinEl.value.trim());
 function openParts() {
   const raw = (document.getElementById("vinBox")?.value || "").trim();
@@ -212,6 +336,16 @@ window.jumpSIE = id => loadT(id, null);
 window.xref = id => loadT(id, null);
 window.showTool = num => alert("Special Tool Number: " + num);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+window.addEventListener("popstate", e => {
+  closeModal();
+  const p = new URLSearchParams(location.search), m = allManuals.find(x => x.id === p.get("m")), t = p.get("t");
+  if (!m) return;
+  if (m.id !== curM) {
+    document.getElementById("langSel").value = m.lang;
+    updateModels(m.lang, m.id, t, "none");
+  } else if (t) loadT(t, null, "none", e.state?.y || 0);
+  else loadM(m.id, "", "none");
+});
 document.getElementById("qBox").oninput = e => render(e.target.value);
 init();
 </script>
