@@ -1,0 +1,53 @@
+body { min-height: 100vh; }
+main { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px 40px; flex: 1; }
+h2 { margin: 40px 0 12px; font-size: 19px; }
+
+.hero { display: grid; grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); align-items: center; gap: 40px; padding: 44px 0 8px; }
+.hero h1 { margin: 0 0 24px; font-size: 26px; font-weight: 700; line-height: 1.2; }
+.hero h1 svg { display: block; width: min(330px, 80%); margin-bottom: 12px; fill: var(--brand); }
+.car { display: block; width: 100%; height: auto; }
+
+.finder { padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.finder label { font-size: 13px; font-weight: 600; }
+.finder select, .search input { width: 100%; min-width: 0; height: 44px; margin-top: 4px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); font-size: 16px; font-weight: 400; text-overflow: ellipsis; }
+.search { position: relative; margin: 12px 0; }
+.search svg { position: absolute; left: 12px; top: 13px; width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+.search input { margin: 0; padding-left: 40px; background: var(--raised); }
+.finder .btn { width: 100%; min-height: 44px; font-size: 15px; }
+.finder p { margin: 10px 0 0; color: var(--muted); font-size: 13.5px; }
+
+.engines { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.engines a { display: flex; flex-direction: column; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; }
+.engines a:hover, .recent-list a:hover, .torque-link:hover { border-color: var(--brand); }
+.engines strong { color: var(--brand); font-size: 30px; font-weight: 800; line-height: 1.15; }
+.engines span { font-weight: 600; }
+.engines small { margin-top: 14px; color: var(--muted); font-size: 13px; }
+
+.recent-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.recent-list a { padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; line-height: 1.4; }
+.recent-list small { display: block; color: var(--muted); font-weight: 500; }
+
+.torque-link { display: flex; align-items: center; gap: 16px; margin-top: 12px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--muted); text-decoration: none; }
+.torque-link svg { flex: none; width: 34px; height: 34px; color: var(--brand); }
+.torque-link strong { display: block; color: var(--text); font-size: 16px; }
+
+#visitor-counters { display: flex; justify-content: center; gap: 8px; padding: 16px; font-size: 13px; }
+
+@media (max-width: 860px) {
+  main { padding: 0 14px 28px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 24px; }
+  .hero h1 { margin-bottom: 16px; font-size: 22px; }
+  .hero h1 svg { width: 230px; }
+  .car { max-width: 460px; margin: 0 auto; }
+  .engines { grid-template-columns: 1fr 1fr; }
+  .recent-list { grid-template-columns: 1fr; }
+  h2 { margin-top: 28px; }
+}
+@media (max-width: 480px) { .picks { grid-template-columns: 1fr; } }
+
+.jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.jobs a { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--text); text-decoration: none; font-weight: 600; }
+.jobs a:hover { border-color: var(--brand); }
+@media (max-width: 480px) { .jobs { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .topbar .map-long { display: none; } }

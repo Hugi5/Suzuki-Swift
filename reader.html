@@ -1,223 +1,71 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Suzuki Swift Service Manual</title>
-<link rel="stylesheet" href="assets/config8/modslist.css">
-<script>window.RufflePlayer={config:{preferredRenderer:"canvas",autoplay:"on",unmuteOverlay:"hidden"}};</script>
-<script src="https://unpkg.com"></script>
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; }
-  header { background: #0f172a; color: #fff; padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  header a.home { color: #93c5fd; text-decoration: none; font-size: 13px; font-weight: 600; margin-right: 6px; }
-  header h1 { font-size: 15px; margin: 0; }
-  select, input { padding: 6px 10px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 13px; }
-  input { flex: 1; min-width: 160px; max-width: 320px; }
-  #vinBox { max-width: 210px; }
-  #partsBtn { padding: 6px 12px; border-radius: 6px; border: 1px solid #2563eb; background: #1d4ed8; color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  .wrap { display: flex; flex: 1; overflow: hidden; }
-  aside { width: 340px; background: #f8fafc; border-right: 1px solid #cbd5e1; display: flex; flex-direction: column; }
-  .tabs { display: flex; border-bottom: 1px solid #cbd5e1; background: #e2e8f0; padding: 6px 6px 0; gap: 4px; }
-  .tab { flex: 1; padding: 7px 6px; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; background: transparent; font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; }
-  .tab.active { background: #f8fafc; color: #1d4ed8; border-color: #cbd5e1; }
-  #sb { flex: 1; overflow-y: auto; padding: 10px; }
-  main { flex: 1; overflow-y: auto; padding: 24px; }
-  summary { cursor: pointer; font-weight: 600; font-size: 13px; padding: 6px; border-radius: 5px; }
-  summary:hover { background: #e2e8f0; }
-  .tbtn { display: block; width: 100%; text-align: left; background: none; border: none; padding: 5px 8px 5px 18px; font-size: 12.5px; cursor: pointer; border-radius: 4px; color: #334155; }
-  .tbtn:hover { background: #e2e8f0; }
-  .tbtn.active { background: #2563eb; color: #fff; font-weight: 600; }
-  #content { max-width: 960px; margin: 0 auto; line-height: 1.5; }
-  #content img, #content object, #content ruffle-player { max-width: 100%; }
-  #modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.85); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
-  #modal.open { display: flex; }
-  #modalBox { background: #fff; width: 92vw; height: 88vh; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
-  #modalTop { background: #0f172a; color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
-  #modalClose { background: #ef4444; color: #fff; border: none; border-radius: 5px; padding: 5px 12px; cursor: pointer; font-weight: 600; }
-  #modalBody { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 12px; }
-  @media (max-width: 768px) { .wrap { flex-direction: column; } aside { width: 100%; max-height: 40vh; border-bottom: 1px solid #cbd5e1; } }
-</style>
+<script>
+  // Set before first paint so the page never flashes the wrong theme.
+  document.documentElement.dataset.theme = localStorage.getItem("swift_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/reader.css">
 </head>
 <body>
-<header>
-  <a href="index.html" class="home">&larr; All Manuals</a>
-  <h1>SUZUKI SWIFT SERVICE MANUAL</h1>
-  <select id="langSel"></select>
-  <select id="mSel"></select>
-  <input type="search" id="qBox" placeholder="Search procedures or DTC (e.g. P0300, Brake)...">
-  <input type="text" id="vinBox" placeholder="VIN or PartSouq Car URL">
-  <button id="partsBtn" onclick="openParts()">OEM Parts <span id="partsBadge" style="background:#0f172a;padding:2px 6px;border-radius:4px;margin-left:5px;font-family:monospace;">AZG412</span></button> <a href="torque-3d.html" id="btn3d" style="margin-left:6px;padding:5px 10px;border-radius:6px;background:#0284c7;color:#fff;font-size:12px;font-weight:700;text-decoration:none;display:inline-block;">3D Torque Map →</a>
+<header class="topbar">
+  <button class="btn" id="menuBtn" aria-label="Open contents" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a href="index.html" class="brand" title="All manuals"><svg viewBox="0 0 27.6 27.6" aria-hidden="true"><path fill="#de0039" d="M10.79075,6.13983l5.87702,3.94919c1.21775.8183,2.46441,1.61765,4.61253,1.61765,3.34385,0,6.32211-2.43131,6.32211-2.43131L13.79921,0s-1.50625,1.65691-6.23338,4.60268C2.6025,7.69576,0,8.59394,0,8.59394l17.81493,11.98074-1.17115.76751-5.7152-3.84043c-1.21178-.81428-2.46323-1.61685-4.61157-1.61685C2.9733,15.88491.00127,18.32277.00127,18.32277l13.80398,9.27589s1.50647-1.65698,6.2336-4.60274c4.96319-3.09301,7.56591-3.99126,7.56591-3.99126L9.62103,6.90833l1.16972-.7685Z"/></svg>Swift <span>Service Manual</span></a>
+  <a href="torque-3d.html" id="btn3d" class="btn" aria-label="3D torque map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span class="lbl">3D torque map</span></a>
+  <details class="parts" id="parts">
+    <summary class="btn" aria-label="OEM parts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5l2 3.2 3.7-.8.8 3.7 3.2 2-2 3.2.8 3.7-3.7.8-2 3.2-3.2-2-3.7.8-.8-3.7-3.2-2 2-3.2-.8-3.7 3.7-.8z"/></svg><span class="lbl">OEM parts</span></summary>
+    <div class="parts-panel">
+      <label for="vinBox">VIN or PartSouq car URL</label>
+      <input class="field" type="text" id="vinBox" autocomplete="off" spellcheck="false">
+      <p>Saved only in this browser. Model code: <code id="partsBadge">AZG412</code></p>
+      <button class="btn primary" id="partsBtn">Open PartSouq catalogue</button>
+    </div>
+  </details>
+  <details id="offline" class="parts">
+    <summary class="btn" aria-label="Offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg><span class="lbl">Offline</span></summary>
+    <div class="parts-panel"><strong>Use this manual offline</strong><div id="offlineBody"></div></div>
+  </details>
+  <button class="btn" id="uiBtn">IT</button>
+  <button class="btn" id="themeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </header>
 <div class="wrap">
-  <aside>
-    <div class="tabs">
-      <button class="tab active" data-mode="all" onclick="setMode('all', this)">Contents</button>
-      <button class="tab" data-mode="dtc" onclick="setMode('dtc', this)">DTC Index</button>
-      <button class="tab" data-mode="sym" onclick="setMode('sym', this)">Symptoms</button>
+  <div id="backdrop"></div>
+  <aside id="nav" aria-label="Contents">
+    <div id="sb-tools">
+      <div class="picks">
+        <select id="mSel" aria-label="Engine"></select>
+        <select id="langSel" aria-label="Language"></select>
+      </div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="qBox" aria-label="Search procedures or trouble codes" placeholder="Search, e.g. brake or P0300"></div>
+      <div class="tabs">
+        <button class="tab active" data-mode="all">Contents</button>
+        <button class="tab" data-mode="dtc">DTC</button>
+        <button class="tab" data-mode="sym">Symptoms</button>
+        <button class="tab" data-mode="saved">Saved</button>
+      </div>
     </div>
-    <div id="sb">Loading...</div>
+    <div id="sb"></div>
   </aside>
-  <main><div id="content"><h2>Select a procedure from the left menu.</h2></div></main>
+  <main tabindex="-1">
+    <div id="pageHead" hidden>
+      <div id="crumb"></div>
+      <button class="btn" id="saveBtn" aria-pressed="false" aria-label="Save procedure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="lbl">Save</span></button>
+      <button class="btn" id="printBtn" aria-label="Print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="lbl">Print</span></button>
+    </div>
+    <div id="content"></div>
+    <nav id="pager" aria-label="Previous and next procedure" hidden></nav>
+  </main>
 </div>
-<div id="modal" onclick="if(event.target===this)closeModal()">
-  <div id="modalBox">
-    <div id="modalTop"><span id="modalTitle">Diagram Viewer</span><button id="modalClose" onclick="closeModal()">Close (Esc)</button></div>
-    <div id="modalBody"></div>
-  </div>
-</div>
-<script>
-let allManuals = [], curM = "", curToc = [], curMode = "all", imgMap = {};
-function setMode(mode, btn) {
-  curMode = mode;
-  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-  render(document.getElementById("qBox").value); const jumpT = new URLSearchParams(location.search).get("t"); if (jumpT) loadT(jumpT);
-}
-async function init() {
-  allManuals = await (await fetch("manuals.json")).json();
-  try { imgMap = await (await fetch("assets/img-map.json")).json(); } catch(e) {}
-  const params = new URLSearchParams(location.search);
-  const startId = (params.get("m") || "").toLowerCase();
-  const startManual = allManuals.find(x => x.id === startId);
-  const lSel = document.getElementById("langSel");
-  const langs = [...new Map(allManuals.map(m => [m.lang, m.langName])).entries()];
-  langs.forEach(([code, name]) => lSel.add(new Option(name, code)));
-  lSel.value = startManual ? startManual.lang : (langs.some(([c]) => c === "en") ? "en" : langs.at(0).at(0));
-  lSel.onchange = () => updateModels(lSel.value, null);
-  updateModels(lSel.value, startManual ? startManual.id : null);
-}
-function updateModels(lang, preferredId) {
-  const mSel = document.getElementById("mSel");
-  mSel.innerHTML = "";
-  const list = ["ap70a", "ap70b", "bp70a", "cp70a"].map(code => {
-    const nat = allManuals.find(m => m.lang === lang && m.id.slice(3).toLowerCase() === code);
-    const fb = allManuals.find(m => m.lang === "en" && m.id.slice(3).toLowerCase() === code);
-    return nat ? { m: nat, suffix: "" } : (fb ? { m: fb, suffix: " [EN]" } : null);
-  }).filter(Boolean);
-  list.forEach(({ m, suffix }) => mSel.add(new Option(`${m.name}${suffix} (${m.count})`, m.id)));
-  mSel.onchange = () => loadM(mSel.value);
-  if (preferredId && list.some(x => x.m.id === preferredId)) mSel.value = preferredId;
-  if (list.length) loadM(mSel.value);
-}
-async function loadM(id) {
-  curM = id; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZH412" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412"; var mcMap = { ap70a: "AZG412", ap70b: "AZG414", bp70a: "AZG416", cp70a: "AZH412" }; var pb = document.getElementById("partsBadge"); if (pb) pb.textContent = mcMap[id.slice(3).toLowerCase()] || "AZG412";
-  const startT = new URLSearchParams(location.search).get("t"); history.replaceState(null, "", `?m=${id}` + (startT ? `&t=${startT}` : ""));
-  const b3Init=document.getElementById("btn3d");if(b3Init)b3Init.href=`torque-3d.html?m=${id}`;curToc = await (await fetch(`manuals/${id}/toc.json`)).json();
-  render(document.getElementById("qBox").value); const jumpT = new URLSearchParams(location.search).get("t"); if (jumpT) loadT(jumpT);
-}
-function render(q) {
-  const sb = document.getElementById("sb");
-  sb.innerHTML = "";
-  const s = q.trim().toLowerCase();
-  curToc.forEach(sec => {
-    const items = sec.topics.filter(t => {
-      if (curMode === "dtc" && !t.isDtc) return false;
-      if (curMode === "sym" && !t.isSym) return false;
-      if (!s) return true;
-      return t.title.toLowerCase().includes(s) || (t.dtc && t.dtc.toLowerCase().includes(s));
-    });
-    if (!items.length) return;
-    const d = document.createElement("details");
-    if (s) d.open = true;
-    const sum = document.createElement("summary");
-    sum.textContent = sec.title;
-    d.appendChild(sum);
-    items.forEach(t => {
-      const b = document.createElement("button");
-      b.className = "tbtn";
-      b.dataset.id = t.id;
-      b.textContent = t.title;
-      b.onclick = () => loadT(t.id, b);
-      d.appendChild(b);
-    });
-    sb.appendChild(d);
-  });
-}
-async function loadT(tid, btn) {
-  const cleanId = tid.split("#").at(0);
-  document.querySelectorAll(".tbtn.active").forEach(x => x.classList.remove("active"));
-  const targetBtn = btn || document.querySelector(`.tbtn[data-id="${cleanId}"]`);
-  if (targetBtn) { const b3=document.getElementById("btn3d"); if(b3) b3.href=`torque-3d.html?m=${curM}&t=${cleanId}&q=`+encodeURIComponent(targetBtn.textContent.split(" ")[0]);
-    targetBtn.classList.add("active");
-    if (targetBtn.parentElement) targetBtn.parentElement.open = true;
-  }
-  const c = document.getElementById("content");
-  c.innerHTML = "<p>Loading...</p>";
-  const res = await fetch(`manuals/${curM}/pages/${cleanId}.html`);
-  c.innerHTML = res.ok ? await res.text() : `<p>Procedure ${cleanId} not found.</p>`;
-  c.querySelectorAll("img").forEach(im => {
-    let raw = im.getAttribute("src");
-    if (!raw) return;
-    raw = raw.replace(/^manuals\/[^/]+\/symbol\//i, "assets/symbol/");
-    const fixed = imgMap[raw.toLowerCase()] || raw;
-    im.src = fixed;
-  });
-  linkTocTable(c);
-  document.querySelector("main").scrollTop = 0;
-}
-function linkTocTable(c) {
-  if (!c.querySelector(".foreword table")) return;
-  const codes = new Set([...document.querySelectorAll("#sb details summary")].map(s => s.textContent.split(" - ").at(0).replace(/\s+/g, "").toUpperCase()));
-  c.querySelectorAll("td.f-border-center").forEach(codeTd => {
-    const code = codeTd.textContent.replace(/\s+/g, "").toUpperCase();
-    const titleTd = codeTd.previousElementSibling;
-    if (!code || !titleTd || !codes.has(code)) return;
-    [titleTd, codeTd, ...titleTd.querySelectorAll("span"), ...codeTd.querySelectorAll("span")].forEach(el => {
-      el.style.setProperty("color", "#1d4ed8", "important");
-      el.style.setProperty("text-decoration", "underline", "important");
-      el.style.cursor = "pointer";
-    });
-    const go = () => {
-      setMode("all", document.querySelector('.tab[data-mode="all"]'));
-      const d = [...document.querySelectorAll("#sb details")].find(x => x.querySelector("summary").textContent.split(" - ").at(0).replace(/\s+/g, "").toUpperCase() === code);
-      if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" }); d.querySelector(".tbtn")?.click(); }
-    };
-    titleTd.onclick = go;
-    codeTd.onclick = go;
-  });
-}
-function closeModal() {
-  document.getElementById("modal").classList.remove("open");
-  document.getElementById("modalBody").innerHTML = "";
-}
-window.expandImage = function(rawSrc, type) {
-  const src = imgMap[rawSrc.toLowerCase()] || rawSrc;
-  const mb = document.getElementById("modalBody");
-  document.getElementById("modalTitle").textContent = src.split("/").pop();
-  document.getElementById("modal").classList.add("open");
-  if ((type && type.toLowerCase() === "swf") || src.toLowerCase().endsWith(".swf")) {
-    mb.innerHTML = `<object type="application/x-shockwave-flash" data="${src}" width="100%" height="100%" style="width:100%;height:78vh;display:block;"><param name="movie" value="${src}"><embed src="${src}" width="100%" height="100%" type="application/x-shockwave-flash"></object>`;
-  } else {
-    mb.innerHTML = `<img src="${src}" alt="Diagram" style="max-width:100%;max-height:78vh;">`;
-  }
-};
-const vinEl = document.getElementById("vinBox");
-vinEl.value = localStorage.getItem("suzuki_vin") || "https://partsouq.com/catalogs/suzuki/vehicle/vin/tsmnzc72s00142949/c2x4e/record/exact/1319592/";
-vinEl.oninput = () => localStorage.setItem("suzuki_vin", vinEl.value.trim());
-function openParts() {
-  const raw = (document.getElementById("vinBox")?.value || "").trim();
-  if (raw.startsWith("http")) { window.open(raw, "_blank", "noopener"); return; }
-  const vin = raw.toUpperCase();
-  if (vin) {
-    if (navigator.clipboard) navigator.clipboard.writeText(vin).catch(() => {});
-    window.open("https://partsouq.com/catalogs/suzuki/vehicle/vin/" + encodeURIComponent(vin.toLowerCase()) + "/", "_blank", "noopener");
-    return;
-  }
-  window.open("https://partsouq.com/catalogs/suzuki", "_blank", "noopener");
-}
-window.loadSIE = id => loadT(id, null);
-window.jumpSIE = id => loadT(id, null);
-window.xref = id => loadT(id, null);
-window.showTool = num => alert("Special Tool Number: " + num);
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-document.getElementById("qBox").oninput = e => render(e.target.value);
-init();
-</script>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div id="modalTop"><span id="modalTitle"></span><button class="btn" id="zoomBtn" aria-pressed="false">Enlarge</button><button class="btn" id="modalClose">Close</button></div>
+  <div id="modalBody"></div>
+</dialog>
+<script src="assets/ui.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/reader.js"></script>
 </body>
 </html>
-
-
-
-
